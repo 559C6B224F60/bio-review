@@ -14628,7 +14628,7 @@ const gState = {
 
 // Independent, local, versioned resume state: never changes quiz/glossary marks.
 const GLOSS_RESUME_KEY = 'cellbio-gloss-resume-v1';
-let glossResumeReady = false, glossResumeTimer = 0;
+let glossResumeReady = false, glossResumeTimer = 0, glossLastSignature = '';
 function sanitizeGlossResume(raw) {
   if (!isPlainObj(raw) || raw.v !== 1) return null;
   const num = (v, lo, hi, fallback = 0) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
@@ -14638,7 +14638,7 @@ function sanitizeGlossResume(raw) {
   const mode = ['read','hide','cloze','card'].includes(raw.mode) ? raw.mode : 'read';
   const scroll = isPlainObj(raw.scroll) ? raw.scroll : {};
   const result = {
-    v:1, scope, star, mode, sec: GLOSS.secs.some(s => s.id === raw.sec) ? raw.sec : '',
+    v:1, stamp:num(raw.stamp,0,Number.MAX_SAFE_INTEGER), scope, star, mode, sec: GLOSS.secs.some(s => s.id === raw.sec) ? raw.sec : '',
     todo:raw.todo === true, q:typeof raw.q === 'string' ? raw.q.slice(0,300) : '',
     shuffled: raw.shuffled === true,
     scroll:{id: glossById.has(scroll.id) ? scroll.id : '', offset: num(scroll.offset,-200000,200000), y:num(scroll.y,0,1000000)},
@@ -14663,14 +14663,28 @@ function sanitizeGlossResume(raw) {
   return result;
 }
 function readGlossResume() {
-  try { return sanitizeGlossResume(JSON.parse(localStorage.getItem(GLOSS_RESUME_KEY) || 'null')); }
-  catch(e) { return null; }
+  const candidates=[];
+  try { const r=sanitizeGlossResume(JSON.parse(localStorage.getItem(GLOSS_RESUME_KEY)||'null')); if(r)candidates.push(r); } catch(e) {}
+  try { const r=sanitizeGlossResume(JSON.parse(sessionStorage.getItem(GLOSS_RESUME_KEY)||'null')); if(r)candidates.push(r); } catch(e) {}
+  try { if(location.hash.startsWith('#/gloss')) {const r=sanitizeGlossResume(history.state?.glossResume);if(r)candidates.push(r);} } catch(e) {}
+  return candidates.sort((a,b)=>b.stamp-a.stamp)[0] || null;
 }
-function writeGlossResume(raw) {
-  const value = sanitizeGlossResume(raw);
+function writeGlossResume(raw, force=false) {
+  const value=sanitizeGlossResume(raw);
+  if(value) {
+    const signature=JSON.stringify({...value,stamp:0});
+    if(!force && signature===glossLastSignature) return;
+    glossLastSignature=signature;value.stamp=Date.now();
+  } else glossLastSignature='';
+  // Local storage survives closing the tab; session/history provide same-tab recovery.
+  try { if(value)localStorage.setItem(GLOSS_RESUME_KEY,JSON.stringify(value));else localStorage.removeItem(GLOSS_RESUME_KEY); } catch(e) {}
+  try { if(value)sessionStorage.setItem(GLOSS_RESUME_KEY,JSON.stringify(value));else sessionStorage.removeItem(GLOSS_RESUME_KEY); } catch(e) {}
   try {
-    if (value) localStorage.setItem(GLOSS_RESUME_KEY,JSON.stringify(value));
-    else localStorage.removeItem(GLOSS_RESUME_KEY);
+    if(location.hash.startsWith('#/gloss')) {
+      const state=isPlainObj(history.state)?{...history.state}:{};
+      if(value)state.glossResume=value;else delete state.glossResume;
+      history.replaceState(state,'');
+    }
   } catch(e) {}
 }
 function saveGlossResume() {
@@ -14718,7 +14732,7 @@ function finishGlossResume(resume) {
 function bindGlossResume() {
   window.addEventListener('scroll',()=>{
     if (!glossResumeReady || glossResumeTimer) return;
-    glossResumeTimer=window.setTimeout(()=>{glossResumeTimer=0;saveGlossResume();},120);
+    glossResumeTimer=window.setTimeout(()=>{glossResumeTimer=0;saveGlossResume();},250);
   },{passive:true});
   window.addEventListener('pagehide',saveGlossResume);
   document.addEventListener('visibilitychange',()=>{if (document.hidden) saveGlossResume();});
@@ -15645,7 +15659,7 @@ function importProgress(file) {
       if (isPlainObj(data.gloss)) glossMarks = data.gloss;
       localStorage.setItem(SKEY, JSON.stringify(store));
       localStorage.setItem(GKEY, JSON.stringify(glossMarks));
-      if(data.app === 'cellbio-review-site' && Object.prototype.hasOwnProperty.call(data,'glossResume')) {glossResumeReady=false;writeGlossResume(data.glossResume);}
+      if(data.app === 'cellbio-review-site' && Object.prototype.hasOwnProperty.call(data,'glossResume')) {glossResumeReady=false;writeGlossResume(data.glossResume,true);}
       toast('进度已导入');
       route();
     } catch (e) {

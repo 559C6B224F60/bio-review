@@ -14709,13 +14709,11 @@ function finishGlossResume(resume) {
     }
     window.scrollTo({top:Math.max(0,y),behavior:'instant'});
   };
+  // Arm synchronously: background/hidden tabs can pause requestAnimationFrame.
+  // Do not let a delayed frame replace a newer choice or card.
   restore();
-  requestAnimationFrame(()=>{
-    if (!page || !page.isConnected || $('[data-view="list"]',view)?.hidden) return;
-    restore();
-    glossResumeReady=true;
-    saveGlossResume();
-  });
+  glossResumeReady=true;
+  saveGlossResume();
 }
 function bindGlossResume() {
   window.addEventListener('scroll',()=>{

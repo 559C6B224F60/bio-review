@@ -14663,16 +14663,7 @@ function sanitizeGlossResume(raw) {
   return result;
 }
 // Bookmark fallback uses only public term positions and view settings; no scores, marks, or typed searches.
-const glossResumeIndex=new Map(GLOSS.data.map((d,i)=>[d.id,i]));
 const glossResumeVersion=GLOSS.data.reduce((h,d)=>{for(const c of d.id)h=Math.imul(h^c.charCodeAt(0),16777619);return h;},2166136261)>>>0;
-function encodeGlossBookmark(v) {
-  if (!v || v.q) return '';
-  const ix=id=>glossResumeIndex.get(id) ?? -1;
-  const b={f:glossResumeVersion, t:v.stamp, p:[v.scope,v.star,v.sec,v.todo,v.mode,v.shuffled],
-    s:[ix(v.scroll.id),v.scroll.offset,v.scroll.y], o:v.open.map(ix), z:v.cloze.map(([id,ns])=>[ix(id),ns])};
-  if(v.card)b.c=[v.card.ids.map(ix),v.card.di,v.card.flipped];
-  return encodeURIComponent(JSON.stringify(b));
-}
 function decodeGlossBookmark() {
   const match=location.hash.match(/^#\/gloss\?resume=([^&]+)$/);
   if(!match || match[1].length > 24000)return null;
@@ -14708,25 +14699,33 @@ function writeGlossResume(raw, force=false) {
       const state=isPlainObj(history.state)?{...history.state}:{};
       if(value)state.glossResume=value;else delete state.glossResume;
       const general=location.hash==='#/gloss' || location.hash.startsWith('#/gloss?resume=');
-      const bookmark=general?encodeGlossBookmark(value):'';
-      // replaceState does not add another history entry or trigger a new route/render.
-      history.replaceState(state,'',general?(bookmark?'#/gloss?resume='+bookmark:'#/gloss'):undefined);
+      // Preserve the original link; accept a previously emitted temporary bookmark once.
+      history.replaceState(state,'',general?'#/gloss':undefined);
       if(general && glossResumeReady) { currentKey=location.hash; lastNonPpt=currentKey; }
     }
   } catch(e) {}
 }
 function saveGlossResume() {
   if (!glossResumeReady || !$('.gloss-page',view) || $('[data-view="list"]',view)?.hidden || !$('#viewer')?.hidden) return;
+  try {
   const y=window.scrollY, top=barH()+12;
-  const rows = gState.mode === 'card' ? [] : $('#g-list .gterm',view);
-  const anchor = rows.find(el => { const r=el.getBoundingClientRect(); return r.bottom > top && r.top < window.innerHeight; });
+  const rows = gState.mode === 'card' ? [] : view.querySelectorAll('#g-list .gterm');
+  let anchor = null;
+  const open=[],cloze=[];
+  for(let i=0;i<rows.length;i++) {
+    const el=rows[i];const r=el.getBoundingClientRect();
+    if(!anchor && r.bottom>top && r.top<window.innerHeight) anchor=el;
+    if(el.classList.contains('open')) open.push(el.dataset.id);
+    const bold=el.querySelectorAll('.def b'), reveal=[];
+    for(let n=0;n<bold.length;n++)if(bold[n].classList.contains('rv'))reveal.push(n);
+    if(reveal.length)cloze.push([el.dataset.id,reveal]);
+  }
   const raw = {v:1,scope:gState.scope,star:gState.star,sec:gState.sec,todo:gState.todo,mode:gState.mode,q:gState.q,
-    shuffled:gState.shuffled,scroll:{id:anchor?.dataset.id || '',offset:anchor ? anchor.getBoundingClientRect().top-top : 0,y},
-    open:rows.filter(el => el.classList.contains('open')).map(el => el.dataset.id),
-    cloze:rows.map(el => [el.dataset.id,$('.def b',el).map((b,i)=>b.classList.contains('rv')?i:-1).filter(i=>i>=0)]).filter(row=>row[1].length)
+    shuffled:gState.shuffled,scroll:{id:anchor?.dataset.id || '',offset:anchor ? anchor.getBoundingClientRect().top-top : 0,y},open,cloze
   };
   if (gState.mode === 'card') raw.card = {ids:gState.deck.map(d=>d.id),di:gState.di,flipped:gState.flipped,stat:gState.stat};
   writeGlossResume(raw);
+  } catch(e) { console.warn('Glossary resume save failed', e); }
 }
 function restoreGlossRevealed(resume) {
   if (!resume) return;
@@ -14734,7 +14733,7 @@ function restoreGlossRevealed(resume) {
   for (const [id,indices] of resume.cloze) {
     const el=document.getElementById('g-t-'+encodeURIComponent(id));
     if (!el) continue;
-    const bs=$('.def b',el);
+    const bs=el.querySelectorAll('.def b');
     indices.forEach(i=>bs[i]?.classList.add('rv'));
   }
 }
@@ -14805,7 +14804,7 @@ function initGloss(resume) {
     if (!b) return;
     const wasList = !$('[data-view="list"]',view).hidden;
     if(wasList && b.dataset.tab !== 'list') {saveGlossResume();glossResumeReady=false;}
-    $('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $$('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     $$('.gloss-page .gloss-view').forEach(v => { v.hidden = v.dataset.view !== b.dataset.tab; });
     if (b.dataset.tab !== 'list') {body.classList.remove('g-hide', 'g-cloze');window.scrollTo({top:0,behavior:'instant'});}
     else {applyGlossMode(); if (!wasList) finishGlossResume(readGlossResume());}

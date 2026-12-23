@@ -12894,6 +12894,7 @@ function syncActiveNav(r) {
 
 function route() {
   const r = parseHash();
+  if (glossResumeReady) saveGlossResume();
   if (r.type === 'ppt') { openViewerRoute(r); return; }
   closeViewer(true);
   // 从原页返回时保留已展开的问题、检索范围与阅读位置。
@@ -12906,6 +12907,7 @@ function route() {
     cmpDeck = null; cmpFollow = true; cmpBlockKey = '';
   }
   const key = location.hash || '#/';
+  glossResumeReady = false;
   if (currentKey) routeScroll.set(currentKey, window.scrollY);
   currentKey = key;
   lastNonPpt = key;
@@ -13898,6 +13900,7 @@ function ensureRefTip() {
 
 function syncHash(h) { try { history.replaceState(null, '', h); } catch (e) {} }
 function goViewer(deck, page) {
+  saveGlossResume();
   viewerReturn = lastNonPpt || '#/';
   syncHash(`#/ppt/${deck}/${page}`);
   openViewer(deck, page);
@@ -14622,52 +14625,150 @@ const gState = {
   scope: 'A', star: 0, sec: '', todo: false, mode: 'read', q: '', view: [], deck: [],
   di: 0, flipped: false, stat: { k: 0, u: 0 }, shuffled: false, keysBound: false
 };
+
+// Independent, local, versioned resume state: never changes quiz/glossary marks.
+const GLOSS_RESUME_KEY = 'cellbio-gloss-resume-v1';
+let glossResumeReady = false, glossResumeTimer = 0;
+function sanitizeGlossResume(raw) {
+  if (!isPlainObj(raw) || raw.v !== 1) return null;
+  const num = (v, lo, hi, fallback = 0) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
+  const ids = v => Array.isArray(v) ? [...new Set(v.filter(x => typeof x === 'string' && glossById.has(x)))].slice(0,GLOSS.data.length) : [];
+  const scope = ['A','B','all'].includes(raw.scope) ? raw.scope : 'A';
+  const star = [0,2,3].includes(raw.star) ? raw.star : 0;
+  const mode = ['read','hide','cloze','card'].includes(raw.mode) ? raw.mode : 'read';
+  const scroll = isPlainObj(raw.scroll) ? raw.scroll : {};
+  const result = {
+    v:1, scope, star, mode, sec: GLOSS.secs.some(s => s.id === raw.sec) ? raw.sec : '',
+    todo:raw.todo === true, q:typeof raw.q === 'string' ? raw.q.slice(0,300) : '',
+    shuffled: raw.shuffled === true,
+    scroll:{id: glossById.has(scroll.id) ? scroll.id : '', offset: num(scroll.offset,-200000,200000), y:num(scroll.y,0,1000000)},
+    open:ids(raw.open), cloze:[]
+  };
+  if (Array.isArray(raw.cloze)) {
+    for (const row of raw.cloze.slice(0,GLOSS.data.length)) {
+      if (!Array.isArray(row) || !glossById.has(row[0]) || !Array.isArray(row[1])) continue;
+      result.cloze.push([row[0],row[1].filter(n => Number.isInteger(n) && n >= 0 && n < 200).slice(0,200)]);
+    }
+  }
+  if (mode === 'card' && isPlainObj(raw.card) && Array.isArray(raw.card.ids)) {
+    const deck = ids(raw.card.ids);
+    // If a later site update removes a term, restart safely instead of skipping a card.
+    if (deck.length === raw.card.ids.length) {
+      const di = Math.trunc(num(raw.card.di,0,deck.length));
+      const st = isPlainObj(raw.card.stat) ? raw.card.stat : {};
+      result.card = { ids:deck, di, flipped:di < deck.length && raw.card.flipped === true,
+        stat:{k:Math.trunc(num(st.k,0,deck.length)),u:Math.trunc(num(st.u,0,deck.length))} };
+    }
+  }
+  return result;
+}
+function readGlossResume() {
+  try { return sanitizeGlossResume(JSON.parse(localStorage.getItem(GLOSS_RESUME_KEY) || 'null')); }
+  catch(e) { return null; }
+}
+function writeGlossResume(raw) {
+  const value = sanitizeGlossResume(raw);
+  try {
+    if (value) localStorage.setItem(GLOSS_RESUME_KEY,JSON.stringify(value));
+    else localStorage.removeItem(GLOSS_RESUME_KEY);
+  } catch(e) {}
+}
+function saveGlossResume() {
+  if (!glossResumeReady || !$('.gloss-page',view) || $('[data-view="list"]',view)?.hidden || !$('#viewer')?.hidden) return;
+  const y=window.scrollY, top=barH()+12;
+  const rows = gState.mode === 'card' ? [] : $('#g-list .gterm',view);
+  const anchor = rows.find(el => { const r=el.getBoundingClientRect(); return r.bottom > top && r.top < window.innerHeight; });
+  const raw = {v:1,scope:gState.scope,star:gState.star,sec:gState.sec,todo:gState.todo,mode:gState.mode,q:gState.q,
+    shuffled:gState.shuffled,scroll:{id:anchor?.dataset.id || '',offset:anchor ? anchor.getBoundingClientRect().top-top : 0,y},
+    open:rows.filter(el => el.classList.contains('open')).map(el => el.dataset.id),
+    cloze:rows.map(el => [el.dataset.id,$('.def b',el).map((b,i)=>b.classList.contains('rv')?i:-1).filter(i=>i>=0)]).filter(row=>row[1].length)
+  };
+  if (gState.mode === 'card') raw.card = {ids:gState.deck.map(d=>d.id),di:gState.di,flipped:gState.flipped,stat:gState.stat};
+  writeGlossResume(raw);
+}
+function restoreGlossRevealed(resume) {
+  if (!resume) return;
+  for (const id of resume.open) document.getElementById('g-t-'+encodeURIComponent(id))?.classList.add('open');
+  for (const [id,indices] of resume.cloze) {
+    const el=document.getElementById('g-t-'+encodeURIComponent(id));
+    if (!el) continue;
+    const bs=$('.def b',el);
+    indices.forEach(i=>bs[i]?.classList.add('rv'));
+  }
+}
+function finishGlossResume(resume) {
+  glossResumeReady=false;
+  const page=$('.gloss-page',view);
+  const scroll=resume?.scroll;
+  const restore=()=>{
+    if (!page || !page.isConnected || $('[data-view="list"]',view)?.hidden || !$('#viewer')?.hidden) return;
+    let y=scroll?.y || 0;
+    if (scroll?.id && gState.mode !== 'card') {
+      const anchor=document.getElementById('g-t-'+encodeURIComponent(scroll.id));
+      if (anchor && anchor.offsetParent !== null) y=window.scrollY+anchor.getBoundingClientRect().top-barH()-12-scroll.offset;
+    }
+    window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+  };
+  restore();
+  requestAnimationFrame(()=>{
+    if (!page || !page.isConnected || $('[data-view="list"]',view)?.hidden) return;
+    restore();
+    glossResumeReady=true;
+    saveGlossResume();
+  });
+}
+function bindGlossResume() {
+  window.addEventListener('scroll',()=>{
+    if (!glossResumeReady || glossResumeTimer) return;
+    glossResumeTimer=window.setTimeout(()=>{glossResumeTimer=0;saveGlossResume();},120);
+  },{passive:true});
+  window.addEventListener('pagehide',saveGlossResume);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) saveGlossResume();});
+}
+
 function renderGloss(termId) {
   currentPid = null;
+  glossResumeReady = false;
   mount('gloss');
   document.title = '名词解释 · 细胞生物复习站';
   $$('.nav-pg').forEach(n => n.classList.remove('current'));
   applyModes();
+  // Explicit term deep links override the saved reading position.
+  const resume = termId ? null : readGlossResume();
+  gState.scope = termId ? 'all' : (resume?.scope || 'A');
+  gState.star = resume?.star || 0; gState.sec = resume?.sec || ''; gState.todo = resume?.todo || false;
+  gState.q = resume?.q || ''; gState.mode = resume?.mode || 'read'; gState.shuffled = resume?.shuffled || false;
+  $('#g-q').value = gState.q;
+  $('#g-todo').checked = gState.todo;
+  $$('#g-scope button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.v === gState.scope)));
+  $$('#g-star button').forEach(b => b.setAttribute('aria-pressed',String(+b.dataset.v === gState.star)));
+  $$('#g-mode button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.v === gState.mode)));
+  initGloss(resume);
   if (termId) {
-    gState.scope = 'all'; gState.star = 0; gState.sec = ''; gState.todo = false; gState.q = ''; gState.mode = 'read';
-    $$('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'list')));
-    $$('.gloss-page .gloss-view').forEach(v => { v.hidden = v.dataset.view !== 'list'; });
-    const q = $('#g-q'); if (q) q.value = '';
-    const tb = $('#g-todo'); if (tb) tb.checked = false;
-    $$('#g-scope button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'all')));
-    $$('#g-star button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === '0')));
-    $$('#g-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'read')));
-    initGloss();
-    const el = document.getElementById('g-t-' + encodeURIComponent(termId));
+    const el=document.getElementById('g-t-'+encodeURIComponent(termId));
     if (el) {
-      el.scrollIntoView({ block: 'center' });
-      el.classList.add('flash', 'open');
-      setTimeout(() => el.classList.remove('flash'), 1800);
+      el.scrollIntoView({block:'center',behavior:'instant'});
+      el.classList.add('flash','open');
+      setTimeout(()=>el.classList.remove('flash'),1800);
+      glossResumeReady=true;
+      saveGlossResume();
       return;
-    } else {
-      const d = glossById.get(termId);
-      if (d) { gState.q = d.cn; $('#g-q').value = d.cn; drawGloss(); }
     }
-  } else {
-    gState.scope = 'A'; gState.star = 0; gState.sec = ''; gState.todo = false; gState.q = ''; gState.mode = 'read';
-    const qi = $('#g-q'); if (qi) qi.value = '';
-    const tb = $('#g-todo'); if (tb) tb.checked = false;
-    $$('#g-scope button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'A')));
-    $$('#g-star button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === '0')));
-    $$('#g-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'read')));
-    initGloss();
+    const d=glossById.get(termId);
+    if (d) {gState.q=d.cn; $('#g-q').value=d.cn;drawGloss();}
   }
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  finishGlossResume(resume);
 }
-function initGloss() {
+function initGloss(resume) {
   document.querySelector('.gloss-page .tabs')?.addEventListener('click', e => {
     const b = e.target.closest('.tab');
     if (!b) return;
-    $$('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    const wasList = !$('[data-view="list"]',view).hidden;
+    if(wasList && b.dataset.tab !== 'list') {saveGlossResume();glossResumeReady=false;}
+    $('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     $$('.gloss-page .gloss-view').forEach(v => { v.hidden = v.dataset.view !== b.dataset.tab; });
-    if (b.dataset.tab !== 'list') body.classList.remove('g-hide', 'g-cloze');
-    else applyGlossMode();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (b.dataset.tab !== 'list') {body.classList.remove('g-hide', 'g-cloze');window.scrollTo({top:0,behavior:'instant'});}
+    else {applyGlossMode(); if (!wasList) finishGlossResume(readGlossResume());}
   });
   $('#g-scope').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -14708,12 +14809,14 @@ function initGloss() {
         b.setAttribute('aria-pressed', String(on));
       });
       updateGlossCount();
+      saveGlossResume();
       return;
     }
-    if (e.target.closest('.cover')) { art.classList.add('open'); return; }
+    if (e.target.closest('.cover')) { art.classList.add('open'); saveGlossResume(); return; }
     if (gState.mode === 'cloze' && e.target.tagName === 'B' && e.target.closest('.def')) {
       e.target.classList.add('rv');
       if (!art.querySelector('.def b:not(.rv)')) art.classList.add('open');
+      saveGlossResume();
     }
   });
   $('[data-view="fix"]').addEventListener('click', e => {
@@ -14735,7 +14838,7 @@ function initGloss() {
     });
   }
   fillGlossSecs();
-  drawGloss();
+  drawGloss(resume);
 }
 function fillGlossSecs() {
   const sel = $('#g-sec');
@@ -14769,12 +14872,18 @@ function applyGlossMode() {
   if (layout) layout.hidden = card;
   if (deck) deck.hidden = !card;
 }
-function drawGloss() {
+function drawGloss(resume) {
   const list = $('#g-list');
   if (!list) return;
   applyGlossMode();
   gState.view = GLOSS.data.filter(glossMatch);
-  if (gState.mode === 'card') { startGlossDeck(); updateGlossCount(); return; }
+  if (gState.mode === 'card') {
+    if (resume?.card) {
+      gState.deck=resume.card.ids.map(id=>glossById.get(id)); gState.di=resume.card.di;
+      gState.flipped=resume.card.flipped;gState.stat={...resume.card.stat};drawGlossCard();
+    } else startGlossDeck();
+    updateGlossCount(); return;
+  }
   const secById = new Map(GLOSS.secs.map(s => [s.id, s]));
   let html = '', last = '';
   for (const d of gState.view) {
@@ -14794,6 +14903,7 @@ function drawGloss() {
       <div class="body"><p class="def">${d.d}</p>${notes ? `<ul class="notes">${notes}</ul>` : ''}<button class="cover" type="button">点击显示中文与解释</button></div></article>`;
   }
   list.innerHTML = html || '<p class="s-empty">没有符合条件的名词。试试放宽筛选，或者切到“全部”范围。</p>';
+  restoreGlossRevealed(resume);
   const cnt = {};
   gState.view.forEach(d => { cnt[d.s] = (cnt[d.s] || 0) + 1; });
   const groups = [['考试范围内', GLOSS.secs.filter(s => s.scope)], ['课外', GLOSS.secs.filter(s => !s.scope)]];
@@ -14803,6 +14913,7 @@ function drawGloss() {
     return `<h4>${g}</h4>` + vis.map(s => `<a href="#g-s-${s.id}">${s.id} ${esc(s.t)}<i>${cnt[s.id]}</i></a>`).join('');
   }).join('');
   updateGlossCount();
+  saveGlossResume();
 }
 function updateGlossCount() {
   const el = $('#g-count');
@@ -14819,7 +14930,7 @@ function startGlossDeck() {
 function drawGlossCard() {
   const box = $('#g-deck');
   if (!box) return;
-  if (!gState.deck.length) { box.innerHTML = '<p class="s-empty">当前筛选下没有名词。</p>'; return; }
+  if (!gState.deck.length) { box.innerHTML = '<p class="s-empty">当前筛选下没有名词。</p>'; saveGlossResume(); return; }
   if (gState.di >= gState.deck.length) {
     const unsure = gState.deck.filter(d => glossMarks[d.id] === 'u');
     box.innerHTML = `<div class="gdeck"><div class="gcard done"><h2>这一轮完成</h2><p>记住了 ${gState.stat.k} 个，不熟 ${gState.stat.u} 个。</p>
@@ -14827,6 +14938,7 @@ function drawGlossCard() {
     const a = $('#gd-again');
     if (a) a.addEventListener('click', () => { gState.deck = unsure; gState.di = 0; gState.flipped = false; gState.stat = { k: 0, u: 0 }; drawGlossCard(); });
     $('#gd-restart').addEventListener('click', () => startGlossDeck());
+    saveGlossResume();
     return;
   }
   const d = gState.deck[gState.di], s = GLOSS.secs.find(x => x.id === d.s);
@@ -14843,6 +14955,7 @@ function drawGlossCard() {
   const k = $('#gd-k'); if (k) k.addEventListener('click', () => gradeGloss('k'));
   const u = $('#gd-u'); if (u) u.addEventListener('click', () => gradeGloss('u'));
   const p = $('#gd-prev'); if (p) p.addEventListener('click', () => { gState.di--; gState.flipped = false; drawGlossCard(); });
+  saveGlossResume();
 }
 function gradeGloss(v) {
   const d = gState.deck[gState.di];
@@ -15513,9 +15626,10 @@ function download(name, obj) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportProgress() {
+  saveGlossResume();
   download('细胞生物学复习进度-' + new Date().toISOString().slice(0, 10) + '.json', {
     app: 'cellbio-review-site', version: 1, exportedAt: new Date().toISOString(),
-    site: store, gloss: glossMarks
+    site: store, gloss: glossMarks, glossResume: readGlossResume()
   });
   toast('已导出进度文件');
 }
@@ -15533,6 +15647,7 @@ function importProgress(file) {
       if (isPlainObj(data.gloss)) glossMarks = data.gloss;
       localStorage.setItem(SKEY, JSON.stringify(store));
       localStorage.setItem(GKEY, JSON.stringify(glossMarks));
+      if(data.app === 'cellbio-review-site' && Object.prototype.hasOwnProperty.call(data,'glossResume')) {glossResumeReady=false;writeGlossResume(data.glossResume);}
       toast('进度已导入');
       route();
     } catch (e) {
@@ -15804,6 +15919,7 @@ function init() {
   bindCompare();
   bindQuizKeys();
   bindProgress();
+  bindGlossResume();
   buildPageIndex();
   route();
 }

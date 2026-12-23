@@ -12848,7 +12848,7 @@ function parseHash() {
   }
   if (raw.startsWith('/col/')) return { type: 'col', slug: raw.slice(5) };
   if (raw === '/quiz' || raw === '/quiz/wrong') return { type: 'quiz', wrong: raw === '/quiz/wrong' };
-  if (raw === '/gloss' || raw.startsWith('/gloss/')) {
+  if (raw === '/gloss' || raw.startsWith('/gloss?resume=') || raw.startsWith('/gloss/')) {
     let id = '';
     if (raw.startsWith('/gloss/')) { try { id = decodeURIComponent(raw.slice(7)); } catch (e) { id = raw.slice(7); } }
     return { type: 'gloss', id };
@@ -14662,11 +14662,35 @@ function sanitizeGlossResume(raw) {
   }
   return result;
 }
+// Bookmark fallback uses only public term positions and view settings; no scores, marks, or typed searches.
+const glossResumeIndex=new Map(GLOSS.data.map((d,i)=>[d.id,i]));
+const glossResumeVersion=GLOSS.data.reduce((h,d)=>{for(const c of d.id)h=Math.imul(h^c.charCodeAt(0),16777619);return h;},2166136261)>>>0;
+function encodeGlossBookmark(v) {
+  if (!v || v.q) return '';
+  const ix=id=>glossResumeIndex.get(id) ?? -1;
+  const b={f:glossResumeVersion, t:v.stamp, p:[v.scope,v.star,v.sec,v.todo,v.mode,v.shuffled],
+    s:[ix(v.scroll.id),v.scroll.offset,v.scroll.y], o:v.open.map(ix), z:v.cloze.map(([id,ns])=>[ix(id),ns])};
+  if(v.card)b.c=[v.card.ids.map(ix),v.card.di,v.card.flipped];
+  return encodeURIComponent(JSON.stringify(b));
+}
+function decodeGlossBookmark() {
+  const match=location.hash.match(/^#\/gloss\?resume=([^&]+)$/);
+  if(!match || match[1].length > 24000)return null;
+  try {
+    const b=JSON.parse(decodeURIComponent(match[1]));if(b.f!==glossResumeVersion || !Array.isArray(b.p) || !Array.isArray(b.s))return null;
+    const id=i=>Number.isInteger(i)?GLOSS.data[i]?.id:'';
+    const raw={v:1,stamp:b.t,scope:b.p[0],star:b.p[1],sec:b.p[2],todo:b.p[3],mode:b.p[4],shuffled:b.p[5],
+      scroll:{id:id(b.s[0]),offset:b.s[1],y:b.s[2]},open:Array.isArray(b.o)?b.o.map(id):[],cloze:Array.isArray(b.z)?b.z.filter(Array.isArray).map(([i,ns])=>[id(i),ns]):[]};
+    if(Array.isArray(b.c)&&Array.isArray(b.c[0]))raw.card={ids:b.c[0].map(id),di:b.c[1],flipped:b.c[2],stat:{}};
+    return sanitizeGlossResume(raw);
+  }catch(e){return null;}
+}
 function readGlossResume() {
   const candidates=[];
   try { const r=sanitizeGlossResume(JSON.parse(localStorage.getItem(GLOSS_RESUME_KEY)||'null')); if(r)candidates.push(r); } catch(e) {}
   try { const r=sanitizeGlossResume(JSON.parse(sessionStorage.getItem(GLOSS_RESUME_KEY)||'null')); if(r)candidates.push(r); } catch(e) {}
   try { if(location.hash.startsWith('#/gloss')) {const r=sanitizeGlossResume(history.state?.glossResume);if(r)candidates.push(r);} } catch(e) {}
+  const bookmark=decodeGlossBookmark();if(bookmark)candidates.push(bookmark);
   return candidates.sort((a,b)=>b.stamp-a.stamp)[0] || null;
 }
 function writeGlossResume(raw, force=false) {
@@ -14683,7 +14707,11 @@ function writeGlossResume(raw, force=false) {
     if(location.hash.startsWith('#/gloss')) {
       const state=isPlainObj(history.state)?{...history.state}:{};
       if(value)state.glossResume=value;else delete state.glossResume;
-      history.replaceState(state,'');
+      const general=location.hash==='#/gloss' || location.hash.startsWith('#/gloss?resume=');
+      const bookmark=general?encodeGlossBookmark(value):'';
+      // replaceState does not add another history entry or trigger a new route/render.
+      history.replaceState(state,'',general?(bookmark?'#/gloss?resume='+bookmark:'#/gloss'):undefined);
+      if(general && glossResumeReady) { currentKey=location.hash; lastNonPpt=currentKey; }
     }
   } catch(e) {}
 }

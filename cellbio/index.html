@@ -1209,15 +1209,14 @@ html[data-theme="night"] .seg button[aria-pressed="true"] { color: #0B1120; }
 .gtoc a[aria-current="true"] i { color: var(--cbb); }
 .gloss-read-col { min-width: 0; }
 .gloss-reading-progress {
-  position: sticky; top: calc(var(--bar-h) + 8px); z-index: 5;
-  padding: 7px 11px 8px; margin-bottom: 8px; border: 1px solid var(--rule);
-  border-radius: var(--radius-md); background: var(--paper); box-shadow: var(--shadow-sm);
-  color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums;
+  position: sticky; top: var(--bar-h); z-index: 5; display: flex; align-items: center;
+  gap: 9px; padding: 5px 1px 6px; margin-bottom: 4px; background: var(--paper);
+  color: var(--ink-3); font-size: 11.5px; line-height: 1.3; font-variant-numeric: tabular-nums;
 }
-.gloss-reading-progress .info { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.gloss-reading-progress .pos { font-weight: 600; color: var(--cbb); white-space: nowrap; }
-.gloss-reading-progress .track { height: 5px; margin-top: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
-.gloss-reading-progress .track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--cbb); }
+.gloss-reading-progress .caption, .gloss-reading-progress .pos { white-space: nowrap; }
+.gloss-reading-progress .pos { font-weight: 400; }
+.gloss-reading-progress .track { flex: 1; min-width: 0; height: 2px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.gloss-reading-progress .track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--ink-3); opacity: .55; }
 .gtoc a i { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 .sec-h {
@@ -2162,7 +2161,7 @@ body.compare-on .page { max-width: 820px; }
       <button class="linkbtn" id="g-clear" type="button">清除掌握标记</button>
     </div>
     <p class="gcount" id="g-count"></p>
-    <div class="gloss-layout" id="g-layout"><nav class="gtoc" id="g-toc" aria-label="章节"></nav><div class="gloss-read-col"><div class="gloss-reading-progress" id="g-reading-progress"><div class="info"><span>名词阅读位置</span><span class="pos" id="g-reading-pos">0 / 0 · 0%</span></div><div class="track" id="g-reading-track" role="progressbar" aria-label="当前筛选下的名词阅读位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="g-list"></div></div></div>
+    <div class="gloss-layout" id="g-layout"><nav class="gtoc" id="g-toc" aria-label="章节"></nav><div class="gloss-read-col"><div class="gloss-reading-progress" id="g-reading-progress"><span class="caption">阅读位置</span><div class="track" id="g-reading-track" role="progressbar" aria-label="当前筛选下的名词阅读位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="pos" id="g-reading-pos">0 / 0 · 0%</span></div><div id="g-list"></div></div></div>
     <div id="g-deck" hidden></div>
   </div>
   <div class="gloss-view" data-view="cmp" hidden><table>

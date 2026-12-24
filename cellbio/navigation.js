@@ -30,6 +30,30 @@
     const ref=safe(new URLSearchParams(location.search).get('return'));
     return ref && ref.split('#')[0]!==page?ref:null;
   }
+  function trail(){
+    try{
+      const raw=new URLSearchParams(location.search).get('trail');
+      if(!raw||raw.length>3600)return [];
+      const a=JSON.parse(raw);
+      return Array.isArray(a)?a.slice(0,4).map(safe).filter(Boolean):[];
+    }catch(e){return []}
+  }
+  function backUrl(){
+    const ref=backRef();
+    if(!ref)return null;
+    const url=new URL(ref,location.href), rest=trail();
+    while(rest.length&&rest[0].split('#')[0]===ref.split('#')[0])rest.shift();
+    if(rest.length){url.searchParams.set('return',rest[0]);if(rest.length>1)url.searchParams.set('trail',JSON.stringify(rest.slice(1)));}
+    return url.href;
+  }
+  // A PPT opened directly from a sibling page has not added intermediate
+  // history entries; native Back restores the exact live document if possible.
+  function canNativeBack(){
+    const ref=backRef();
+    if(!ref||!document.referrer||history.length<2)return false;
+    try{const actual=new URL(document.referrer), expected=new URL(ref,location.href);
+      return actual.origin===expected.origin&&actual.pathname===expected.pathname;}catch(e){return false}
+  }
   function sourceFor(element){
     if(page==='exam.html'){
       const card=element?.closest('.card[id]');
@@ -50,7 +74,11 @@
     const t=safe(ref),f=safe(from);
     if(!t)return null;
     const url=new URL(t,location.href);
-    if(f&&f.split('#')[0]!==t.split('#')[0])url.searchParams.set('return',f);
+    if(f&&f.split('#')[0]!==t.split('#')[0]){
+      url.searchParams.set('return',f);
+      const previous=[backRef(),...trail()].filter(Boolean).slice(0,4);
+      if(previous.length)url.searchParams.set('trail',JSON.stringify(previous));
+    }
     return url.href;
   }
   function remember(ref,title){
@@ -65,13 +93,13 @@
     let ref=backRef();
     if(page==='index.html'&&(!location.hash||location.hash==='#/')){
       // Going home ends a contextual reading excursion.
-      if(ref){try{const u=new URL(location.href);u.searchParams.delete('return');history.replaceState(history.state,'',u.href);}catch(e){}}
+      if(ref){try{const u=new URL(location.href);u.searchParams.delete('return');u.searchParams.delete('trail');history.replaceState(history.state,'',u.href);}catch(e){}}
       ref=null;
     }
     for(const a of document.querySelectorAll('[data-cb-back]')){
       const fallback='index.html#/';
       if(a.hasAttribute('data-context-only')&&!ref){a.hidden=true;continue;}
-      a.hidden=false;a.href=ref||fallback;
+      a.hidden=false;a.href=ref?(backUrl()||ref):fallback;
       a.textContent='← 返回'+name(ref||fallback);
       a.title='返回'+name(ref||fallback);
     }
@@ -93,7 +121,7 @@
   if(page!=='index.html'){
     try{const t=JSON.parse(localStorage.getItem('cb-site-v1')||'{}').prefs?.theme;if(['paper','day','night'].includes(t))document.documentElement.dataset.theme=t;}catch(e){}
   }
-  window.CBNav={safe,backRef,sourceFor,to,remember,last,syncBack,name};
+  window.CBNav={safe,backRef,backUrl,canNativeBack,sourceFor,to,remember,last,syncBack,name};
   document.addEventListener('DOMContentLoaded',syncBack);
   window.addEventListener('pageshow',syncBack);
 })();

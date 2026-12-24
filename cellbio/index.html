@@ -1906,7 +1906,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
 .cb-context-back{white-space:nowrap;flex-shrink:0;color:var(--cbb);font-size:12.5px;text-decoration:none}
 @media(max-width:620px){.bar .cb-context-back{max-width:86px;overflow:hidden;text-overflow:ellipsis;padding:5px 6px;font-size:11px}}
 </style>
-<script src="navigation.js"></script>
+<script src="navigation.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -14369,7 +14369,9 @@ function exitViewer(){
   if($('#viewer').hidden||viewerExiting)return;
   viewerExiting=true;
   if(viewerExternalBack){
-    const ref=viewerExternalBack;viewerExternalBack=null;closeViewer();location.assign(ref);return;
+    const ref=window.CBNav?.backUrl()||viewerExternalBack;viewerExternalBack=null;
+    if(window.CBNav?.canNativeBack()){closeViewer();history.back();return;}
+    closeViewer();location.assign(ref);return;
   }
   if(history.state?.cbPptFrom){
     // The viewer added exactly one history entry; flipping slides replaces it.

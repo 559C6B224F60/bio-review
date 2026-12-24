@@ -5,7 +5,7 @@
   const pages = new Set(['index.html','exam.html','review-guide.html']);
   const page = location.pathname.endsWith('/') ? 'index.html' : location.pathname.split('/').pop();
   const defaults = {'index.html':'#/','exam.html':'#focus','review-guide.html':''};
-  const KEY='cellbio-nav-last-v1', REV='20261224-3';
+  const KEY='cellbio-nav-last-v1', REV='20261224-4';
   function safe(raw) {
     if(typeof raw!=='string'||raw.length>800||/[\x00-\x20\\]/.test(raw))return null;
     const m=raw.match(/^(index\.html|exam\.html|review-guide\.html)(#[^#]*)?$/);

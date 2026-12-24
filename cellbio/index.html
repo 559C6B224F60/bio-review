@@ -1905,8 +1905,32 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
 /* A small contextual return, only when a sibling study page opened this view. */
 .cb-context-back{white-space:nowrap;flex-shrink:0;color:var(--cbb);font-size:12.5px;text-decoration:none}
 @media(max-width:620px){.bar .cb-context-back{max-width:86px;overflow:hidden;text-overflow:ellipsis;padding:5px 6px;font-size:11px}}
+
+/* Knowledge-unit active recall: original content remains intact. */
+.ku-controls{position:absolute;top:38px;right:0;z-index:3;display:flex;align-items:center;gap:6px}
+.ku-controls .ku-mark,.ku-controls .ku-action{position:static!important;float:none;margin:0;white-space:nowrap}
+.ku-controls .ku-action{appearance:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);font:600 12px/1 var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer}
+.ku-controls .ku-action:hover,.ku-controls .ku-action:focus-visible{color:var(--cbb);border-color:var(--cbb-2)}
+.ku-controls .ku-confirm{background:var(--gfp-bg);border-color:var(--gfp-line);color:var(--gfp)}
+.ku-controls .ku-reopen{border:0;background:transparent;padding:6px 3px;color:var(--ink-3)}
+.ku.ku-first-mark>h3:first-of-type{padding-right:148px}
+.ku.ku-recall-compact>h3:first-of-type{padding-right:188px}
+.ku-cue{margin:13px 0 7px;padding:12px 14px;border:1px dashed var(--rule);border-radius:8px;background:var(--surface-2);color:var(--ink-2);font:500 14px/1.65 var(--sans);letter-spacing:.015em;overflow-wrap:anywhere}
+@media screen{.ku.ku-recall-compact > :not(.ku-controls):not(h3):not(.ku-cue){display:none!important}}
+@media(max-width:560px){
+ .ku-controls{position:static;justify-content:flex-end;margin:4px 0 8px;max-width:100%;flex-wrap:wrap}
+ .ku>h3:first-of-type,.ku.ku-first-mark>h3:first-of-type,.ku.ku-recall-compact>h3:first-of-type{padding-right:0!important;margin-top:14px}
+ .ku-cue{font-size:13px;padding:10px 12px}
+}
+@media print{.ku-controls,.ku-cue{display:none!important}.ku>h3:first-of-type{padding-right:0!important}}
+/* Only the currently open menu is filled; active filters have a dot. */
+.gloss-page .gloss-pop-btn.filter-active:not([aria-expanded="true"]){color:var(--ink-2);background:var(--surface)}
+.gloss-page .gloss-pop-btn.filter-active::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cbb);flex:none}
+.gloss-page .gloss-pop-btn::after,.bar #btn-compare[aria-controls="gloss-source-pop"]::after,.bar #btn-more::after{content:"";display:inline-block;width:5px;height:5px;margin:0 2px 3px 1px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);opacity:.68;flex:none;transition:transform .14s ease}
+.gloss-page .gloss-pop-btn[aria-expanded="true"]::after,.bar #btn-compare[aria-expanded="true"]::after,.bar #btn-more[aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:0}
+@media(max-width:460px){.gloss-page .gloss-pop-btn::after{margin-right:0;width:4px;height:4px}.gloss-page .gloss-controls{gap:4px}}
 </style>
-<script src="navigation.js?v=3"></script>
+<script src="navigation.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -2608,7 +2632,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -3012,7 +3036,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -3591,7 +3615,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -4006,7 +4030,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -4622,7 +4646,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -5070,7 +5094,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -5706,7 +5730,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -6235,7 +6259,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -6675,7 +6699,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -7042,7 +7066,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -7720,7 +7744,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -8329,7 +8353,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -8778,7 +8802,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -9112,7 +9136,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -9695,7 +9719,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -10330,7 +10354,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <li><b>提纲覆盖</b>：左栏“提纲覆盖表”把复习提纲的每条要点挂到具体知识块，能一眼看到哪条还没写。</li>
     <li><b>名词</b>：正文里的虚下划线词，悬停或轻点看标准定义；名词页可遮解释、挖空、卡片背诵；“名词默写”练英文出题。</li>
     <li><b>仿真卷</b>：按提纲题型自动组卷，可计时、打印、交卷自评。</li>
-    <li><b>掌握标记</b>：每个知识块右上角有“掌握”；“看过”由停留时间自动记录，两者分开计入进度。</li>
+    <li><b>掌握标记</b>：先点击“掌握”主动回忆，再确认是否掌握；“看过”与“掌握”分开记录。</li>
     <li><b>自测与题库</b>：每节末尾有自测题，答案折叠；题库可按章、题型、状态筛选，错题自动进错题本。</li>
     <li><b>进度</b>：记在这台电脑的浏览器里，首页可以导出备份；换浏览器或挪动文件夹后可以导入。</li>
   </ul>
@@ -13137,6 +13161,7 @@ function route() {
   if (currentKey) routeScroll.set(currentKey, window.scrollY);
   currentKey = key;
   lastNonPpt = key;
+  clearFloatingTimers();closeGlossPopovers();closeGlossSources();
   body.classList.remove('g-hide', 'g-cloze', 'mtools');
   $('#btn-more')?.setAttribute('aria-expanded', 'false');
   const qd = $('#q-drop'); if (qd) qd.hidden = true;
@@ -14011,31 +14036,94 @@ function markHeat(key, cls) {
   const p = $$('#view .ku').find(k => k.dataset.key === key);
   if (p) p.classList.add(cls === 'master' ? 'mastered-block' : 'seen-block');
 }
+// Individually selected cues, based on the corresponding knowledge unit.
+const KU_RECALL_CUES = {"1218177412":"GTP帽 · 灾变/拯救 · 踏车","7e99bdb932":"研究层次 · 对象 · 发展史","08f802979e":"细胞学说 · 人物 · DNA里程碑","92e1bbd275":"研究内容 · 细胞学说 · 分子生物学","7de27a8fe2":"定义三要素 · 研究层次","7a56fa05e3":"观察工具 · 尺度 · 可见结构","501b932778":"基础地位 · 学科交叉","d02a998f34":"研究热点五类","31258e1158":"Hooke · Leeuwenhoek · 年代与对象","f0ed075dd4":"Schleiden · Schwann · Virchow","50176840b9":"生物统一性 · 三大发现","c67ebfaee2":"各阶段年代 · 代表成果","125a959fa4":"Avery · Watson–Crick · 意义","77558187e4":"年份 ↔ 人物 ↔ 成果","c1d30ac416":"人类基因组计划 · 后基因组","6ca0d893fa":"研究对象 · 分支举例","bacfacc53a":"细胞类型 · 研究内容","0861a6ab8f":"细胞生物学 · 细胞学说 · 模式生物","6ce8c6d60f":"Hooke / Leeuwenhoek · 细胞学 / 细胞生物学","ce95568da7":"人物 ↔ 年代 · 阶段起止","973dba8d32":"细胞共性 · 非细胞形态 · 原核与真核","ed5e052201":"病毒 · 细胞体积 · 原核/真核","eecfd5be63":"HIV · 原核/真核 · 模式生物","1cebe610fb":"结构 · 活动 · 遗传 · 发育","9d3911887e":"元素 · 小分子 · 大分子 · 共性","1b134e139d":"组织 · 遗传 · 能量 · 调控","00a6fb1689":"组成 · 病毒颗粒 · 增殖","f1bed16472":"构成物质 · 感染性 · 比较","bfe10741a6":"靶细胞 · 病毒生活史 · 关键酶","352bdb59e8":"病原类别 · 典型结构与疾病","a40e11b73e":"三种起源假说","445d9df80f":"细胞壁 · 尺寸 · 遗传信息","bbc56e2f3c":"细胞结构 · 光合作用","7cfb334a06":"三类古核 · 与真核的联系","d5ff8bbb17":"基本结构体系三类","c4b905c095":"尺度 · 核质比 · 表面积/体积","220c577768":"核 · DNA · 核糖体 · 细胞器","759fdfa3ab":"共有结构 · 各自特有结构","1b2f3dc78f":"红细胞 · 肌细胞 · 神经细胞","fe46223326":"代表物种 · 实验优势","12e975dc10":"三界 · 五界 · 六界 · 三域","a36a6dc301":"病毒颗粒 · 支原体 · 模式生物","92986f67d8":"病毒/朊病毒 · 原核/真核 · 细胞大小","ed05d541a6":"病毒与细胞尺寸 · 核糖体","681231bc9c":"形态观察 · 组分分析 · 培养与工程","5dac6a9a6c":"分辨率 · 荧光/电镜 · 离心 · 培养","bbb327aaef":"成像原理 · 定位 · 细胞工程","73eef0e140":"各方法 ↔ 原理 ↔ 用途","4f1c21c630":"两点分辨 · 公式 · λ与NA","7b829bdb2e":"各类光镜 · 荧光光路 · 共聚焦","02d3876c82":"TEM/SEM · 制样 · 成像","c003a2b61b":"针尖 · 隧道电流 · 分辨率","babfdb3148":"FACS · 荧光检测 · 分选","ecbed4389f":"转速 · 沉降 · 密度 · 结果","cb89bb98f3":"Feulgen · PAS · 四氧化锇","9e722ddf89":"免疫荧光 · 免疫电镜 · Western","640837648b":"原位杂交 · Southern · Northern","eb14205a94":"标记物 · 曝光 · 吸收波长","8d43ce955a":"取材 · 首次传代 · 细胞系/株","142ed1119c":"贴壁/悬浮 · 植物全能性","492dc3c260":"去除完整细胞 · 保留反应体系","e41d04eada":"融合方式 · 杂交瘤 · 筛选","ba80399f16":"分辨率 · 各显微镜 · 培养术语","48de5162fd":"TEM/SEM · 差速/密度 · 原代/传代","5482146232":"分辨率 · 离心公式 · 检测波长","ada27845e2":"膜组成 · 结构模型 · 跨膜运输","b713a465a4":"流动性 · 不对称性 · 钠钾泵","47ffbf0a69":"膜脂/蛋白 · 膜骨架 · 能量来源","6d7b6355c2":"膜脂 · 糖脂 · 膜蛋白 · 转运","4d845f3512":"表面与断裂面 · 内外方向","6b381a9ed2":"区域化 · 物质交换 · 信号","78b2fb2748":"历史模型 · 证据 · 流动镶嵌","c6e0c757e5":"两亲性 · 分类 · 结构与作用","64dc9e29b8":"糖链拓扑 · 糖基化 · 血型","55c947e1b7":"膜结合方式 · 分离方法","73cb2597f6":"两亲性 · 胶束 · 膜蛋白提取","5a9f5c47c8":"脂质 · 蛋白 · 糖链 · 证据","1de0195069":"脂肪酸 · 胆固醇 · 温度 · 运动方式","cd4f705069":"漂白 · 恢复曲线 · 可动组分","c00d8cf9fd":"组分 · 微区 · 功能","483c17eb84":"Spectrin · Actin · 锚定 · 作用","8cc3585f12":"糖萼 · 识别 · 表面特化","d4c2d8fc0c":"梯度 · 渗透 · 等渗","46f8b64244":"驱动力 · 膜蛋白 · 能量","57dda1660f":"通道/载体 · 饱和性 · 梯度","ceca38a71a":"E1/E2 · 磷酸化 · 离子计量","b79e82d358":"同向/反向 · 梯度耦联 · 葡萄糖","eaf72e0ad7":"内吞 · 外排 · 能量","0deeb394b4":"膜结构模型 · 脂筏 · 跨膜运输","8171bc23fd":"简单/协助 · 通道/载体 · 主动/协同","4280b4609e":"膜厚 · 化学比例 · 钠钾计量","7b965d5c6e":"ECM · 黏附分子 · 细胞连接","9866cb6e68":"胶原 · 整联蛋白 · 连接类型","51c52e34a7":"ECM组分 · 各连接 · 植物细胞壁","2e9e4c201e":"分布 · 主要成分 · 功能","238a655534":"三股螺旋 · 类型 · 组装与分布","b82c7e237a":"核心蛋白 · GAG · 含水性","046fe84820":"结构域 · 黏附 · 基底膜","c610177943":"α/β · 配体 · 骨架 · 信号","5e3c9b2d93":"基质 · 连接蛋白 · 骨架","a2bfcff2fc":"家族 · Ca²⁺依赖 · 白细胞外渗","2567e45882":"封闭 · 锚定 · 通讯","e766ffcd3e":"连接分子 · 骨架 · 位置","71a1915f37":"封闭带 · 跨膜蛋白 · 屏障","5311566d4a":"Connexin · 连接子 · 通道","65a1c6901f":"通透性 · 化学/电偶联 · 调节","c01f43a8ec":"结构 · 连通途径 · 运输","c788f83950":"保护 · 支撑 · 生长","bb4c4caa7f":"初生壁/次生壁 · 各组分","923d4d2171":"纤维素合成 · 基质成分运输","1cb5b16322":"ECM · 胶原 · 连接 · 胞间连丝","335b3c22c9":"整联/整合 · 桥粒/半桥粒 · 紧密/间隙","70868cd9d4":"基底膜 · 连接子 · 分子量","3f66dbcc3c":"ER · Golgi · 囊泡 · 溶酶体","02f529e4a9":"信号假说 · M6P · LDL · 衣被","4c71d30460":"内膜系统 · 蛋白合成与分选 · 内吞","01f1c05c35":"组成 · 代谢 · 蛋白质合成","af63870743":"细胞器 · 结构联系 · 功能联系","07f9a57958":"分泌 · 内吞 · 回收","b4d15e7e85":"微粒体 · 分级离心 · 脉冲追踪","ca4fdb14b1":"RER/SER · 形态 · 功能","ee8ff928ff":"信号肽 · SRP · 转位子","c35fef306d":"合成时序 · 靶细胞器 · 能量","f5183a5f68":"分子伴侣 · 质控 · 错折叠","b3dbc2a1d4":"Asn · 糖链前体 · 转移与修剪","80619e796f":"信号锚 · 起始/终止转移 · 拓扑","352173d0d0":"顺/中/反面 · TGN · 极性","ea85e11d74":"加工 · 修饰 · 分选","1a4c93c1ef":"Ser/Thr · 部位 · 与N-糖基化比较","5002f3f355":"出芽 · 靶向 · 系链 · 融合","5aff11cd72":"COPI · COPII · Clathrin · 方向","a6b421c930":"腔内/膜蛋白 · 回收信号 · 方向","6696b23167":"Rab · v/t-SNARE · 融合","543b3b07fc":"水解酶 · 酸性环境 · 自噬","ee6018bade":"cis-Golgi · M6P受体 · 内体","8d52cefb02":"贮积病 · I-cell病 · 酶缺陷","e8d121fc5d":"液泡种类 · 物质贮存 · 功能","c9ae64fd83":"吞噬 · 胞饮 · 受体依赖","9e31f0eeda":"受体 · 衣被 · 出芽与脱衣","d469d47f74":"ApoB-100 · LDLR · 内体 · 胆固醇","dc06229ded":"信号肽 · SRP · M6P · SNARE","f6160a9094":"共/后转移 · N/O糖基化 · 衣被","688f2943da":"信号肽 · SRP · 糖残基 · pH","51bc604be3":"微丝 · 微管 · 中间纤维 · 马达","3f4a410b03":"动态组装 · 运动 · 药物","371c3d7484":"结构与极性 · 功能 · 染色与药物","6b353f16fb":"三类骨架 · 蛋白组装","3595e7bd03":"支撑 · 定位 · 运动 · 分裂","8c952d5cad":"动态性 · 组装 · 调控","12abe7961e":"标记 · 提取 · 体外组装","41fd6da8d8":"Actin · G/F状态 · 正负端","da80ce6acb":"成核 · 临界浓度 · ATP","9b54f84b66":"细胞松弛素 · 鬼笔环肽 · 作用位点","aedfc8073f":"交联 · 封端 · 切断 · 马达","53c28049a7":"肌小节 · 横桥循环 · Ca²⁺","a647cdf899":"皮层 · 伪足 · 黏附 · 迁移","c74cfb7af9":"α/β二聚体 · 原丝 · 极性","4d36c5af41":"温度 · GTP · 临界浓度","980fed6539":"MAP · 紫杉醇 · 秋水仙素","6a01deffd0":"支撑 · 运输 · 纺锤体 · 马达方向","ea7030f57b":"中心粒 · 周围基质 · γ-tubulin","7bbcad4e47":"类型 · 结构单元 · 分布","c3b9bdb632":"二聚体 · 四聚体 · 极性","a8b478d9cd":"抗拉 · 核纤层 · 角蛋白病","8aadbe2945":"直径 · 亚基 · 核苷酸 · 极性","1e805c310f":"Myosin · Kinesin · Dynein","cb076cd20b":"Actin · Myosin II · 收缩时序","985d9ca8b7":"轴丝 · 基体 · 动力蛋白","0a688b5269":"踏车 · 动态不稳定 · 中心体","46b75bc449":"三类骨架 · 马达方向 · 药物","61f5679748":"直径 · 原丝数 · 组装条件","4dee8b350d":"核膜 · 核孔 · 染色质 · 核仁","92e6dd72ab":"NLS/Ran · 核小体 · 泛素","d0c9f208f7":"核结构 · 包装 · 基因表达","60e0a1277e":"内外核膜 · 核周腔 · ER","888eab8e58":"Lamin · 纤层结构 · 周期变化","5471a6e5c6":"对称结构 · 核篮 · 运输选择性","b55c41c884":"序列特征 · 位置 · 是否切除","38a8e851b3":"SV40大T抗原 · 突变 · 融合蛋白","12edfe04c0":"Importin · Ran · GTP循环","df1d929b84":"NES · Exportin · Ran","34d6646fe5":"DNA · 组蛋白 · 非组蛋白","025376f4aa":"组蛋白核心 · DNA长度 · H1","b380bd7521":"核小体 · 各级折叠 · 压缩比","31e4153a89":"凝缩程度 · 转录 · 类型","a482058a75":"复制起点 · 着丝粒 · 端粒","db0f5eb3ee":"FC · DFC · GC · NOR","e2ae545d80":"rRNA转录/加工 · 核糖体装配","888af84181":"乳糖 · LacI · CAP · 葡萄糖","d266189e37":"顺式元件 · 转录因子 · 增强子","0dbf26cabb":"DNA甲基化 · 组蛋白修饰 · 重塑","4691182240":"转录 · RNA加工 · 翻译 · 蛋白质","e0ff5da0d7":"N端残基 · 半衰期 · 降解","cb5bfb3825":"E1/E2/E3 · 泛素链 · 26S","3ae4aea95c":"核纤层 · NPC · NLS · 核小体","544b8eaa12":"常/异染色质 · NLS/NES · 核糖体","a1ac7278d7":"NPC · 核小体长度与尺寸","04325dad94":"通讯 · 受体 · G蛋白 · 第二信使","0017df47d6":"cAMP · PIP₂ · Ca²⁺ · 脱敏","e742f1d4c8":"信号分类 · GPCR · 两条主通路","8095842973":"通讯方式 · 距离 · 举例","47a4666350":"化学性质 · 作用距离 · 例子","afecfe228e":"定位 · 识别 · 转导 · 特性","3b32b6610b":"信号位置 · 第二信使举例","69bbd2b040":"磷酸化 · 级联 · 放大与终止","9e3cc4cd4a":"通道 · GPCR · 酶联受体","9a14d694a3":"快速/慢速 · 蛋白活性/表达","4b41a30c6c":"跨膜次数 · 配体 · 胞内耦联","2ca14b165d":"αβγ · Gs/Gi/Gq · 效应器","734ab84175":"GDP/GTP · 亚基 · GTPase","d3c37496d0":"GRK · Arrestin · 内吞","06d817033d":"霍乱 · 百日咳 · G蛋白","a9f78301eb":"Gs · AC · cAMP · PKA","ed9f457e78":"激素 · 糖原代谢 · 激酶级联","aeaf7b2ef3":"PKA · 细胞核 · CREB","1ed692bf59":"Gs/Gi · AC · 信号终止","87fab83c4b":"Gq · PLC · PIP₂ · 两条支路","65e150ccb3":"胞内外Ca²⁺ · 储库 · 恢复","4d1b47f9b1":"NO · 靶酶 · cGMP · 效应","a69ae3aa37":"受体 · 第二信使 · GPCR · 激酶","63c6336a82":"Gs/Gi · cAMP/PIP₂ · IP₃/DAG","b8a2ec863b":"跨膜次数 · 基态浓度 · 信号放大","33d1e14438":"细胞周期 · MPF · 同步化 · 分裂","d941ed2d3c":"PCC · CDK/Cyclin · 有丝分裂","feee4fc764":"周期分期 · 调控 · 同步 · 胞质分裂","9ea8385eb8":"增殖 · 生长发育 · 更新","fbcf6b7f56":"G₁/S/G₂/M · 各期事件","4383d01e0e":"周期长短 · 三类增殖状态","b2f8386250":"细胞融合 · 时期差异 · 结论","8b6ee35e02":"催化/调节亚基 · 周期变化","39da2613a4":"Cdc2 · Cyclin B · Wee1/Cdc25","6401fc8558":"不同期 · CDK/Cyclin组合 · 检查点","728d4fe5a0":"人物 · 实验生物 · 成果","deabfaad18":"细胞群 · 同一周期阶段","04c55db0c9":"天然同步实例 · 优缺点","c98491b1cc":"离心 · 振荡 · 分选","19b62b9c81":"阻断剂 · 作用时期 · 释放","6848236f51":"染色质 · 核仁 · 中心体","53a496181c":"核膜 · 动粒 · 微管捕获","264b18ad0d":"赤道板 · 双向附着 · 检查点","530cb6f660":"姐妹染色单体 · A/B期 · 分离","db3c4fa15b":"核膜 · 核仁 · 染色体解凝","7dc33f3bb5":"定义 · 位置 · 微管连接","b43af44366":"收缩环 · 肌动蛋白 · 分裂沟","b8a393c9f0":"成膜体 · 囊泡 · 细胞板","3039b58c6b":"方向 · 骨架 · 膜的来源","b54c5bdb59":"周期 · PCC · MPF · 同步化","169c9bf5c7":"CDK/Cyclin · Wee1/Cdc25 · 着丝粒/动粒","aec4a84596":"周期长度 · MPF亚基 · 磷酸化位点","777542e824":"表型 · 癌基因 · 致癌因素 · 防治","0de8f52ce5":"原癌/抑癌 · 激活机制 · 转移","9d4fd83fb6":"癌细胞特征 · 癌变学说 · 治疗","7ebe253def":"肿瘤 · 良恶性 · 癌细胞","71052e70a3":"核质比 · 核形态 · 细胞器","989cc03aaa":"增殖信号 · 周期 · 永生化","5cb20cc2f5":"基底膜 · ECM降解 · 转移步骤","e59c08e107":"黏附 · 连接 · 微环境","74ac42072b":"蛋白表达 · 特异标志 · 转录","2610bdf738":"密度调控 · 基质依赖 · 体外特征","d8521bf6de":"代谢 · 分化 · 遗传不稳定","9cbc45a8f9":"原癌基因 · 癌基因 · 抑癌基因","08c9a2a3bd":"生长因子 · 受体 · 信号 · 转录因子","f72833f4f2":"Rb · p53 · 功能与失活","003782004d":"突变 · 扩增 · 重排 · 插入","e2a2d34c9b":"化学类别 · 代谢活化 · DNA损伤","1e2c92b69a":"病毒 · 感染 · 病毒基因","639bdb242b":"电离辐射 · 紫外线 · DNA损伤","7823c5e177":"起始 · 促进 · 进展 · 多重突变","6e5d717cd6":"手术 · 放疗 · 化疗 · 局限","007c1f2edc":"靶向 · 免疫 · 分化诱导","4fc13fa9b9":"原癌基因 · 抑癌基因 · 转移","5d6b0788d4":"癌基因/原癌基因 · 癌/良性肿瘤","f14bebde6a":"核质比 · 基因扩增 · 癌变时间","82ed289ce1":"衰老 · 学说 · 凋亡 · Caspase","dfac38b6ef":"Hayflick · 端粒 · 凋亡/坏死","d92bc4f8a7":"衰老机制 · 凋亡表型 · 信号通路","f59321fab1":"增殖能力 · 代谢 · 基因表达","8dda8fcb30":"成纤维细胞 · 传代 · 核决定","918ffe7b72":"体内细胞类型 · 更新速度","c55f3acc03":"细胞核 · 线粒体 · 脂褐素","85bffc642b":"遗传程序 · 损伤积累 · 代表假说","098e0d10a4":"ROS · 来源 · 损伤 · 防御","6ffc2f7555":"末端复制 · 缩短 · 端粒酶","912e5491de":"程序性 · 形态 · 生理意义","e8abda080e":"人物 · 形态证据 · 模式生物","c901aa27cc":"启动性质 · 调控与损伤","518e48c9d7":"起因 · 形态 · DNA · 炎症","49ec22af0e":"皱缩 · 小体形成 · 清除","d1bf76c589":"DNA断裂 · 膜变化 · 蛋白酶","d00d384b30":"内外刺激 · 生理/病理条件","7d8805ebdb":"起始/执行 · 前体激活 · 底物","fa9b577af3":"Bcl-2家族 · 细胞色素c · 级联","14d67ee0a2":"底物 · 骨架/核 · DNA损伤","b8b56f7c29":"衰老 · Hayflick · 端粒 · 凋亡","9aad098234":"凋亡/坏死 · 小体/碎片 · 梯状/弥散","df6438c9e0":"传代次数 · DNA片段 · 线虫","1bc54d3c63":"差异表达 · 全能性 · 决定","bf925ac815":"分化术语 · 分子证据 · Hox","ed4ffdde11":"细胞分化 · 课件相关章节","d423700aa9":"发育 · 稳定差异 · 实质","e501ffe2c9":"Southern/Northern · 三种细胞 · 基因表达","f374b53e69":"管家/奢侈基因 · 表达范围","ae311553e5":"时空特异 · 组合调控 · 表达水平","0bd8bf2356":"单细胞与多细胞 · 分化意义","e78819d01d":"起点 · 终点 · 典型实例","4cf790c60a":"受损重建 · 不同层次","4352f4d8ba":"发育潜能范围 · 各类实例","3eb6a2195f":"自我更新 · 分化潜能 · 来源","cb833845c2":"医学应用 · 免疫排斥 · 伦理","ab208b306a":"近端/远端信号 · 传递方式","7cbc7b23cc":"表达谱 · 正反馈 · 染色质","1b344cf83b":"卵裂 · 决定子 · 不均一性","baaa3a4303":"胚胎诱导 · 位置效应 · 实例","e86764b133":"环境 · 染色体消减 · 核重排","6c372d559b":"同源框 · 同源异形结构域 · 功能","497bf48840":"转录因子 · 肌细胞决定 · 靶基因","017500dd30":"分化 · 管家基因 · 干细胞 · 决定","5e7102ceb2":"管家/奢侈 · 全能/多能 · 转/去分化","d20a191cf0":"同源框长度 · Southern/Northern","77b5801d6b":"细胞学说/起源 · 原核/真核 · 显微镜","ee1efe0eb3":"膜脂/膜蛋白 · 各种运输","fdb2b01b3e":"整联/整合 · 桥粒/半桥粒 · 连接","2989b5b871":"信号肽/导肽 · 共/后转移 · 分选","5b654cc7e5":"三种骨架 · 马达 · 药物","52626dc34c":"染色质/染色体 · 核孔 · 核小体","8c27a76b72":"第一/第二信使 · Gs/Gi · 通路","46287c0e05":"CDK/Cyclin · Wee1/Cdc25 · 分裂期","120f798199":"癌基因/原癌基因/抑癌基因","d7f8c1401b":"凋亡/坏死 · 端粒 · Caspase","2923356d3d":"管家/奢侈 · 分化潜能","d2ebf41cc6":"运输 · 连接 · 分选 · 骨架 · 周期","614c8ffb88":"人物/实验 · 方法 · 结论","e738060299":"膜蛋白融合 · FRAP · 转运实验","958495dbf2":"黏附阻断 · 连接结构 · 结果","3eba5df36a":"Palade · 蛋白分选 · M6P · LDL","8f5cf18400":"滑丝模型 · 骨架组装 · 药物","4227b20eb3":"NLS · 核输入 · 基因表达","0d334f8110":"受体结合 · 第二信使 · 信号","d1794a4484":"PCC · MPF · 酵母突变","0a22cd23ed":"Rous · 原癌基因 · 抑癌基因","453c0761ba":"Hayflick · 凋亡 · 端粒","56c8f98e9f":"诱导 · 移植 · 选择性表达","4e5c3d5a6e":"细胞松弛素 · 紫杉醇 · 秋水仙素","1c146444b4":"哇巴因 · 转运靶点 · 离子变化","c6610de9e8":"霍乱/百日咳毒素 · 信号效应","7036e3e053":"抑制剂 · 合成靶点 · 表型","f62507d0de":"药物 · Caspase · 细胞器","cd3bd3f65c":"伊马替尼 · 靶点 · 机制","169c55ef57":"实验目的 · 药物选择 · 原理","a9251b407b":"靶点 · 分子效应 · 细胞表型"};
+function syncFirstMark() {
+  const units=$$('.content .ku',view);
+  units.forEach(k=>k.classList.remove('ku-first-mark'));
+  const first=units.find(k=>k.offsetParent!==null);
+  if(first)first.classList.add('ku-first-mark');
+  for(const k of units){
+    const btn=k.querySelector('.ku-mark');
+    if(btn&&!store.master[k.dataset.key])btn.textContent=k===first?'点击标记掌握':'掌握';
+  }
+}
 function syncMarks() {
   $$('.ku', view).forEach(k => {
     const btn = k.querySelector('.ku-mark');
     if (!btn) return;
-    const on = !!store.master[k.dataset.key];
-    btn.setAttribute('aria-pressed', String(on));
-    btn.title = on ? '已掌握，点击取消' : '标记为已掌握';
-    k.classList.toggle('mastered-block', on);
+    if(!k.querySelector('.ku-controls')){
+      const controls=document.createElement('div');
+      controls.className='ku-controls';
+      btn.before(controls);controls.append(btn);
+      for(const [action,label,cls] of [['no','未掌握','ku-no'],['yes','确定掌握','ku-confirm'],['expand','展开正文','ku-reopen']]){
+        const box=document.createElement('button');
+        box.type='button';box.className='ku-action '+cls;box.dataset.recallAction=action;box.textContent=label;box.hidden=true;controls.append(box);
+      }
+      const cue=document.createElement('p');
+      cue.className='ku-cue';cue.hidden=true;
+      cue.textContent=KU_RECALL_CUES[k.dataset.key]||k.dataset.title||'回忆本知识点';
+      const title=k.querySelector(':scope > h3');
+      if(title)title.after(cue);else controls.after(cue);
+    }
+    renderKuState(k);
   });
+  syncFirstMark();
+}
+function renderKuState(k) {
+  const key=k.dataset.key, btn=k.querySelector('.ku-mark'), cue=k.querySelector('.ku-cue');
+  if(!btn||!cue)return;
+  const mode=k.dataset.recallState||'', pending=mode==='pending', compact=pending||mode==='confirmed', on=!!store.master[key];
+  k.classList.toggle('ku-recall-compact',compact);
+  k.classList.toggle('mastered-block',on);
+  btn.hidden=pending;
+  btn.setAttribute('aria-pressed',String(on));
+  btn.textContent=on?'已掌握':k.classList.contains('ku-first-mark')?'点击标记掌握':'掌握';
+  btn.title=on?'点击取消掌握并恢复正文':'点击回忆并确认掌握';
+  cue.hidden=!compact;
+  k.querySelector('.ku-no').hidden=!pending;
+  k.querySelector('.ku-confirm').hidden=!pending;
+  k.querySelector('.ku-reopen').hidden=mode!=='confirmed';
+}
+function setKuRecall(k,mode,focusTarget) {
+  const top=k.getBoundingClientRect().top;
+  k.dataset.recallState=mode;
+  renderKuState(k);syncReciteFocusables();updateStatus();
+  const target=focusTarget&&k.querySelector(focusTarget);
+  if(target)target.focus({preventScroll:true});
+  if(mode&&k.getBoundingClientRect().bottom<barH()+45)window.scrollBy({top:top-barH()-12,behavior:'instant'});
+}
+function commitKuMaster(k,on) {
+  const key=k.dataset.key;
+  if(on)store.master[key]=Date.now();else delete store.master[key];
+  saveStore();updateProgress();
+  $$(`.hcell[data-key="${key}"]`).forEach(c=>c.classList.toggle('master',on));
+  if ($('#home-stats')) refreshHome();
 }
 function setupMarks() {
   view.addEventListener('click', e => {
-    const btn = e.target.closest('.ku-mark');
-    if (!btn) return;
-    const key = btn.dataset.key;
-    if (!key) return;
-    if (store.master[key]) delete store.master[key]; else store.master[key] = Date.now();
-    const on = !!store.master[key];
-    btn.setAttribute('aria-pressed', String(on));
-    btn.title = on ? '已掌握，点击取消' : '标记为已掌握';
-    btn.closest('.ku')?.classList.toggle('mastered-block', on);
-    saveStore();
-    updateProgress();
-    $$(`.hcell[data-key="${key}"]`).forEach(c => c.classList.toggle('master', on));
-    if ($('#home-stats')) refreshHome();
+    const btn=e.target.closest('.ku-mark, .ku-action');
+    const k=btn?.closest('.ku');
+    if(!k||!k.dataset.key||!k.querySelector('.ku-controls'))return;
+    if(btn.classList.contains('ku-mark')){
+      if(store.master[k.dataset.key]){
+        commitKuMaster(k,false);setKuRecall(k,'','.ku-mark');
+      }else{
+        for(const other of $$('.ku[data-recall-state="pending"]',view))if(other!==k)setKuRecall(other,'');
+        hideTerm(true);setKuRecall(k,'pending','.ku-no');
+      }
+      return;
+    }
+    const action=btn.dataset.recallAction, pending=k.dataset.recallState==='pending';
+    if(action==='no'&&pending)setKuRecall(k,'','.ku-mark');
+    else if(action==='yes'&&pending){
+      commitKuMaster(k,true);setKuRecall(k,'confirmed','.ku-mark');
+    }else if(action==='expand'&&k.dataset.recallState==='confirmed')setKuRecall(k,'','.ku-mark');
+  });
+  view.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    const k=e.target.closest('.ku[data-recall-state="pending"]');
+    if(k)setKuRecall(k,'','.ku-mark');
   });
 }
 
@@ -14043,7 +14131,7 @@ function setupMarks() {
 function reciteTargets() {
   const only3 = body.classList.contains('only3');
   return $$('.content strong:not(.lbl), .eve-page strong:not(.lbl), .col-page strong:not(.lbl)', view)
-    .filter(s => !s.closest('section.quiz, .q-inline-exp, .q-ans') && (!only3 || !s.closest('section.ku:not([data-stars="3"])')));
+    .filter(s => !s.closest('section.quiz, .q-inline-exp, .q-ans, .ku-recall-compact') && (!only3 || !s.closest('section.ku:not([data-stars="3"])')));
 }
 function syncReciteFocusables() {
   const on = body.classList.contains('recite');
@@ -14055,6 +14143,7 @@ function syncReciteFocusables() {
 function applyModes() {
   body.classList.toggle('recite', !!store.prefs.recite);
   body.classList.toggle('only3', !!store.prefs.only3);
+  syncFirstMark();
   const rb = $('#btn-recite'), ob = $('#btn-only3');
   if (rb) {
     rb.setAttribute('aria-pressed', String(!!store.prefs.recite));
@@ -14100,13 +14189,90 @@ function closeGlossSources(){
   if(pop)pop.hidden=true;
   if(button){if(isGlossPage())button.setAttribute('aria-expanded','false');else button.removeAttribute('aria-expanded');}
 }
-function toggleGlossSources(){
-  if(!isGlossPage())return;
-  const pop=$('#gloss-source-pop'), b=$('#btn-compare');
-  if(!pop||!b)return;
-  const open=pop.hidden;
-  pop.hidden=!open;
-  b.setAttribute('aria-expanded',String(open));
+// Floating menus open with mouse hover, but clicks and keyboard still work.
+// Delay only the exit/switch, so a diagonal move through the gap is forgiving.
+let floatingOpenTimer=0,floatingCloseTimer=0;
+function clearFloatingTimers(){clearTimeout(floatingOpenTimer);clearTimeout(floatingCloseTimer);}
+function floatingPair(node){
+  if(!node?.closest)return null;
+  const trigger=node.closest('[data-gpop], #btn-compare[aria-controls="gloss-source-pop"]');
+  if(trigger)return{button:trigger,panel:document.getElementById(trigger.dataset.gpop||'gloss-source-pop')};
+  const pop=node.closest('.gloss-pop, #gloss-source-pop');
+  if(pop)return{button:pop.id==='gloss-source-pop'?$('#btn-compare'):view.querySelector('[data-gpop="'+pop.id+'"]'),panel:pop};
+  return null;
+}
+function anyFloatingOpen(){return [...$$('.gloss-pop',view),$('#gloss-source-pop')].some(p=>p&&!p.hidden);}
+function openFloating(pair){
+  if(!pair?.button?.isConnected||!pair.panel||pair.button.offsetParent===null)return;
+  closeGlossPopovers();closeGlossSources();
+  document.dispatchEvent(new Event('cb-close-search'));
+  pair.panel.hidden=false;pair.button.setAttribute('aria-expanded','true');
+  if(pair.panel.id==='g-toc'){
+    const active=pair.panel.querySelector('[aria-current="true"]');
+    if(active){const r=active.getBoundingClientRect(),b=pair.panel.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)pair.panel.scrollTop+=r.top-b.top-16;}
+  }
+}
+function mouseMenuClick(e){return e?.pointerType==='mouse'||(!e?.pointerType&&e?.detail>0&&matchMedia('(hover:hover) and (pointer:fine)').matches);}
+function toggleFloating(button,e){
+  const pair=floatingPair(button);if(!pair?.panel)return;
+  const open=pair.panel.hidden||mouseMenuClick(e);
+  clearFloatingTimers();
+  if(open)openFloating(pair);else{closeGlossPopovers();closeGlossSources();}
+}
+function bindHoverMenus(){
+  let toolsTimer=0,keyboardMenu=false;
+  document.addEventListener('pointerdown',()=>{keyboardMenu=false},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))keyboardMenu=true},true);
+  const toolArea=n=>n?.closest?.('#btn-more,#tools');
+  const setTools=on=>{body.classList.toggle('mtools',on);$('#btn-more')?.setAttribute('aria-expanded',String(on));if(!on)closeGlossSources();};
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse')return;
+    const pair=floatingPair(e.target), previous=floatingPair(e.relatedTarget);
+    if(pair?.panel&&pair.button){
+      clearFloatingTimers();
+      if(pair.panel.hidden&&pair.button.contains(e.target)&&pair.panel!==previous?.panel){
+        if(anyFloatingOpen())floatingOpenTimer=setTimeout(()=>openFloating(pair),75);
+        else openFloating(pair);
+      }
+    }
+    if(toolArea(e.target)){
+      clearTimeout(toolsTimer);
+      if(e.target.closest('#btn-more')&&$('#btn-more').offsetParent!==null)setTools(true);
+    }
+  });
+  document.addEventListener('pointerout',e=>{
+    if(e.pointerType!=='mouse')return;
+    const pair=floatingPair(e.target),next=floatingPair(e.relatedTarget);
+    if(pair?.panel&&pair.panel!==next?.panel){
+      clearFloatingTimers();
+      if(!pair.panel.hidden)floatingCloseTimer=setTimeout(()=>{
+        if(pair.panel.matches(':hover')||pair.button?.matches(':hover')||(keyboardMenu&&pair.panel.contains(document.activeElement)))return;
+        closeGlossPopovers();closeGlossSources();
+      },240);
+    }
+    if(toolArea(e.target)&&!toolArea(e.relatedTarget)){
+      clearTimeout(toolsTimer);toolsTimer=setTimeout(()=>{
+        if(!(keyboardMenu&&$('#tools')?.contains(document.activeElement))&&!$('#tools')?.matches(':hover')&&!$('#btn-more')?.matches(':hover'))setTools(false);
+      },250);
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){
+      const pair=floatingPair(e.target);
+      if(pair?.button===e.target&&pair.panel){e.preventDefault();openFloating(pair);pair.panel.querySelector('a,button,input,select')?.focus();}
+    }
+    if(e.key==='Escape'){
+      const pair=floatingPair(e.target)||[...$$('[data-gpop]',view),$('#btn-compare')].map(floatingPair).find(p=>p?.panel&&!p.panel.hidden);
+      if(pair?.panel&&!pair.panel.hidden)pair.button?.focus({preventScroll:true});
+      clearFloatingTimers();closeGlossPopovers();closeGlossSources();
+    }
+  });
+  document.addEventListener('focusin',e=>{
+    if(e.target.closest('.searchbox')){clearFloatingTimers();closeGlossPopovers();closeGlossSources();}
+  });
+}
+function toggleGlossSources(e){
+  if(isGlossPage())toggleFloating($('#btn-compare'),e);
 }
 function syncContextTools(){
   const gloss=isGlossPage();
@@ -14154,13 +14320,9 @@ function bindModes() {
     setRecite(!store.prefs.recite);
   });
   document.addEventListener('click',e=>{
-    if(!e.target.closest('#gloss-sticky'))closeGlossPopovers();
-    if(!e.target.closest('#compare-control'))closeGlossSources();
+    if(!floatingPair(e.target)){clearFloatingTimers();closeGlossPopovers();closeGlossSources();}
   });
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape')return;
-    closeGlossPopovers();closeGlossSources();
-  });
+  bindHoverMenus();
   $('#btn-reveal-all')?.addEventListener('click', () => {
     const strongs = reciteTargets();
     const allShown = strongs.every(s => s.classList.contains('shown'));
@@ -14171,6 +14333,7 @@ function bindModes() {
   $('#btn-only3').addEventListener('click', () => {
     store.prefs.only3 = !store.prefs.only3; saveStore();
     body.classList.toggle('only3', store.prefs.only3);
+    syncFirstMark();
     $('#btn-only3').setAttribute('aria-pressed', String(store.prefs.only3));
     syncReciteFocusables();
     updateStatus();
@@ -14518,8 +14681,8 @@ function bindViewer() {
 /* ================= 对照阅读（右侧栏） ================= */
 let cmpBlockKey = null, cmpDeck = null, cmpPage = 1, cmpFollow = true;
 function bindCompare() {
-  $('#btn-compare').addEventListener('click', () => {
-    if(isGlossPage()){toggleGlossSources();return;}
+  $('#btn-compare').addEventListener('click', e => {
+    if(isGlossPage()){toggleGlossSources(e);return;}
     if (currentPid === null) {
       toast('请在任意章节或专题页面开启「对照课件」');
       return;
@@ -14789,13 +14952,15 @@ function bindSearchBar() {
   const q = $('#q'), drop = $('#q-drop'), clr = $('#q-clear');
   let timer = 0, activeIdx = -1;
   const close = () => { clearTimeout(timer); drop.hidden = true; activeIdx = -1; };
+  document.addEventListener('cb-close-search',close);
 
   const renderQuickLauncher = () => {
-    const hot = ['TCA', 'Km', 'P/O', '等电点', '化学渗透', '糖异生', 'a-酮戊二酸', '解偶联'];
+    const hot = ['钠钾泵', 'LDL', 'PIP₂', 'cAMP', '核孔', '微管', 'MPF', '细胞凋亡'];
     drop.innerHTML = `<div class="q-sec-h">快捷直达</div>
-      <a class="q-item" href="#/eve">考前一页（易混 · 公式 · 数字合订）<span class="qt">冲刺</span></a>
-      <a class="q-item" href="#/quiz">题库与错题本（291 题互动刷题）<span class="qt">自测</span></a>
-      <a class="q-item" href="#/gloss">细胞生物学名词解释精编版（卡片背诵）<span class="qt">名词</span></a>
+      <a class="q-item" href="#/gloss">名词解释<span class="qt">背诵</span></a>
+      <a class="q-item" href="exam.html#2026">2026 拔尖基地真题<span class="qt">真题</span></a>
+      <a class="q-item" href="exam.html#focus">重点问答<span class="qt">8 题</span></a>
+      <a class="q-item" href="#/quiz">题库与错题本<span class="qt">自测</span></a>
       <div class="q-sec-h">高频考点热词</div>
       <div class="q-chips">${hot.map(w => `<button class="q-chip" type="button" data-hot="${w}">${w}</button>`).join('')}</div>`;
     drop.hidden = false;
@@ -14899,6 +15064,21 @@ function bindSearchBar() {
     if (location.hash.startsWith('#/search')) return;
     if (q.value.trim()) q.dispatchEvent(new Event('input'));
     else renderQuickLauncher();
+  });
+  const searchBox=q.closest('.searchbox');
+  let leaveSearch=0;
+  searchBox?.addEventListener('pointerenter',e=>{
+    if(e.pointerType!=='mouse'||location.hash.startsWith('#/search'))return;
+    clearTimeout(leaveSearch);
+    if(drop.hidden){
+      clearFloatingTimers();closeGlossPopovers();closeGlossSources();
+      if(q.value.trim())q.dispatchEvent(new Event('input'));else renderQuickLauncher();
+    }
+  });
+  searchBox?.addEventListener('pointerleave',e=>{
+    if(e.pointerType!=='mouse')return;
+    clearTimeout(leaveSearch);
+    leaveSearch=setTimeout(()=>{if(!searchBox.matches(':hover')&&document.activeElement!==q&&!drop.contains(document.activeElement))close()},240);
   });
   document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) close(); });
 }
@@ -15362,15 +15542,7 @@ function redrawGlossFilter(){
 function initGloss(resume) {
   $('#gloss-sticky').addEventListener('click',e=>{
     const btn=e.target.closest('[data-gpop]');
-    if(!btn)return;
-    const pop=document.getElementById(btn.dataset.gpop);
-    if(!pop)return;
-    const open=pop.hidden;
-    closeGlossPopovers();
-    if(open){
-      pop.hidden=false;btn.setAttribute('aria-expanded','true');
-      if(pop.id==='g-toc'){const active=pop.querySelector('[aria-current="true"]');if(active){const r=active.getBoundingClientRect(), b=pop.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)pop.scrollTop+=r.top-b.top-16;}}
-    }
+    if(btn)toggleFloating(btn,e);
   });
   document.querySelector('.gloss-page .tabs')?.addEventListener('click', e => {
     const b = e.target.closest('.tab');
@@ -16200,8 +16372,8 @@ function bindNavMisc() {
     $('#btn-menu').setAttribute('aria-expanded', 'false');
     $('#scrim').hidden = true;
   });
-  $('#btn-more').addEventListener('click', () => {
-    const on = !body.classList.contains('mtools');
+  $('#btn-more').addEventListener('click', e => {
+    const on = mouseMenuClick(e)||!body.classList.contains('mtools');
     body.classList.toggle('mtools', on);
     $('#btn-more').setAttribute('aria-expanded', String(on));
   });
@@ -16218,6 +16390,7 @@ function bindNavMisc() {
     if (!e.target.closest('#tools') && !e.target.closest('#btn-more')) {
       body.classList.remove('mtools');
       $('#btn-more')?.setAttribute('aria-expanded', 'false');
+      closeGlossSources();
     }
   });
   document.addEventListener('keydown', e => {
@@ -16253,7 +16426,7 @@ function bindNavMisc() {
     else if (e.key === '3' && quizState.mode !== 'practice' && !$('#btn-only3').hidden) { $('#btn-only3').click(); }
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 780) body.classList.remove('mtools');
+    if (window.innerWidth > 780) {body.classList.remove('mtools');$('#btn-more')?.setAttribute('aria-expanded','false');}
     if (window.innerWidth > 960 && $('#side')?.classList.contains('open')) {
       $('#side').classList.remove('open');
       $('#btn-menu')?.setAttribute('aria-expanded', 'false');

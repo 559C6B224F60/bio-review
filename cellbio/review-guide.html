@@ -51,8 +51,13 @@ a:hover{color:var(--accent)}h3{color:var(--ink)}.crumb{display:flex;gap:8px;alig
 #guide-find-results{max-height:40vh;overflow:auto}#guide-find-results a{display:block;text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--rule);font-size:13px}
 .ch-ref{font-size:11.5px;font-weight:400;color:var(--secondary);margin-left:8px;white-space:nowrap}#practice-ratings .good{color:var(--accent);border-color:var(--rule)}#practice-ratings .again{color:var(--secondary);border-color:var(--rule)}
 @media print{html[data-theme]{color-scheme:light;--paper:#fff;--ink:#000;--secondary:#333;--rule:#ccc;--soft:#eee;--accent:#000}.crumb,.ch-ref{display:none}}
+
+#guide-find-box{position:absolute;top:calc(100% + 6px);left:0;z-index:12;width:min(380px,100%);padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;box-shadow:0 7px 26px rgba(20,26,45,.14)}
+#find-toggle[aria-expanded="true"]{color:var(--accent);background:var(--soft)}
+#find-toggle::after{content:"";display:inline-block;width:5px;height:5px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin:0 0 3px 6px;opacity:.7}
+#find-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:0}
 </style>
-<script src="navigation.js?v=3"></script>
+<script src="navigation.js?v=4"></script>
 </head>
 <body><script>try{const t=JSON.parse(localStorage.getItem("cb-site-v1")||"{}").prefs?.theme;if(["paper","day","night"].includes(t))document.documentElement.dataset.theme=t}catch(e){}</script><main>
 <header><nav class="crumb" aria-label="返回复习站"><a data-cb-back href="index.html#/">← 返回复习站</a><span class="sep">/</span><a href="exam.html#papers">历年真题</a></nav><div class="kicker">CELL BIOLOGY · EXAM REVIEW</div><h1>细胞生物学
@@ -2129,10 +2134,30 @@ const ms=['c4','c4','c5','c6','c6','c6','c9','c10','c11','c11','c11','c12','c12'
 const topics=[...document.querySelectorAll('section.level3 > h3')].map(h=>({h,sec:h.parentElement,title:h.textContent.trim()}));
 for(const {h,title} of topics){const m=title.match(/^(M?)(\d{2})\b/);if(!m)continue;const c=(m[1]?ms:qs)[Number(m[2])-1];if(!c)continue;const a=document.createElement('a');a.className='ch-ref';a.href='index.html#/'+c;a.textContent='原章 ↗';a.title='返回原站章节与课件';h.append(a);}
 const toggle=document.getElementById('find-toggle'),box=document.getElementById('guide-find-box'),input=document.getElementById('guide-find'),out=document.getElementById('guide-find-results');
-toggle.addEventListener('click',()=>{box.hidden=!box.hidden;toggle.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)input.focus()});
+let hoverTimer=0,keyboard=false;
+const setFind=(open,focus=false)=>{
+  clearTimeout(hoverTimer);
+  box.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){
+    const bar=toggle.parentElement, br=bar.getBoundingClientRect(),tr=toggle.getBoundingClientRect();
+    box.style.left=Math.max(0,Math.min(tr.left-br.left,br.width-box.offsetWidth))+'px';
+    if(focus)input.focus();
+  }
+};
+const closeFindSoon=e=>{if(e.pointerType!=='mouse')return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!box.matches(':hover')&&!toggle.matches(':hover')&&document.activeElement!==input&&!(keyboard&&box.contains(document.activeElement)))setFind(false)},240)};
+for(const el of [toggle,box]){
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(hoverTimer);if(box.hidden)setFind(true)}});
+  el.addEventListener('pointerleave',closeFindSoon);
+}
+toggle.addEventListener('pointerdown',()=>keyboard=false);
+toggle.addEventListener('click',e=>{const mouse=e.pointerType==='mouse'||(!e.pointerType&&e.detail>0&&matchMedia('(hover:hover) and (pointer:fine)').matches);setFind(mouse||box.hidden,true)});
+document.addEventListener('click',e=>{if(!box.contains(e.target)&&!toggle.contains(e.target))setFind(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboard=true;if(e.key==='Escape'&&!box.hidden){setFind(false);toggle.focus({preventScroll:true})}if(e.key==='ArrowDown'&&e.target===toggle){e.preventDefault();setFind(true,true)}});
+window.addEventListener('resize',()=>{if(!box.hidden)setFind(false)});
+
 input.addEventListener('input',()=>{out.replaceChildren();const query=input.value.trim().toLowerCase();if(!query)return;const words=query.split(/\s+/), results=topics.map(t=>({t,score:words.every(w=>t.title.toLowerCase().includes(w))?2:words.every(w=>t.sec.textContent.toLowerCase().includes(w))?1:0})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,12);
 if(!results.length){out.textContent='没有匹配项，试试缩短关键词。';return;}
-for(const {t} of results){const a=document.createElement('a');a.href='#'+t.sec.id;a.textContent=t.title;a.setAttribute('role','listitem');a.addEventListener('click',()=>{box.hidden=true;toggle.setAttribute('aria-expanded','false');const d=t.sec.querySelector('.answer-more');if(d)d.open=true});out.append(a);}
+for(const {t} of results){const a=document.createElement('a');a.href='#'+t.sec.id;a.textContent=t.title;a.setAttribute('role','listitem');a.addEventListener('click',()=>{setFind(false);const d=t.sec.querySelector('.answer-more');if(d)d.open=true});out.append(a);}
 });
 })();
 </script>

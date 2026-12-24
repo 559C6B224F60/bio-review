@@ -1,0 +1,2138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刷题向考点与机制专题 · 细胞生物学复习站</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f3;--ink:#252722;--secondary:#62665e;--rule:#dedbd0;--soft:#f1eee6;--accent:#39506a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4rem}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.76 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#174262}main{max-width:880px;margin:auto;padding:26px 24px 76px}
+header{padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:18px}.kicker{font-size:12px;letter-spacing:.11em;color:var(--secondary)}h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.22;margin:.45em 0 .25em;font-weight:750}
+h2{font-size:1.42rem;margin:2.4em 0 .8em;padding:0 0 .45em;border-bottom:1px solid var(--rule);line-height:1.4}
+h3{font-size:1.13rem;line-height:1.5;color:#263d55;margin:1.8em 0 .8em;scroll-margin-top:4.2rem}
+p{margin:.6em 0}li{margin:.22em 0}ul,ol{padding-left:1.55em}strong{font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:14px 0 20px;line-height:1.5}th,td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}th{background:var(--soft);text-align:left;font-weight:650}
+.tablewrap{overflow-x:auto;margin:10px 0}.tablewrap table{min-width:430px}
+#toc{border:1px solid var(--rule);padding:12px 16px;background:transparent;border-radius:6px;margin:18px 0}#toc summary{font-weight:650;cursor:pointer;color:var(--accent)}#toc ul{font-size:.9rem;margin:.35em 0}#toc a{text-decoration:none}#toc a:hover{text-decoration:underline}
+.tools{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px 0;display:flex;gap:9px;align-items:center;font-size:12px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--rule);background:transparent;color:var(--secondary);padding:4px 9px;border-radius:5px;cursor:pointer}button:hover{background:var(--soft);color:var(--ink)}.tools .hint{margin-left:auto;color:var(--secondary)}
+.answer-more{margin:10px 0 16px;border:0}.answer-more summary{cursor:pointer;color:var(--secondary);font-size:12px;letter-spacing:.015em;user-select:none}.answer-more[open] summary{margin-bottom:7px}.answer-more:not([open]){border-bottom:1px solid var(--rule);padding-bottom:10px}
+@media(max-width:600px){main{padding:18px 15px 50px;font-size:16px}h2{font-size:1.25rem}h3{font-size:1.06rem}.tools .hint{display:none}th,td{padding:7px 8px}}
+@media print{body{background:#fff;color:#000;font-size:11pt}main{max-width:none;padding:0}.tools,#toc,.answer-more summary{display:none}a{text-decoration:none;color:inherit}h3{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}}
+
+#practice{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 15px;margin:18px 0}
+#practice>summary{font-size:1rem;font-weight:650;color:var(--accent);cursor:pointer}
+.practice-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0;color:var(--secondary);font-size:13px}
+.practice-controls button{font-size:13px;padding:5px 9px}
+#practice-status{margin-left:auto;font-size:12px;color:var(--secondary)}
+#practice-card{padding:12px 0 0;margin:12px 0;border-top:1px solid var(--rule)}
+#practice-card[hidden],#practice-hint[hidden],#practice-answer[hidden],#practice-ratings[hidden]{display:none}
+.practice-meta{color:var(--secondary);font-size:12px}
+#practice-question{font-size:1.08rem;font-weight:650;line-height:1.65;margin:10px 0 14px}
+#practice-hint{font-size:14px;color:var(--secondary);border-left:2px solid var(--rule);padding-left:10px;margin:10px 0}
+#practice-answer{padding:2px 0 6px;border-top:1px solid var(--rule)}
+#practice-answer p{font-size:.96rem}
+#practice-ratings{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#practice-ratings button{padding:7px 12px;font-size:13px}
+#practice-ratings .good{color:#375b45;border-color:#b3c5b8}
+#practice-ratings .again{color:#765943;border-color:#ccbcab}
+#practice-finish{color:var(--secondary);font-size:14px;margin:8px 0}
+#practice-finish:empty{display:none}
+#practice-card .small-link{font-size:12px;color:var(--secondary)}
+@media(max-width:600px){#practice-status{width:100%;margin-left:0}.practice-controls button{font-size:12.5px}.practice-meta{font-size:12px}}
+@media print{#practice{display:none}}
+
+:root{--paper:#faf8f3;--ink:#181d27;--secondary:#5b6478;--rule:#e3ddd0;--soft:#f3efe6;--accent:#23419e}
+html[data-theme="day"]{color-scheme:light;--paper:#f7f9fc;--ink:#0f172a;--secondary:#475569;--rule:#dce3ee;--soft:#f0f4f9;--accent:#23419e}
+html[data-theme="night"]{color-scheme:dark;--paper:#10131a;--ink:#e6e9f2;--secondary:#a6b0c6;--rule:#273045;--soft:#1e2433;--accent:#90aaff}
+a:hover{color:var(--accent)}h3{color:var(--ink)}.crumb{display:flex;gap:8px;align-items:center;margin:0 0 18px;font-size:13px;color:var(--secondary)}.crumb a{text-decoration:none;color:var(--accent)}.crumb .sep{opacity:.5}
+#guide-find-box{flex-basis:100%;padding:4px 0 6px}#guide-find-box[hidden]{display:none}#guide-find{width:100%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;line-height:1.4;padding:7px 10px;border-radius:5px}
+#guide-find-results{max-height:40vh;overflow:auto}#guide-find-results a{display:block;text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--rule);font-size:13px}
+.ch-ref{font-size:11.5px;font-weight:400;color:var(--secondary);margin-left:8px;white-space:nowrap}#practice-ratings .good{color:var(--accent);border-color:var(--rule)}#practice-ratings .again{color:var(--secondary);border-color:var(--rule)}
+@media print{html[data-theme]{color-scheme:light;--paper:#fff;--ink:#000;--secondary:#333;--rule:#ccc;--soft:#eee;--accent:#000}.crumb,.ch-ref{display:none}}
+</style>
+</head>
+<body><script>try{const t=JSON.parse(localStorage.getItem("cb-site-v1")||"{}").prefs?.theme;if(["paper","day","night"].includes(t))document.documentElement.dataset.theme=t}catch(e){}</script><main>
+<header><nav class="crumb" aria-label="返回复习站"><a href="index.html#/"><span aria-hidden="true">←</span> 细胞生物学复习站</a><span class="sep">/</span><a href="exam.html">历年真题</a></nav><div class="kicker">CELL BIOLOGY · EXAM REVIEW</div><h1>细胞生物学
+·
+刷题向考点梳理与机制专题</h1><div style="color:var(--secondary);font-size:13px">真题反查 · 变式加练 · 机制论述 · 离线阅读</div></header>
+<div class="tools"><a href="#toc">目录</a><a href="#practice">迁移训练</a><button id="find-toggle" type="button" aria-expanded="false" aria-controls="guide-find-box">查找考点</button><button type="button" id="close">收起知识点 · 自测</button><button type="button" id="open">展开知识点 · 学习</button><span class="hint">34 组考点 · 16 个机制专题 · 27 道新情境题</span><div id="guide-find-box" hidden><input id="guide-find" type="search" aria-label="查找考点或机制" placeholder="输入英文名词、题型或知识点…"><div id="guide-find-results" role="list"></div></div></div>
+
+<details id="practice" open>
+<summary>陌生情境训练 · 先做再学</summary>
+<p style="font-size:13px;color:var(--secondary);margin:4px 0 8px">先独立说出因果链，再看答案、迁移抓手和换条件变式。题目是新设计，不是历年真题。</p>
+<div class="practice-controls">
+<button id="start-mix" type="button">混合 8 题</button><button id="start-all" type="button">全部 27 题</button><button id="start-weak" type="button">只练不熟</button><button id="start-resume" type="button" hidden>继续上次</button><span id="practice-status"></span>
+</div>
+<div id="practice-card" hidden>
+<div class="practice-meta" id="practice-meta"></div>
+<div id="practice-question"></div>
+<div class="practice-controls"><button id="practice-clue" type="button">提示一下</button><button id="practice-reveal" type="button">查看答案</button><button id="practice-prev" type="button">上一题</button><button id="practice-skip" type="button">跳过</button></div>
+<div id="practice-hint" hidden></div>
+<div id="practice-answer" hidden>
+<p><strong>答案与推理：</strong><span id="practice-reason"></span></p>
+<p><strong>迁移抓手：</strong><span id="practice-method"></span></p>
+<p><strong>再变一步：</strong><span id="practice-variant"></span></p>
+<p class="small-link">回查：<span id="practice-ref"></span></p>
+</div>
+<div id="practice-ratings" hidden><span class="practice-meta">独立答出机制了吗？</span><button class="again" id="rate-weak" type="button">不熟 · 待复习</button><button class="good" id="rate-good" type="button">会了 · 下一题</button></div>
+</div>
+<p id="practice-finish"></p>
+<noscript>关闭脚本时仍可阅读本文第四部分的完整情境题。</noscript>
+</details>
+<details id="toc"><summary>复习目录</summary><ul>
+<li><a href="#第一部分从题目反查考点"
+id="toc-第一部分从题目反查考点">第一部分｜从题目反查考点</a>
+<ul>
+<li><a href="#cell-theory-与-model-system名词解释如何拿分"
+id="toc-cell-theory-与-model-system名词解释如何拿分">01 ★★★ Cell theory
+与 Model system：名词解释如何拿分？</a></li>
+<li><a href="#支原体病毒类病毒朊病毒hiv"
+id="toc-支原体病毒类病毒朊病毒hiv">02 ★★★
+支原体、病毒、类病毒、朊病毒、HIV</a></li>
+<li><a href="#细胞为什么不能无限增大真核细胞与动植物比较"
+id="toc-细胞为什么不能无限增大真核细胞与动植物比较">03 ★★
+细胞为什么不能无限增大？真核细胞与动植物比较</a></li>
+<li><a href="#根据观察目标选择显微镜" id="toc-根据观察目标选择显微镜">04
+★★★ 根据观察目标选择显微镜</a></li>
+<li><a href="#分离定位识别实验方法组合题"
+id="toc-分离定位识别实验方法组合题">05 ★★★
+分离、定位、识别：实验方法组合题</a></li>
+<li><a href="#原代培养传代细胞系杂交瘤"
+id="toc-原代培养传代细胞系杂交瘤">06 ★★★
+原代培养、传代、细胞系、杂交瘤</a></li>
+<li><a href="#流动镶嵌模型膜的组成与不对称性"
+id="toc-流动镶嵌模型膜的组成与不对称性">07 ★★★
+流动镶嵌模型、膜的组成与不对称性</a></li>
+<li><a href="#怎样证明膜蛋白有流动性frap-读图"
+id="toc-怎样证明膜蛋白有流动性frap-读图">08 ★★★
+怎样证明膜蛋白有流动性？FRAP 读图</a></li>
+<li><a href="#四类跨膜运输与渗透" id="toc-四类跨膜运输与渗透">09 ★★★
+四类跨膜运输与渗透</a></li>
+<li><a href="#nak泵结构工作意义" id="toc-nak泵结构工作意义">10 ★★★
+Na⁺/K⁺泵结构、工作、意义</a></li>
+<li><a href="#胞外基质与连接结构配对" id="toc-胞外基质与连接结构配对">11
+★★★ 胞外基质与连接结构配对</a></li>
+<li><a href="#内膜系统和蛋白质信号假说"
+id="toc-内膜系统和蛋白质信号假说">12 ★★★
+内膜系统和蛋白质信号假说</a></li>
+<li><a href="#no-连接糖基化与高尔基体极性"
+id="toc-no-连接糖基化与高尔基体极性">13 ★★★
+N/O-连接糖基化与高尔基体极性</a></li>
+<li><a href="#囊泡选择衣被膜融合与膜流"
+id="toc-囊泡选择衣被膜融合与膜流">14 ★★★
+囊泡选择、衣被、膜融合与膜流</a></li>
+<li><a href="#溶酶体蛋白定位与-i-cell-disease"
+id="toc-溶酶体蛋白定位与-i-cell-disease">15 ★★★ 溶酶体蛋白定位与 I-cell
+disease</a></li>
+<li><a href="#ldl-受体内吞与受体命运" id="toc-ldl-受体内吞与受体命运">16
+★★★ LDL 受体内吞与受体命运</a></li>
+<li><a href="#三大细胞骨架对照与药物题"
+id="toc-三大细胞骨架对照与药物题">17 ★★★
+三大细胞骨架对照与药物题</a></li>
+<li><a href="#踏车动态不稳定性与曲线判读"
+id="toc-踏车动态不稳定性与曲线判读">18 ★★★
+踏车、动态不稳定性与曲线判读</a></li>
+<li><a href="#马达肌肉收缩与纤毛鞭毛" id="toc-马达肌肉收缩与纤毛鞭毛">19
+★★ 马达、肌肉收缩与纤毛鞭毛</a></li>
+<li><a href="#核被膜核孔核纤层与核定位实验"
+id="toc-核被膜核孔核纤层与核定位实验">20 ★★★
+核被膜、核孔、核纤层与核定位实验</a></li>
+<li><a href="#染色体三要素核小体与异染色质"
+id="toc-染色体三要素核小体与异染色质">21 ★★★
+染色体三要素、核小体与异染色质</a></li>
+<li><a href="#基因表达表观遗传泛素-蛋白酶体"
+id="toc-基因表达表观遗传泛素-蛋白酶体">22 ★★
+基因表达、表观遗传、泛素-蛋白酶体</a></li>
+<li><a href="#信号分子受体第二信使gpcr"
+id="toc-信号分子受体第二信使gpcr">23 ★★★
+信号分子、受体、第二信使、GPCR</a></li>
+<li><a href="#camp糖原代谢和-pip₂-双信使"
+id="toc-camp糖原代谢和-pip₂-双信使">24 ★★★ cAMP、糖原代谢和 PIP₂
+双信使</a></li>
+<li><a href="#受体酪氨酸激酶no信号整合课程拓展"
+id="toc-受体酪氨酸激酶no信号整合课程拓展">25 ★★
+受体酪氨酸激酶、NO、信号整合【课程拓展】</a></li>
+<li><a href="#cell-cycledna-直方图同步化与-pcc"
+id="toc-cell-cycledna-直方图同步化与-pcc">26 ★★★ Cell cycle、DNA
+直方图、同步化与 PCC</a></li>
+<li><a href="#mpf-活化cyclin-降解激酶磷酸酶推理"
+id="toc-mpf-活化cyclin-降解激酶磷酸酶推理">27 ★★★ MPF 活化、Cyclin
+降解、激酶/磷酸酶推理</a></li>
+<li><a href="#有丝分裂检查点动物与植物胞质分裂"
+id="toc-有丝分裂检查点动物与植物胞质分裂">28 ★★★
+有丝分裂、检查点、动物与植物胞质分裂</a></li>
+<li><a href="#癌细胞原癌基因癌基因抑癌基因"
+id="toc-癌细胞原癌基因癌基因抑癌基因">29 ★★★
+癌细胞、原癌基因/癌基因/抑癌基因</a></li>
+<li><a href="#衰老hayflick-界限与端粒学说"
+id="toc-衰老hayflick-界限与端粒学说">30 ★★★ 衰老、Hayflick
+界限与端粒学说</a></li>
+<li><a href="#凋亡与坏死caspase-机制" id="toc-凋亡与坏死caspase-机制">31
+★★★ 凋亡与坏死，Caspase 机制</a></li>
+<li><a href="#细胞分化与全能性附录但样卷确实考过"
+id="toc-细胞分化与全能性附录但样卷确实考过">32 ★★
+细胞分化与全能性（附录但样卷确实考过）</a></li>
+<li><a href="#实验题速记药剂与为什么" id="toc-实验题速记药剂与为什么">33
+★★★ 实验题速记：药剂与为什么</a></li>
+<li><a href="#综合实验设计把陌生题转换成会做的题"
+id="toc-综合实验设计把陌生题转换成会做的题">34 ★★★
+综合实验设计：把陌生题转换成会做的题</a></li>
+</ul></li>
+<li><a href="#第一部分附录样卷未覆盖或覆盖薄弱的加练"
+id="toc-第一部分附录样卷未覆盖或覆盖薄弱的加练">第一部分附录｜样卷未覆盖或覆盖薄弱的加练</a></li>
+<li><a href="#第二部分大块机制与理论专题"
+id="toc-第二部分大块机制与理论专题">第二部分｜大块机制与理论专题</a>
+<ul>
+<li><a href="#m01-膜结构理论为什么膜既可流动又能形成区室"
+id="toc-m01-膜结构理论为什么膜既可流动又能形成区室">M01 ★★★
+膜结构理论：为什么膜既可流动，又能形成区室？</a></li>
+<li><a href="#m02-离子梯度钠钾泵如何驱动细胞运输与稳态"
+id="toc-m02-离子梯度钠钾泵如何驱动细胞运输与稳态">M02 ★★★
+离子梯度：钠钾泵如何驱动细胞运输与稳态？</a></li>
+<li><a href="#m03-ecm连接骨架细胞如何构建组织并传递机械信号"
+id="toc-m03-ecm连接骨架细胞如何构建组织并传递机械信号">M03 ★★★
+ECM—连接—骨架：细胞如何构建组织并传递机械信号？</a></li>
+<li><a href="#m04-信号假说与细胞器靶向蛋白如何找到目的地"
+id="toc-m04-信号假说与细胞器靶向蛋白如何找到目的地">M04 ★★★
+信号假说与细胞器靶向：蛋白如何找到目的地？</a></li>
+<li><a href="#m05-膜泡交通与膜融合为什么货物不送错地方"
+id="toc-m05-膜泡交通与膜融合为什么货物不送错地方">M05 ★★★
+膜泡交通与膜融合：为什么货物不送错地方？</a></li>
+<li><a href="#m06-ldl-内吞胆固醇反馈与溶酶体降解"
+id="toc-m06-ldl-内吞胆固醇反馈与溶酶体降解">M06 ★★★ LDL
+内吞、胆固醇反馈与溶酶体降解</a></li>
+<li><a href="#m07-微丝微管动态与马达运动的结构基础"
+id="toc-m07-微丝微管动态与马达运动的结构基础">M07 ★★★
+微丝、微管动态与马达：运动的结构基础</a></li>
+<li><a href="#m08-核进出染色体结构和基因表达遗传信息如何被保存和使用"
+id="toc-m08-核进出染色体结构和基因表达遗传信息如何被保存和使用">M08 ★★★
+核进出、染色体结构和基因表达：遗传信息如何被保存和使用？</a></li>
+<li><a href="#m09-camp-信号链与葡萄糖动员"
+id="toc-m09-camp-信号链与葡萄糖动员">M09 ★★★ cAMP
+信号链与葡萄糖动员</a></li>
+<li><a href="#m10-pip₂ca²与-pkc双信使模型"
+id="toc-m10-pip₂ca²与-pkc双信使模型">M10 ★★★ PIP₂、Ca²⁺与
+PKC：双信使模型</a></li>
+<li><a href="#m11-rtkrasmapkpi3kakt-与-nocgmp扩展"
+id="toc-m11-rtkrasmapkpi3kakt-与-nocgmp扩展">M11 ★★
+RTK—Ras—MAPK、PI3K—Akt 与 NO/cGMP【扩展】</a></li>
+<li><a href="#m12-细胞周期控制系统cdkcyclin检查点与-mpf"
+id="toc-m12-细胞周期控制系统cdkcyclin检查点与-mpf">M12 ★★★
+细胞周期控制系统：CDK、Cyclin、检查点与 MPF</a></li>
+<li><a href="#m13-有丝分裂与胞质分裂怎样确保母细胞染色体正确分配"
+id="toc-m13-有丝分裂与胞质分裂怎样确保母细胞染色体正确分配">M13 ★★★
+有丝分裂与胞质分裂：怎样确保母细胞染色体正确分配？</a></li>
+<li><a href="#m14-凋亡程序双通路汇聚到-caspase-执行"
+id="toc-m14-凋亡程序双通路汇聚到-caspase-执行">M14 ★★★
+凋亡程序：双通路汇聚到 Caspase 执行</a></li>
+<li><a href="#m15-衰老理论癌变多阶段学说与细胞命运"
+id="toc-m15-衰老理论癌变多阶段学说与细胞命运">M15 ★★
+衰老理论、癌变多阶段学说与细胞命运</a></li>
+<li><a href="#m16-额外区室机制线粒体叶绿体和过氧化物酶体"
+id="toc-m16-额外区室机制线粒体叶绿体和过氧化物酶体">M16 ★
+额外区室机制：线粒体、叶绿体和过氧化物酶体</a></li>
+</ul></li>
+<li><a href="#第三部分考前快速调用表"
+id="toc-第三部分考前快速调用表">第三部分｜考前快速调用表</a></li>
+<li><a href="#第四部分陌生题迁移训练27-题"
+id="toc-第四部分陌生题迁移训练27-题">第四部分｜陌生题迁移训练（27
+题）</a>
+<ul>
+<li><a href="#t01-定位与因果" id="toc-t01-定位与因果">T01 ·
+定位与因果</a></li>
+<li><a href="#t02-定位与因果" id="toc-t02-定位与因果">T02 ·
+定位与因果</a></li>
+<li><a href="#t03-定位与因果" id="toc-t03-定位与因果">T03 ·
+定位与因果</a></li>
+<li><a href="#t04-定位与因果" id="toc-t04-定位与因果">T04 ·
+定位与因果</a></li>
+<li><a href="#t05-定位与因果" id="toc-t05-定位与因果">T05 ·
+定位与因果</a></li>
+<li><a href="#t06-图表与计算" id="toc-t06-图表与计算">T06 ·
+图表与计算</a></li>
+<li><a href="#t07-图表与计算" id="toc-t07-图表与计算">T07 ·
+图表与计算</a></li>
+<li><a href="#t08-图表与计算" id="toc-t08-图表与计算">T08 ·
+图表与计算</a></li>
+<li><a href="#t09-图表与计算" id="toc-t09-图表与计算">T09 ·
+图表与计算</a></li>
+<li><a href="#t10-跨章节推理" id="toc-t10-跨章节推理">T10 ·
+跨章节推理</a></li>
+<li><a href="#t11-跨章节推理" id="toc-t11-跨章节推理">T11 ·
+跨章节推理</a></li>
+<li><a href="#t12-跨章节推理" id="toc-t12-跨章节推理">T12 ·
+跨章节推理</a></li>
+<li><a href="#t13-跨章节推理" id="toc-t13-跨章节推理">T13 ·
+跨章节推理</a></li>
+<li><a href="#t14-跨章节推理" id="toc-t14-跨章节推理">T14 ·
+跨章节推理</a></li>
+<li><a href="#t15-信号与干预" id="toc-t15-信号与干预">T15 ·
+信号与干预</a></li>
+<li><a href="#t16-信号与干预" id="toc-t16-信号与干预">T16 ·
+信号与干预</a></li>
+<li><a href="#t17-信号与干预" id="toc-t17-信号与干预">T17 ·
+信号与干预</a></li>
+<li><a href="#t18-信号与干预" id="toc-t18-信号与干预">T18 ·
+信号与干预</a></li>
+<li><a href="#t19-周期与解读" id="toc-t19-周期与解读">T19 ·
+周期与解读</a></li>
+<li><a href="#t20-周期与解读" id="toc-t20-周期与解读">T20 ·
+周期与解读</a></li>
+<li><a href="#t21-周期与解读" id="toc-t21-周期与解读">T21 ·
+周期与解读</a></li>
+<li><a href="#t22-实验设计" id="toc-t22-实验设计">T22 ·
+实验设计</a></li>
+<li><a href="#t23-实验设计" id="toc-t23-实验设计">T23 ·
+实验设计</a></li>
+<li><a href="#t24-实验设计" id="toc-t24-实验设计">T24 ·
+实验设计</a></li>
+<li><a href="#t25-细胞命运" id="toc-t25-细胞命运">T25 ·
+细胞命运</a></li>
+<li><a href="#t26-细胞命运" id="toc-t26-细胞命运">T26 ·
+细胞命运</a></li>
+<li><a href="#t27-细胞命运" id="toc-t27-细胞命运">T27 ·
+细胞命运</a></li>
+</ul></li>
+<li><a href="#来源与查阅" id="toc-来源与查阅">来源与查阅</a></li>
+</ul></details>
+<p>南京农业大学 · 本科细胞生物学期末复习（强化版）<br />
+<strong>按题目学习，而不是按真题答案死记。</strong>
+先做题，辨认题目在考什么，再利用考点及变式扩充知识网络。题源为 2012–2013
+双语 A 卷、2013–2014 A 卷残卷、2014–2015 A
+卷（含实验卷）及本次八道重点问答。三份往年材料题量有限，因此覆盖现有课件主要范围，另列重要但未直接出现在样卷中的考法。</p>
+<ul>
+<li><strong>真题</strong>＝上传材料所见题干的概括，年份为学年起始年（12、13、14）；<strong>重点</strong>＝额外指定的八道问答；<strong>变式</strong>＝根据课件与本科知识设计的自测题，不是历年真题。</li>
+<li>复习优先顺序：★★★ 先掌握，★★ 其次，★
+了解。星级代表本资料复习优先级，不是试卷命题概率。</li>
+<li>用法：先看加粗题目自行回答，再核对「答案与考点」。大题按第二部分的机制链重构，不必逐字背诵。</li>
+<li><strong>推荐三轮：</strong> 第一轮抽 8 道陌生情境题，闭卷用 20–60
+秒说出因果链；第二轮只查不熟题对应的 Q/M
+章节，再换条件自答；第三轮混合重练，必须能在没有题型提示时定位机制，而非背答案。HTML
+版的「不熟/会了」为自评，保存到当前浏览器本地，不修改原复习站进度。</li>
+</ul>
+<section id="第一部分从题目反查考点" class="level2">
+<h2>第一部分｜从题目反查考点</h2>
+<section id="cell-theory-与-model-system名词解释如何拿分"
+class="level3">
+<h3>01 ★★★ Cell theory 与 Model system：名词解释如何拿分？</h3>
+<p><strong>真题（12 名词、14 填空）：</strong> Cell theory；Model
+system；模式生物的特点。<strong>变式：</strong>
+为什么细胞是生命活动的基本单位？选模式生物看什么？</p>
+<p><strong>答案与考点：</strong> Cell
+theory（细胞学说）：细胞生物由一个或多个细胞组成，细胞是结构和功能的基本单位，细胞来自已有细胞分裂。Schleiden、Schwann
+创立，Virchow 强调细胞来自细胞。Model
+organism（模式生物）为便于研究、具有代表性、可推广规律的生物；常用大肠杆菌、酵母、拟南芥、线虫、果蝇、小鼠。选择标准：易培养、世代短、便于遗传操作、已有基因组和研究资源。不同模型可回答不同问题。</p>
+<p><strong>再考一步：</strong>
+显微结构（光镜）、超微结构（电镜）、分子层次（分子定位与机制）；不要把三者仅理解为放大倍数差别。课件：第1章
+1X-p5、16、24；第2章 2X-p68–70。</p>
+</section>
+<section id="支原体病毒类病毒朊病毒hiv" class="level3">
+<h3>02 ★★★ 支原体、病毒、类病毒、朊病毒、HIV</h3>
+<p><strong>真题（14 填空）：</strong> 最简单细胞、Prion、HIV
+靶细胞。<strong>变式：</strong>
+比较病毒、类病毒、朊病毒；为何支原体对青霉素不敏感？</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>结构与关键特征</th>
+<th>易考点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>支原体 Mycoplasma</td>
+<td>无细胞壁的原核细胞，具有膜、DNA、核糖体及独立代谢能力</td>
+<td>没有肽聚糖壁，β-内酰胺类不能通过抑制其细胞壁合成发挥作用</td>
+</tr>
+<tr class="even">
+<td>病毒 Virus</td>
+<td>核酸（DNA 或 RNA）和蛋白衣壳，可有包膜</td>
+<td>依赖宿主细胞增殖</td>
+</tr>
+<tr class="odd">
+<td>类病毒 Viroid</td>
+<td>小型环状 RNA，无衣壳</td>
+<td>主要感染植物</td>
+</tr>
+<tr class="even">
+<td>朊病毒 Prion</td>
+<td>异常折叠蛋白诱导正常同类蛋白错误折叠</td>
+<td>不以核酸为感染性组分</td>
+</tr>
+<tr class="odd">
+<td>HIV</td>
+<td>有包膜、RNA 逆转录病毒</td>
+<td>通过 CD4 及共受体进入，主要靶细胞包括辅助性 T 细胞、巨噬细胞</td>
+</tr>
+</tbody>
+</table>
+<p><strong>再考一步：</strong> Prokaryote/Eukaryote
+最关键区别是膜包被细胞核、复杂内膜系统及核糖体类型；古菌与细菌均无膜包被细胞核，但膜脂结构、细胞壁和信息处理机制不同。课件：2X-p8、17、19、31、63；2H-p24–35。</p>
+</section>
+<section id="细胞为什么不能无限增大真核细胞与动植物比较" class="level3">
+<h3>03 ★★ 细胞为什么不能无限增大？真核细胞与动植物比较</h3>
+<p><strong>真题（12 单选）：</strong>
+细胞小的原因包括扩散速率、表面积/体积比、核的表达能力。<strong>变式：</strong>
+若球形细胞半径增加一倍，表面积/体积比怎样变化？为什么器官差异常主要体现为细胞数？</p>
+<p><strong>答案：</strong> 球体
+S/V＝3/r，因此半径翻倍，比值减半。体积增大带来物质交换需求，面积相对不足；扩散距离增加，扩散时间约与距离平方成正比；核与胞质间信息供应也会成为限制。微绒毛增大交换表面积。细胞体积守恒定律：许多同类细胞体积相对稳定，器官尺寸差别多由细胞数决定。植物细胞特有典型细胞壁、质体、大液泡；动物常有中心体、典型溶酶体。细胞核、内膜系统、骨架构成真核细胞主要结构体系。课件：2X-p51–65。</p>
+</section>
+<section id="根据观察目标选择显微镜" class="level3">
+<h3>04 ★★★ 根据观察目标选择显微镜</h3>
+<p><strong>真题（12、14 选择；14 实验填空）：</strong>
+膜与叶绿体精细结构；SEM；显微结构与超微结构。<strong>变式：</strong>
+活细胞动态、荧光蛋白、厚组织光学切片分别选什么？</p>
+<table>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>方法</th>
+<th>原理或判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>活的透明细胞、不染色</td>
+<td>相差显微镜 phase contrast</td>
+<td>将相位差变为亮度差</td>
+</tr>
+<tr class="even">
+<td>定位特定蛋白</td>
+<td>荧光显微镜 / GFP / 免疫荧光</td>
+<td>荧光标记特异性分子</td>
+</tr>
+<tr class="odd">
+<td>厚组织逐层成像</td>
+<td>共聚焦</td>
+<td>针孔减弱离焦光，光学切片</td>
+</tr>
+<tr class="even">
+<td>膜和胞器内部超微结构</td>
+<td>TEM</td>
+<td>电子束穿透超薄切片</td>
+</tr>
+<tr class="odd">
+<td>表面立体形貌</td>
+<td>SEM</td>
+<td>扫描表面，检测二次电子</td>
+</tr>
+<tr class="even">
+<td>膜蛋白分布</td>
+<td>冰冻断裂电镜</td>
+<td>常沿脂双层疏水区域断裂，观察颗粒</td>
+</tr>
+</tbody>
+</table>
+<p>光镜分辨率
+d≈0.61λ/NA，数值越小越能区分接近物体；只增大放大倍数不会提高真实分辨率。课件：3-p6–34。</p>
+</section>
+<section id="分离定位识别实验方法组合题" class="level3">
+<h3>05 ★★★ 分离、定位、识别：实验方法组合题</h3>
+<p><strong>真题（14 实验问答）：</strong>
+分离叶绿体、两种大分子定位方法；13 判断 Northern
+blot。<strong>变式：</strong> 怎样证明蛋白 X
+位于高尔基体？如何同时验证纯度？</p>
+<ul>
+<li>差速离心：低温等渗缓冲液匀浆→过滤→逐级离心，根据大小与沉降系数先粗分离。叶绿体应温和匀浆、低速去杂质，再适当离心沉降并洗涤叶绿体；密度梯度进一步纯化，以标志酶或显微镜验证。</li>
+<li>密度梯度：区带离心按沉降速率分离；等密度离心达到与介质相等的浮力密度时停止沉降。</li>
+<li>定位：免疫荧光（特异抗体）、免疫金电镜（精细定位）、GFP
+融合（活细胞追踪）、放射自显影（标记前体掺入后显影）。若 X-GFP
+与高尔基标记共定位、重复观察并设置未融合或空载体对照，可支持高尔基体定位。</li>
+<li>Southern 检 DNA；Northern 检 RNA；Western
+检蛋白；原位杂交看特定核酸的位置。细胞流式分析荧光、大小等信息；FACS
+可按设定门控分选。</li>
+</ul>
+<p>课件：3-p36–58。</p>
+</section>
+<section id="原代培养传代细胞系杂交瘤" class="level3">
+<h3>06 ★★★ 原代培养、传代、细胞系、杂交瘤</h3>
+<p><strong>真题（14 名词、实验；13 填空、选择；12 选择）：</strong> cell
+line、胰蛋白酶、DMSO、培养设备；动物细胞增殖寿命。</p>
+<p><strong>答案与考点：</strong> 原代培养 primary culture
+直接由组织获取；首次传代后为细胞系 cell
+line；经克隆与选择获得具有特定性状的为细胞株 cell
+strain；多数正常动物细胞只能有限传代，少数转化/永生化细胞可持续增殖。胰蛋白酶使细胞间/基质黏附蛋白分解以便解离，EDTA
+螯合二价离子辅助；DMSO
+低温保护减轻冰晶损伤，缓慢降温、快速复苏。无菌操作台、高压灭菌锅、CO₂
+培养箱分别用于洁净操作、器材灭菌、维持环境。</p>
+<p><strong>变式：</strong> 单克隆抗体怎样得到？免疫动物→分离抗体产生 B
+细胞→与骨髓瘤细胞融合→HAT
+选择杂交瘤→筛查目标抗体→单克隆化→扩大培养。杂交瘤同时具有分泌特异抗体和持续增殖能力。无细胞体系（cell-free
+system）可拆解反应过程。课件：3-p61–72。</p>
+</section>
+<section id="流动镶嵌模型膜的组成与不对称性" class="level3">
+<h3>07 ★★★ 流动镶嵌模型、膜的组成与不对称性</h3>
+<p><strong>真题（14 填空、名词；12 选择）：</strong>
+膜三类脂质、liposome、spectrin。<strong>变式：</strong>
+哪些因素改变膜流动性？怎样区分整合、外周与脂锚定蛋白？</p>
+<p><strong>答案与考点：</strong>
+流动镶嵌模型认为膜以流动的脂双层为连续基质，膜蛋白镶嵌或附着，膜组分分布不对称且可侧向运动。磷脂、糖脂、胆固醇为动物质膜主要脂类；亲水头朝水相，疏水尾朝内部。糖脂/糖蛋白糖链面向细胞外；PS
+多在胞质侧，凋亡时可外翻。温度升高、脂肪酸链缩短或不饱和程度升高通常增加流动性；胆固醇在较高温限制运动、低温阻止紧密包装，起缓冲作用。</p>
+<p>整合蛋白埋于或跨越脂双层，需去垢剂等分离；外周蛋白通过非共价相互作用结合膜，常可由盐/pH
+改变释放；脂锚定蛋白有共价脂锚。脂质体是封闭磷脂双层水相囊泡；脂筏是胆固醇、鞘脂富集的相对有序动态微区。红细胞膜骨架由
+spectrin、actin、ankyrin 等构成，连接膜蛋白 Band
+3；血影为去除胞内可溶组分的膜残余。课件：4-p9–16、42–86。</p>
+</section>
+<section id="怎样证明膜蛋白有流动性frap-读图" class="level3">
+<h3>08 ★★★ 怎样证明膜蛋白有流动性？FRAP 读图</h3>
+<p><strong>真题（12 名词、14 实验问答）：</strong>
+FRAP；请设计两种证明膜蛋白流动性的实验。<strong>变式：</strong> 漂白前
+I₀=1.0，漂白后 I_b=0.2，恢复平台 I∞=0.6，计算可动比例。</p>
+<p><strong>答案与考点：</strong>
+人鼠细胞融合实验：分别用不同颜色荧光标记两种细胞膜蛋白，融合后初始分区，随时间逐渐混合，支持膜蛋白侧向扩散。FRAP：局部漂白荧光标记分子，追踪未漂白分子移入后的荧光恢复；恢复速率与扩散有关，恢复平台估计可动比例。归一化后可动比例＝(I∞−I_b)/(I₀−I_b)＝0.4/0.8＝<strong>50%</strong>。曲线恢复慢或平台低分别关注运动速度与被限制的比例；不要把完全恢复当作必然。课件：4-p69–71。</p>
+</section>
+<section id="四类跨膜运输与渗透" class="level3">
+<h3>09 ★★★ 四类跨膜运输与渗透</h3>
+<p><strong>真题（12 名词、14 名词/选择）：</strong> Active
+transport、antiport、70 nm 病毒如何进细胞。<strong>变式：</strong>
+给出药物或离子梯度，判断转运类型。</p>
+<table>
+<thead>
+<tr class="header">
+<th>运输</th>
+<th>直接能源</th>
+<th>方向/例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>简单扩散</td>
+<td>热运动</td>
+<td>顺浓度梯度，O₂、CO₂、脂溶性小分子</td>
+</tr>
+<tr class="even">
+<td>协助扩散</td>
+<td>电化学梯度</td>
+<td>通道/载体介导，GLUT、离子通道</td>
+</tr>
+<tr class="odd">
+<td>原发主动运输</td>
+<td>直接供能（如 ATP）</td>
+<td>Na⁺/K⁺泵、Ca²⁺泵、V 型 H⁺泵</td>
+</tr>
+<tr class="even">
+<td>继发主动运输</td>
+<td>另一物质的电化学梯度</td>
+<td>Na⁺-葡萄糖同向运输、Na⁺/Ca²⁺反向运输</td>
+</tr>
+<tr class="odd">
+<td>膜泡运输</td>
+<td>依靠细胞能量和膜重塑</td>
+<td>吞噬、胞饮、受体介导内吞、胞吐</td>
+</tr>
+</tbody>
+</table>
+<p>symport 同向、antiport
+反向；方向命名不等于是否耗能。等渗并非绝对不会溶血，要区分渗透压与有效张力、溶质膜通透性。动物细胞低有效渗透压环境吸水膨胀；植物细胞受细胞壁限制产生膨压。病毒颗粒不能直接通过小分子通道，一般走内吞或包膜病毒融合。课件：4T-p3–7、4-p104–139。</p>
+</section>
+<section id="nak泵结构工作意义" class="level3">
+<h3>10 ★★★ Na⁺/K⁺泵结构、工作、意义</h3>
+<p><strong>真题（12、14 简答）；重点 1。变式：</strong> 加入哇巴因，胞内
+Na⁺、K⁺和依赖 Na⁺梯度的葡萄糖摄取将怎样改变？</p>
+<p><strong>答案与考点：</strong> P 型 ATPase，α 亚基负责离子结合、ATP
+水解和磷酸化，β 亚基有助于成熟、稳定及膜定位（讲义传统模型
+2α+2β，功能单位 αβ）。E1 面向胞内结合 3Na⁺→ATP 驱动 α 的 Asp 磷酸化→E2-P
+向胞外释放 Na⁺→结合 2K⁺→去磷酸化→返回 E1 释放 2K⁺。每 ATP 排 3Na⁺进
+2K⁺，建立
+Na⁺/K⁺梯度，参与膜电位、渗透平衡及继发运输。哇巴因抑制泵后梯度逐渐下降，依赖该梯度的摄取减弱。完整机制见专题。课件：4-p128–136。</p>
+</section>
+<section id="胞外基质与连接结构配对" class="level3">
+<h3>11 ★★★ 胞外基质与连接结构配对</h3>
+<p><strong>真题（12 选择与 Integrin 名词；13 填空；14 填空）；重点
+2。变式：</strong> 描述接头位于细胞—细胞还是细胞—ECM，骨架为何不同？</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>连接</th>
+<th>对象</th>
+<th>关键蛋白/骨架</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>紧密连接 tight junction</td>
+<td>细胞—细胞</td>
+<td>claudin、occludin、ZO、actin</td>
+<td>封闭旁细胞通路、维持极性</td>
+</tr>
+<tr class="even">
+<td>黏着带 adherens junction</td>
+<td>细胞—细胞</td>
+<td>cadherin、catenin、actin</td>
+<td>力学连接与形态</td>
+</tr>
+<tr class="odd">
+<td>桥粒 desmosome</td>
+<td>细胞—细胞</td>
+<td>桥粒钙黏蛋白、中间纤维</td>
+<td>抗牵拉</td>
+</tr>
+<tr class="even">
+<td>黏着斑 focal adhesion</td>
+<td>细胞—ECM</td>
+<td>integrin、talin、vinculin、actin</td>
+<td>黏附、迁移、信号</td>
+</tr>
+<tr class="odd">
+<td>半桥粒 hemidesmosome</td>
+<td>细胞—基膜</td>
+<td>integrin α6β4、中间纤维</td>
+<td>锚定上皮</td>
+</tr>
+<tr class="even">
+<td>间隙连接 gap junction</td>
+<td>细胞—细胞</td>
+<td>每个连接子 6 个 connexin，两侧对接</td>
+<td>离子、小分子通讯</td>
+</tr>
+<tr class="odd">
+<td>胞间连丝 plasmodesma</td>
+<td>植物细胞—细胞</td>
+<td>膜连续的小通道，常含 ER 衍生结构</td>
+<td>物质和信号通讯</td>
+</tr>
+</tbody>
+</table>
+<p>ECM：胶原蛋白抗张；蛋白聚糖/GAG
+结合水、抗压；纤连蛋白参与黏附迁移、多含 RGD
+序列；层粘连蛋白组织基膜。Integrin αβ
+异二聚体跨膜，直立活化/弯曲低亲和，常识别 ECM 蛋白
+RGD（并非所有整联蛋白均识别
+RGD），进行双向信号。四类黏附分子：选择素（白细胞滚动/归巢）、整联蛋白（牢固黏附）、钙黏素（Ca²⁺依赖同型黏附）、IgSF（常
+Ca²⁺非依赖）。植物细胞壁初生壁纤维素、半纤维素、果胶，次生壁可富含木质素。课件：5.1–5.6。</p>
+</section>
+<section id="内膜系统和蛋白质信号假说" class="level3">
+<h3>12 ★★★ 内膜系统和蛋白质信号假说</h3>
+<p><strong>真题（12、14 SRP 选择；12 signal peptide；14 sorting
+signals/BiP/细胞器定位）；重点 3。变式：</strong>
+删除分泌蛋白信号肽、删除 ER 驻留蛋白 KDEL，会在哪里找到蛋白？</p>
+<p><strong>答案与考点：</strong>
+所有核编码蛋白多数在胞质核糖体开始翻译；分泌/内膜系统蛋白 N
+端疏水信号肽从核糖体伸出→SRP 识别信号肽和核糖体，暂缓翻译→ER 膜 SRP
+受体、Sec61 转位通道→继续翻译、进入 ER
+腔或整合膜，许多信号肽被切除。信号假说解释核糖体按新生肽链信号可逆结合
+ER；非两种固定核糖体。</p>
+<ul>
+<li>内质网：RER 合成、折叠及质控分泌/膜蛋白；SER
+合成膜脂、类固醇、解毒及储 Ca²⁺。</li>
+<li>ER 驻留：可溶性 KDEL（酵母 HDEL）末端四肽，膜蛋白
+KKXX；逃到高尔基后经受体和 COPI 返 ER。</li>
+<li>过氧化物酶体 PTS1（常 C 端 SKL）、PTS2 信号，胞质合成后输入；核蛋白
+NLS，线粒体/叶绿体靶向肽，各自受体识别。</li>
+<li>分子伴侣
+chaperone：识别未折叠多肽，协助折叠、装配和转运，本身不构成最终成品；ER
+不合格蛋白可经 ERAD 逆向转位、泛素化和蛋白酶体降解。</li>
+</ul>
+<p>删除信号肽常使蛋白不能正常进 ER，留在胞质/被降解；删除 KDEL
+使可溶性驻留蛋白回收受损，可能随分泌途径外排。课件：6-p31–67、93。</p>
+</section>
+<section id="no-连接糖基化与高尔基体极性" class="level3">
+<h3>13 ★★★ N/O-连接糖基化与高尔基体极性</h3>
+<p><strong>真题（12 N-糖链核心选择；14 填空、膜脂合成）；变式：</strong>
+为什么阻断 ER 糖基化会影响成熟分泌蛋白？N、O 的区别是什么？</p>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>N-linked</th>
+<th>典型 O-linked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>连接残基</td>
+<td>Asn（Asn-X-Ser/Thr；X 通常非 Pro）</td>
+<td>Ser/Thr 羟基</td>
+</tr>
+<tr class="even">
+<td>起始位置</td>
+<td>ER 腔侧</td>
+<td>主要高尔基体</td>
+</tr>
+<tr class="odd">
+<td>添加方式</td>
+<td>dolichol 携带寡糖整体转移</td>
+<td>单糖逐个加上</td>
+</tr>
+<tr class="even">
+<td>典型核心</td>
+<td>Man₃GlcNAc₂</td>
+<td>黏蛋白型常由 GalNAc 起始</td>
+</tr>
+</tbody>
+</table>
+<p>N-糖基化早期转移的是 Glc₃Man₉GlcNAc₂，再修整；成熟 N-糖核心三甘露糖二
+N-乙酰葡萄糖胺。高尔基体 cis 面接收 ER 货物，中间囊逐步修饰，trans/TGN
+分选至质膜、分泌颗粒、内体等。功能：糖基化、蛋白修饰、加工和分选；植物多糖加工。课件：6-p57–76。</p>
+</section>
+<section id="囊泡选择衣被膜融合与膜流" class="level3">
+<h3>14 ★★★ 囊泡选择、衣被、膜融合与膜流</h3>
+<p><strong>真题（14 填空膜流/组成型分泌；12 单选 TGN
+调节型分泌）；变式：</strong> COPI、COPII、clathrin 分别做什么？如果
+SNARE 受阻会怎样？</p>
+<table>
+<thead>
+<tr class="header">
+<th>衣被</th>
+<th>主运输方向</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COPII</td>
+<td>ER→ERGIC/Golgi</td>
+<td>Sar1、小 GTP 酶介导出芽</td>
+</tr>
+<tr class="even">
+<td>COPI</td>
+<td>Golgi→ER、Golgi 内回收</td>
+<td>ARF1，KDEL/KKXX 回收相关</td>
+</tr>
+<tr class="odd">
+<td>clathrin</td>
+<td>质膜→内体；TGN→内体</td>
+<td>接头蛋白选择货物，网格蛋白形成衣被</td>
+</tr>
+</tbody>
+</table>
+<p>囊泡出芽（货物/受体、衣被）→脱被→Rab 及系留因子识别目标膜→v/t-SNARE
+复合体使膜靠近融合→货物释放/膜蛋白并入。膜流为细胞内膜性区室之间借囊泡交通发生的膜组分流动，内吞与胞吐平衡。组成型分泌无需特殊刺激；调节型分泌把货物储存于颗粒，受刺激（常
+Ca²⁺）触发释放。TGN 新形成的调节型分泌颗粒可参与 clathrin
+相关成熟分选，成熟分泌颗粒非网格蛋白持续被覆。课件：6-p79–98。</p>
+</section>
+<section id="溶酶体蛋白定位与-i-cell-disease" class="level3">
+<h3>15 ★★★ 溶酶体蛋白定位与 I-cell disease</h3>
+<p><strong>真题（14 M6P 填空、I-cell 病分析）；重点 3。变式：</strong>
+M6P 标签形成在哪，受体识别在哪？受体缺失怎样？</p>
+<p><strong>答案与考点：</strong> 水解酶按信号假说进入
+RER，N-糖基化并折叠；进入高尔基体早期由 GlcNAc-1-phosphotransferase
+等酶将甘露糖修饰为 M6P；TGN 的 M6P 受体识别酶，clathrin
+相关囊泡送入内体；低 pH 促酶与受体分离，受体回收至
+TGN，水解酶经成熟进入溶酶体。V 型 ATPase
+维持酸性，溶酶体参与内吞物降解、自噬和大分子回收。I-cell
+病：磷酸转移酶缺陷→多数依赖 M6P
+的水解酶不能被正常分选而被异常分泌→溶酶体水解能力不足、底物积累。若题目要求改善方案，写恢复功能酶/分选途径的原理及实验评价（非临床疗效保证）。课件：6-p102–118。</p>
+</section>
+<section id="ldl-受体内吞与受体命运" class="level3">
+<h3>16 ★★★ LDL 受体内吞与受体命运</h3>
+<p><strong>真题（12、14 简答；14 选择）；重点 4。变式：</strong> LDL
+受体胞质尾信号突变，LDL 结合正常却不能内吞；为什么内体低 pH 重要？</p>
+<p><strong>答案与考点：</strong> LDL
+与膜上受体结合→受体胞质尾信号被内吞接头蛋白识别→网格蛋白有被小窝内陷、切离→囊泡脱被、与早期内体融合→酸性促配体受体解离→受体回收至质膜，LDL
+进入晚期内体和溶酶体水解，释放游离胆固醇。胆固醇供膜使用或酯化储存，并反馈调节自身合成及受体表达。尾部内吞信号突变会阻碍受体聚集和内吞。受体三种常见命运：回收、被降解（如典型
+EGF
+受体下调）、跨细胞转运。吞噬针对较大颗粒，胞饮摄取液体，大分子可经受体介导内吞选择性摄入。课件：6-p121–139。</p>
+</section>
+<section id="三大细胞骨架对照与药物题" class="level3">
+<h3>17 ★★★ 三大细胞骨架对照与药物题</h3>
+<p><strong>真题（13 是非、填空；14 马达名词、填空、色素颗粒分析；12
+Kinesin 名词）。变式：</strong>
+加秋水仙素、紫杉醇、细胞松弛素后，预测纺锤体或迁移变化。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>骨架</th>
+<th>微丝 MF</th>
+<th>微管 MT</th>
+<th>中间纤维 IF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>直径</td>
+<td>约 7 nm</td>
+<td>约 25 nm</td>
+<td>约 10 nm</td>
+</tr>
+<tr class="even">
+<td>亚基</td>
+<td>G-actin</td>
+<td>α/β-tubulin 二聚体（13 条原纤丝构成典型管壁）</td>
+<td>多样 IF 蛋白</td>
+</tr>
+<tr class="odd">
+<td>极性/核苷酸</td>
+<td>有，ATP</td>
+<td>有，GTP</td>
+<td>无明显极性，不依赖 ATP/GTP 结合组装</td>
+</tr>
+<tr class="even">
+<td>功能</td>
+<td>收缩环、胞质运动、肌肉收缩、微绒毛</td>
+<td>纺锤体、细胞器运输、纤毛鞭毛</td>
+<td>细胞力学、桥粒/半桥粒、核纤层</td>
+</tr>
+<tr class="odd">
+<td>马达</td>
+<td>myosin</td>
+<td>kinesin、dynein</td>
+<td>无典型 IF 马达</td>
+</tr>
+<tr class="even">
+<td>药物</td>
+<td>cytochalasin 抑制组装；phalloidin 稳定 F-actin</td>
+<td>colchicine/nocodazole 抑制组装；taxol 稳定微管</td>
+<td>按结构蛋白与磷酸化调节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>变式实验：</strong>
+同一鱼色素细胞模型，车辆对照、微管干预组、微丝干预组，在相同聚集/分散刺激下定时录像，定量轨迹、速度、聚集指数，同时荧光验证相应骨架状态、活性及可逆性。若仅微管被破坏时长距离运动停止，支持微管依赖。课件：9-p22–34、64–131。</p>
+</section>
+<section id="踏车动态不稳定性与曲线判读" class="level3">
+<h3>18 ★★★ 踏车、动态不稳定性与曲线判读</h3>
+<p><strong>真题（12 论述微管长度曲线；14 G-actin
+组装选择）。变式：</strong>
+两条长度曲线，哪条是正端？上升、下降斜率各代表什么？</p>
+<p><strong>答案与考点：</strong> 微丝 G-actin 结合 ATP，适当
+Mg²⁺和盐浓度下形成
+F-actin；正端生长临界浓度较低，负端较高。在两者临界浓度之间，正端加、负端减，净长度稳定称踏车。微管
+tubulin-GTP 加入管端→GTP 水解→GTP
+帽稳定，帽丢失则灾变快速缩短，重新形成帽可挽救转为生长。读图：斜率＝长度变化/时间，绝对值比较组装/解聚速率，下降绝对斜率更大表示去组装较快；波动大、延长快的一端常为正端。原卷
+A 为正端。M
+期微管动态性增强，重组为纺锤体。<strong>踏车是两端净交换，动态不稳定性是单端增长与缩短交替。</strong>
+课件：9-p29–30、64–78。</p>
+</section>
+<section id="马达肌肉收缩与纤毛鞭毛" class="level3">
+<h3>19 ★★ 马达、肌肉收缩与纤毛鞭毛</h3>
+<p><strong>真题（14 粗/细肌丝填空、鞭毛与收缩环；13 myosin 有 ATP
+酶活性）。变式：</strong>
+为什么精子的鞭毛是弯曲而不是微管相互滑脱？如何解释肌节缩短而肌丝长度不变？</p>
+<p><strong>答案与考点：</strong> motor protein 借 ATP
+水解进行构象变化、在极性骨架上运动；肌球蛋白通常沿微丝正端，驱动蛋白多沿微管正端（有例外），胞质动力蛋白多向负端。粗肌丝由
+myosin II 组成，细肌丝主要
+actin、tropomyosin、troponin。Ca²⁺结合肌钙蛋白
+C，原肌球蛋白移动暴露结合位点，肌球蛋白横桥循环使肌丝相对滑动；ATP
+结合使横桥解离，水解头部复位，Pi 释放促动力冲程，ADP 释放。肌节缩短，I
+带、H 带减小，A 带基本不变。典型运动纤毛轴丝
+9+2，动力蛋白驱动双联微管相对滑动，交联约束使滑动转为弯曲；基体典型
+9×3。课件：9-p44–58、89–110。</p>
+</section>
+<section id="核被膜核孔核纤层与核定位实验" class="level3">
+<h3>20 ★★★ 核被膜、核孔、核纤层与核定位实验</h3>
+<p><strong>真题（12 选择、简答 NLS 验证）；变式：</strong> Ran-GTP
+梯度消失，核输入如何变化？为什么核定位信号通常不切除？</p>
+<p><strong>答案与考点：</strong> 核被膜双层，外膜与粗面 ER
+连续；核孔复合体 NPC 选择性运输，核纤层由 lamins（IF
+家族）组成，支撑内膜与染色质并周期性解体/重装。小分子可被动扩散，大分子蛋白通过
+NLS（常富 Lys/Arg）与 importin 结合后入核；核内 Ran-GTP
+使货物释放，受体返回胞质后 GTP 水解。RanGEF/RCC1 位于核，RanGAP
+位于胞质，建立方向性。NLS 通常保留以便再次核定位。核输出常依赖
+NES、exportin、Ran-GTP 复合体，胞质水解释放。</p>
+<p><strong>实验题：</strong> 同一大分子 GFP 报告系统，WT-NLS、删除/突变
+NLS 和无 NLS 对照，另将 NLS
+连接胞质大报告蛋白，转染观察核/质荧光比。删除失定位＝必要性；新增获定位＝充分性。课件：10-p5–35。</p>
+</section>
+<section id="染色体三要素核小体与异染色质" class="level3">
+<h3>21 ★★★ 染色体三要素、核小体与异染色质</h3>
+<p><strong>真题（14 简答、名词；13 选择、填空；12
+选择）。变式：</strong> 无端粒、无着丝粒、无复制起点各会发生什么？H1
+是不是核小体核心组分？</p>
+<p><strong>答案与考点：</strong> - 稳定传代三要素：DNA
+复制起点（复制）、着丝粒（动粒装配、微管连接与分配）、端粒（保护末端，端粒酶协助末端复制）。
+- 核小体 nucleosome：2×H2A、H2B、H3、H4 八聚体，约 <strong>147 bp
+DNA</strong> 缠绕；连接 DNA 使重复单位约 200 bp（可变），H1
+结合连接区帮助高级压缩，不属核心八聚体。传统 10 nm、30 nm
+等形态为课件包装模型，理解逐级折叠与动态组织。 - 常染色质
+euchromatin：间期相对疏松、染色浅、通常转录较活跃；异染色质
+heterochromatin：凝缩、染色深、通常转录受抑。组成型较稳定（常着丝粒周围重复序列），兼性视细胞类型和发育期变换（如失活
+X/Barr body）。 - 核仁纤维中心 FC、致密纤维组分 DFC、颗粒组分 GC，参与
+rRNA 合成、加工及核糖体亚基装配；高度蛋白合成的浆细胞常核仁发达。rRNA 中
+5S 通常由 Pol III 在核仁之外转录，其余主要由 Pol I
+生成前体。课件：10-p39–64。</p>
+</section>
+<section id="基因表达表观遗传泛素-蛋白酶体" class="level3">
+<h3>22 ★★ 基因表达、表观遗传、泛素-蛋白酶体</h3>
+<p><strong>真题（14 兼性异染色质、持家基因；13 组蛋白选择；14 Cyclin
+降解选择）。变式：</strong>
+组蛋白乙酰化会怎样影响染色质？解释蛋白酶体抑制对细胞周期。</p>
+<p><strong>答案与考点：</strong> 真核基因表达在染色质开放、转录启动、RNA
+加工/输出、mRNA 稳定性、翻译、蛋白修饰/降解等层级调控。DNA
+甲基化（常启动子 CpG
+甲基化与表达抑制有关）、组蛋白修饰和染色质重塑可形成不改变 DNA
+序列的调节状态；乙酰化常降低组蛋白与 DNA
+相互作用并促开放。组蛋白密码指组蛋白修饰组合及读取机制；基因组印记为亲本来源依赖表达。lac
+操纵子：乳糖诱导物使阻遏蛋白离开操纵序列；低葡萄糖使 cAMP-CAP
+促进转录。泛素系统 E1 活化、E2 携带、E3 识别底物并促进连接，典型 K48
+多聚泛素标记由 26S 蛋白酶体降解。Cyclin B 若不能降解，MPF 不易失活、M
+期退出受阻。课件：10-p70–98。</p>
+</section>
+<section id="信号分子受体第二信使gpcr" class="level3">
+<h3>23 ★★★ 信号分子、受体、第二信使、GPCR</h3>
+<p><strong>真题（12 GPCR 名词/选择；14 第二信使选择）；变式：</strong>
+下列
+cAMP、IP₃、DAG、PIP₂、Ca²⁺哪个是前体？为什么不同细胞对同一激素反应不同？</p>
+<p><strong>答案与考点：</strong>
+第一信使为胞外配体；第二信使为受体激活后胞内产生或释放的小分子/离子（cAMP、cGMP、IP₃、DAG、Ca²⁺等），PIP₂
+是 PLC
+底物，不是该典型途径产生的第二信使。内分泌远程，旁分泌邻近，自分泌作用本细胞，接触依赖靠膜分子，间隙连接直接交换小分子。亲水信号多通过膜受体；脂溶性信号如类固醇常通过胞内受体调节转录。膜受体分为离子通道偶联、G
+蛋白偶联、酶联。</p>
+<p>GPCR 七跨膜；异三聚体 Gαβγ，配体使受体发挥 GEF
+作用，Gα-GDP→Gα-GTP，调节 AC/PLCβ 等；GTPase 终止；持续刺激可使 GRK
+磷酸化、arrestin
+结合而脱敏。不同细胞表达不同受体和效应蛋白，同一信号可能不同反应，多个信号也可收敛到相同应答。课件：11-p4–61。</p>
+</section>
+<section id="camp糖原代谢和-pip₂-双信使" class="level3">
+<h3>24 ★★★ cAMP、糖原代谢和 PIP₂ 双信使</h3>
+<p><strong>真题（12 cAMP 简答）；重点 5、6、7。变式：</strong>
+肾上腺素作用下 PKA、糖原磷酸化酶和糖原合酶怎样改变？PLC
+受抑导致什么？</p>
+<p><strong>答案：</strong> Gs-GPCR→AC→ATP 转化 cAMP→PKA
+活化（释放催化亚基）→磷酸化靶蛋白。肾上腺素作用肝/肌细胞：PKA→磷酸化酶激酶→糖原磷酸化酶活化→糖原分解增强；PKA
+等使糖原合酶磷酸化降低活性；肝可经 G6P
+酶释放葡萄糖，肌主要供自身利用。PKA 还可磷酸化 CREB 影响转录。Gs 激活
+AC，Gi 抑制 AC，PDE 降解 cAMP。PIP₂ 途径：Gq→PLCβ→PIP₂ 裂成 IP₃ 和
+DAG；IP₃ 开 ER Ca²⁺通道，DAG 与 Ca²⁺激活经典 PKC；Ca²⁺还经 CaM
+调控靶蛋白。SERCA/PMCA 等泵恢复低胞质
+Ca²⁺。见机制专题。课件：11-p63–84。</p>
+</section>
+<section id="受体酪氨酸激酶no信号整合课程拓展" class="level3">
+<h3>25 ★★ 受体酪氨酸激酶、NO、信号整合【课程拓展】</h3>
+<p><strong>变式：</strong> 生长因子怎样促细胞分裂？为什么 NO
+可使邻近血管平滑肌舒张？怎样用激酶抑制剂定位下游？</p>
+<p><strong>答案与考点：</strong> RTK
+常由配体诱导二聚或构象重排，跨自磷酸化形成磷酸酪氨酸结合位点，接头
+Grb2-SOS 激活 Ras-GTP→Raf→MEK→ERK→转录/增殖；PI3K→PIP₃→Akt
+参与存活和代谢。NO
+由合酶生成、扩散入邻近细胞→可溶性鸟苷酸环化酶→cGMP→PKG→平滑肌舒张。信号可放大、分支、汇聚并交叉，终止依赖水解、降解、去磷酸化、受体脱敏等。若上游被抑，下游组成型激活能恢复表型，则支持下游位置。11-p34、89、收敛/发散部分；RTK
+具体级联依本科教材补充。</p>
+</section>
+<section id="cell-cycledna-直方图同步化与-pcc" class="level3">
+<h3>26 ★★★ Cell cycle、DNA 直方图、同步化与 PCC</h3>
+<p><strong>真题（12 名词；13 过量 TdR 选择；14
+同步化填空、实验分裂期）；变式：</strong> 流式测 DNA 含量出现
+2C、2C–4C、4C 三群，分别是什么期？</p>
+<p><strong>答案：</strong> G₁ 生长并决定是否进入复制，S DNA 复制，G₂
+复制完成后准备分裂，M 核分裂和胞质分裂；G₀
+退出增殖周期但保持生命活动。DNA 2C 对应 G₀/G₁，2C–4C 为 S，4C 为
+G₂/M；单纯 DNA 含量不能区分 G₂ 与
+M。同步化使细胞群集中于同一阶段：选择法（有丝分裂摇落、离心淘洗），诱导法（过量
+TdR 双阻断常富集 G₁/S，nocodazole
+阻断有丝分裂，血清饥饿常使依赖生长因子的细胞入 G₀/G₁）。PCC：M 期细胞与
+G₁/S/G₂ 融合，未入 M 的染色体提前凝聚，G₁ 单染色单体、S 粉末状、G₂
+双染色单体，说明有可扩散 M 期促凝聚因子。课件：12-p6–18、45–49。</p>
+</section>
+<section id="mpf-活化cyclin-降解激酶磷酸酶推理" class="level3">
+<h3>27 ★★★ MPF 活化、Cyclin 降解、激酶/磷酸酶推理</h3>
+<p><strong>真题（12 论述、14 分析、13 判断）；重点 8。变式：</strong>
+Wee1 持续活跃、Cdc25 缺失、Cyclin B 不可降解，各会停在哪里？</p>
+<p><strong>答案与考点：</strong> MPF＝CDK1（裂殖酵母 Cdc2）+ Cyclin
+B（裂殖酵母 Cdc13）。Cyclin B 积累与 CDK1 结合；CAK
+激活位点磷酸化，Wee1/Mik1 抑制位点磷酸化；Cdc25 去抑制磷酸，活化
+MPF；MPF 正反馈激活 Cdc25、抑制 Wee1，驱动 G₂→M。APC/C
+加泛素、蛋白酶体降解 Cyclin B，MPF 失活退出 M。Wee1 持续活跃/Cdc25
+缺失使活化受阻；Cyclin B 不降解导致 M 期退出困难。</p>
+<p><strong>分析题原卷逻辑：</strong> K1 加入使 Cdc2 活化，K2
+使其保持不活化且与 K1 同加仍不活化，故 K1 是激活性激酶、K2
+引入抑制性磷酸；P1 可逆转 K2
+抑制，而单独不活化，支持去除抑制磷酸的磷酸酶。题面 K2+P1
+出现活性是给定观察，解释以适合活化条件的底物/预存激活状态为前提，不需要从表中假定具体位点。验证：候选蛋白+纯化
+Cdc2/Cyclin + γ-³²P-ATP 检测磷酸转移；预磷酸化 Cdc2
+与候选蛋白孵育检失标；设无酶、失活酶、位点突变及底物激酶活性检测。课件：12-p21–36。</p>
+</section>
+<section id="有丝分裂检查点动物与植物胞质分裂" class="level3">
+<h3>28 ★★★ 有丝分裂、检查点、动物与植物胞质分裂</h3>
+<p><strong>真题（14 实验问答 Feulgen+有丝分裂）；变式：</strong>
+着丝粒未连接微管为何不能进入后期？植物与动物分裂有何区别？</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>关键事件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>前期</td>
+<td>染色质凝缩，中心体分离，纺锤体形成</td>
+</tr>
+<tr class="even">
+<td>前中期</td>
+<td>核膜解体，动粒与微管结合</td>
+</tr>
+<tr class="odd">
+<td>中期</td>
+<td>姐妹染色单体双向连接，染色体排列赤道板</td>
+</tr>
+<tr class="even">
+<td>后期</td>
+<td>APC/C 激活后 securin 降解，separase 裂解
+cohesin；染色单体分离；动粒微管缩短、两极远离</td>
+</tr>
+<tr class="odd">
+<td>末期</td>
+<td>核膜/核仁重建、染色体解凝缩、胞质分裂</td>
+</tr>
+</tbody>
+</table>
+<p>检查点：G₁/S DNA 损伤、G₂/M 复制完成/DNA
+完整性；纺锤体组装检查点阻止未正确连接时 APC/C-Cdc20 激活。动物细胞
+actin-myosin II
+收缩环从外向内形成分裂沟；植物成膜体导引高尔基来源囊泡融合，细胞板从中央向外延伸，最终形成新壁并接原有细胞壁。Feulgen
+反应：DNA 酸水解脱嘌呤使脱氧核糖产生游离醛基，与 Schiff
+试剂显紫红，适当条件可显示 DNA。课件：12-p53–92。</p>
+</section>
+<section id="癌细胞原癌基因癌基因抑癌基因" class="level3">
+<h3>29 ★★★ 癌细胞、原癌基因/癌基因/抑癌基因</h3>
+<p><strong>真题（12、14 oncogene 名词）；变式：</strong> Ras
+持续活化、p53 失活、Rb 持续磷酸化分别如何促癌？列癌细胞特征。</p>
+<p><strong>答案：</strong> proto-oncogene 正常促增殖/存活/分化调控，如
+Ras、Myc、Cyclin D；突变、基因扩增、染色体易位或异常表达使其成为
+oncogene，常为功能获得。tumor suppressor gene（Rb、p53
+等）抑制不合适的增殖、启动修复/停滞或凋亡，失活常解除制动。癌细胞失去周期控制，可突破接触抑制、定着依赖，异常增殖、侵袭转移、代谢与表达谱改变。良性肿瘤多局限，恶性具有侵袭转移潜能。肿瘤多阶段学说：多种遗传/表观遗传改变逐步积累并经克隆选择；环境致癌因素包括化学、物理（紫外线/电离辐射）、生物（某些致癌病毒）。课件：12-p95–138（站内第13章）。</p>
+</section>
+<section id="衰老hayflick-界限与端粒学说" class="level3">
+<h3>30 ★★★ 衰老、Hayflick 界限与端粒学说</h3>
+<p><strong>课程扩展变式：</strong>
+细胞衰老是否等于停止一切生命活动？端粒为何缩短？比较端粒学说与自由基学说。</p>
+<p><strong>答案：</strong>
+复制性衰老为细胞进入较稳定的增殖停滞，可仍有效代谢；Hayflick limit
+指正常二倍体细胞在体外有限分裂次数。线性染色体末端复制困难及损伤使端粒逐渐缩短，严重时触发
+DNA 损伤应答、p53-p21/Rb 通路与停滞；端粒酶用自身 RNA
+为模板延伸端粒，在生殖细胞、部分干细胞及许多肿瘤细胞较活跃。自由基学说强调
+ROS 对
+DNA、蛋白和膜脂的累积氧化损伤；抗氧化系统缓解。衰老还涉及蛋白稳态、线粒体功能、表观遗传和外界信号，细胞衰老不等于立即死亡。课件：14-p2–14。</p>
+</section>
+<section id="凋亡与坏死caspase-机制" class="level3">
+<h3>31 ★★★ 凋亡与坏死，Caspase 机制</h3>
+<p><strong>真题（12/13 名词、14 简答）；变式：</strong> Bcl-2
+增加、Caspase-9 抑制、Fas 激活各影响什么？如何检测凋亡？</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>特征</th>
+<th>Apoptosis 凋亡</th>
+<th>Necrosis 坏死（典型）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>形态</td>
+<td>细胞缩小、染色质凝集/边缘化、膜出芽、凋亡小体</td>
+<td>肿胀、膜破裂、胞内容物流出</td>
+</tr>
+<tr class="even">
+<td>过程</td>
+<td>受调控、Caspase 级联、多有吞噬清除</td>
+<td>急性损伤为典型诱因、多伴炎症；也存在调控性坏死</td>
+</tr>
+<tr class="odd">
+<td>标志</td>
+<td>PS 外翻、DNA 断裂、Caspase 激活</td>
+<td>膜完整性丧失较早、LDH 等释放</td>
+</tr>
+</tbody>
+</table>
+<p>内源性：压力→Bax/Bak 促线粒体外膜通透化→cytochrome c→Apaf-1
+凋亡小体→Caspase-9→Caspase-3/7；Bcl-2 抑制该过程。外源性：Fas/TNF
+家族死亡受体→接头蛋白→Caspase-8/10→效应 Caspase（可经 Bid
+放大）。检测：Annexin V（PS）、PI（膜完整性）双染，早期常 Annexin V⁺
+PI⁻；TUNEL/DNA 梯状条带、活化 Caspase 等联合。课件：14-p15–43。</p>
+</section>
+<section id="细胞分化与全能性附录但样卷确实考过" class="level3">
+<h3>32 ★★ 细胞分化与全能性（附录但样卷确实考过）</h3>
+<p><strong>真题（13 全能性名词/选择、14 housekeeping gene
+及体细胞克隆全能性）；变式：</strong> 分化后为什么仍可重编程？iPSC
+与受精卵的潜能有何不同？</p>
+<p><strong>答案与考点：</strong>
+分化是细胞在形态、结构、生理功能上产生稳定差异，实质为基因选择性表达及调控网络建立，而非普遍丢失基因。持家基因维持基本功能，组织特异性基因支持特化功能；外界诱导、位置效应、细胞间相互作用与细胞内调控共同决定命运。全能性可形成完整个体及所需组织，多能性可形成三胚层细胞但通常不能独立形成完整个体，单能性仅特定谱系。体细胞核移植提示分化细胞核仍保有发育信息，在卵细胞质可重编程；iPSC
+可由转录因子诱导形成多能状态。去分化是成熟细胞向低分化状态回退，转分化是向另一谱系改变。Hox
+基因决定轴向区域身份，MyoD
+是肌源分化关键调节因子。课件：13-p1–41（附录）。</p>
+</section>
+<section id="实验题速记药剂与为什么" class="level3">
+<h3>33 ★★★ 实验题速记：药剂与为什么</h3>
+<p><strong>真题（13–14 实验）：</strong>
+培养、红细胞溶血、植物骨架显示、核酸染色、Feulgen、叶绿体分离。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>试剂/操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Triton X-100 非离子去垢剂</td>
+<td>溶膜、抽提可溶组分以显示骨架；温和条件可溶解某些膜蛋白并保持活性</td>
+</tr>
+<tr class="even">
+<td>戊二醛</td>
+<td>交联蛋白，固定结构</td>
+</tr>
+<tr class="odd">
+<td>考马斯亮蓝 R250</td>
+<td>染蛋白，呈蓝色</td>
+</tr>
+<tr class="even">
+<td>EGTA</td>
+<td>优先螯合 Ca²⁺，在对应体系减少 Ca²⁺依赖的骨架解聚</td>
+</tr>
+<tr class="odd">
+<td>抽气</td>
+<td>驱除植物组织间隙空气，使处理液进入</td>
+</tr>
+<tr class="even">
+<td>DMSO</td>
+<td>冻存保护，减少冰晶形成损伤</td>
+</tr>
+<tr class="odd">
+<td>胰蛋白酶</td>
+<td>消化黏附蛋白使细胞解离</td>
+</tr>
+<tr class="even">
+<td>吖啶橙</td>
+<td>核酸荧光染料：常 dsDNA 绿色、RNA/单链核酸橙红，具体颜色依条件；14
+实验卷所给参考色为核深绿、胞质浅绿，按课程操作条件</td>
+</tr>
+<tr class="odd">
+<td>Feulgen/Schiff</td>
+<td>酸水解后 DNA 糖醛基显紫红</td>
+</tr>
+<tr class="even">
+<td>等渗草酸铵</td>
+<td>可透性溶质进入红细胞改变有效张力，水入细胞→溶血</td>
+</tr>
+<tr class="odd">
+<td>等渗乙醇</td>
+<td>易透膜且可扰动脂质与蛋白，导致溶血</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="综合实验设计把陌生题转换成会做的题" class="level3">
+<h3>34 ★★★ 综合实验设计：把陌生题转换成会做的题</h3>
+<ol type="1">
+<li><strong>定位题</strong>（例如
+NLS、M6P、分泌信号）：WT/缺失/加信号三组；特异荧光或细胞分级；测核/质比、与胞器标记共定位、细胞内外蛋白量。预期结果分别指出必要性和充分性。</li>
+<li><strong>机制题</strong>（例如判断骨架依赖或激酶相对次序）：对照/干预/救援；同样处理条件；验证干预真正发生；量化功能指标。若上游抑制后下游组成型活化能救援，支持顺序；同时测中间分子状态。</li>
+<li><strong>运输题</strong>（区分囊泡交通）：pulse–chase
+标记新合成蛋白，按时间观察
+RER→Golgi→目的地；对照与分选信号突变/运输阻断比较。若内吞题，先表面结合荧光
+LDL，再升温内吞，酸洗去除外部信号后跟踪内体与溶酶体。</li>
+<li><strong>图表题</strong>：先查坐标与单位，再对照组间差异、上升/下降斜率、平台、时间先后；FRAP
+恢复斜率/平台分别关联扩散与可动比例，MT
+斜率绝对值关联增长/缩短的速率，流式 DNA 含量 2C、2C–4C、4C
+对应不同周期。</li>
+<li><strong>判断题</strong>：先找绝对词（“都”“只有”“必然”），再写一个明确生物例子；不要只写正误。已出现的典型辨析：Cyclin
+浓度周期变化；Cdc2 需 Cyclin 结合和位点调节；myosin ATPase；cytochalasin
+抑制微丝；Northern 检 RNA。</li>
+<li><strong>名词解释结构</strong>：英文题面对应中文术语 → 定义属概念 →
+1–2 个决定性结构/机制特征 →
+关键功能或实例。避免用名称循环解释。论述题写输入→关键分子/部位→顺序→产物/效应→终止/意义。</li>
+</ol>
+</section>
+</section>
+<section id="第一部分附录样卷未覆盖或覆盖薄弱的加练" class="level2">
+<h2>第一部分附录｜样卷未覆盖或覆盖薄弱的加练</h2>
+<p>以下均为<strong>根据课件设计的变式</strong>，先自己写一句或画一条链，再核对答案。它们补足真题样本偏少，尤其第
+1–3、5、6、10、11、12–14 章。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>问题</th>
+<th>答题核心</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01. 膜蛋白的翻转与脂质横向扩散有何不同？</td>
+<td>横向扩散常见；脂质跨双层翻转存在能垒，flippase/floppase/scramblase
+等调节不对称；跨膜蛋白通常不自由翻转。</td>
+</tr>
+<tr class="even">
+<td>02. 为什么植物质膜上 H⁺ 泵可驱动蔗糖吸收？</td>
+<td>P 型 H⁺-ATPase 排
+H⁺建立电化学梯度，H⁺/蔗糖同向载体借回流输入蔗糖。</td>
+</tr>
+<tr class="odd">
+<td>03. ER 腔面为何在囊泡融合后对应细胞外/内体腔？</td>
+<td>出芽和融合保持膜拓扑，ER 腔与运输囊泡腔及胞外在拓扑上对应。</td>
+</tr>
+<tr class="even">
+<td>04. 比较 ERAD、溶酶体自噬、泛素-蛋白酶体。</td>
+<td>ERAD 质控逆转位到胞质后 UPS；UPS
+多处理单个可溶蛋白与调控蛋白；自噬将胞质结构/细胞器递送溶酶体消化。</td>
+</tr>
+<tr class="odd">
+<td>05. 细胞对 EGF 信号如何下调？</td>
+<td>受体活化/泛素化，经内吞与内体分选入多泡体、溶酶体降解；受体减少则应答减弱。</td>
+</tr>
+<tr class="even">
+<td>06. 解释 SERCA、PMCA、IP₃R、Na⁺/Ca²⁺交换的分工。</td>
+<td>SERCA 胞质→ER；PMCA 胞质→胞外；IP₃R ER→胞质；NCX 借 Na⁺ 梯度交换
+Ca²⁺，通常外排。</td>
+</tr>
+<tr class="odd">
+<td>07. 说明细胞迁移需要哪些微丝事件。</td>
+<td>前端 actin 聚合形成突起，整联蛋白建立黏着斑，actomyosin
+收缩牵引胞体，尾部脱黏回撤。</td>
+</tr>
+<tr class="even">
+<td>08. 失去中心体是否一定无法形成纺锤体？</td>
+<td>中心体常是动物细胞
+MTOC，但染色体/非中心体成核等亦能形成微管；高等植物无典型中心粒仍可形成纺锤体。</td>
+</tr>
+<tr class="odd">
+<td>09. 为什么核膜、核仁在 M 期消失而后恢复？</td>
+<td>MPF 磷酸化 lamins 等导致核膜解体，rRNA 转录/核仁组织变化；M
+期退出去磷酸化、核膜重建、核仁恢复。</td>
+</tr>
+<tr class="even">
+<td>10. 为什么分化细胞常拥有不同的 mRNA 和蛋白质谱？</td>
+<td>基因选择性表达及调控网络差异，不需要改变大部分 DNA
+序列；转录、加工、稳定性、翻译均可控制。</td>
+</tr>
+<tr class="odd">
+<td>11. 比较失活 X 染色体与着丝粒周围异染色质。</td>
+<td>前者是兼性异染色质，后者典型组成型，调控稳定性和序列背景不同。</td>
+</tr>
+<tr class="even">
+<td>12. DNA 损伤如何使 G₁/S 暂停？</td>
+<td>ATM/ATR 等损伤应答、p53→p21 抑 CDK，Rb 保持抑制 E2F，减缓 S
+期进入，允许修复。</td>
+</tr>
+<tr class="odd">
+<td>13. 何谓细胞周期限制点 R？</td>
+<td>G₁ 后期关键承诺点，生长因子经 Cyclin D/CDK4/6、Rb/E2F
+推进；越过后可在一定条件下继续进入 S。</td>
+</tr>
+<tr class="even">
+<td>14. 严重 DNA 损伤为什么有时导致衰老、有时凋亡？</td>
+<td>细胞类型、损伤程度、持续时间和调节网络不同；p53/p21 可停滞，Bcl-2
+家族和 Caspase 可走凋亡。</td>
+</tr>
+<tr class="odd">
+<td>15. 比较 PLC 与 PI3K 对 PIP₂ 的利用。</td>
+<td>PLC 水解产生 IP₃/DAG；PI3K 磷酸化产生 PIP₃，招募含 PH
+结构域蛋白、激活 Akt。</td>
+</tr>
+<tr class="even">
+<td>16. 为什么膜受体反应可迅速发生又可延迟改变表达？</td>
+<td>离子通道和蛋白磷酸化改变已有蛋白功能快；转录/翻译产生新蛋白相对慢。</td>
+</tr>
+<tr class="odd">
+<td>17. M6P 受体为什么不随酶全部被降解？</td>
+<td>在酸性内体解离后经回收运输返回 TGN，酶向溶酶体方向成熟。</td>
+</tr>
+<tr class="even">
+<td>18. 胶原与蛋白聚糖分别在软骨中承担什么任务？</td>
+<td>胶原纤维抗拉，蛋白聚糖 GAG 结合水形成抗压含水网络。</td>
+</tr>
+<tr class="odd">
+<td>19. 为什么凋亡小体清除通常不引发强炎症？</td>
+<td>早期膜完整，PS 暴露为吞噬识别信号，胞内容物封装清除。</td>
+</tr>
+<tr class="even">
+<td>20. How to distinguish GPCR and RTK?（英中考法）</td>
+<td>GPCR 七跨膜经异三聚体 G 蛋白；RTK 常单跨膜二聚/自磷酸化，经 SH2/PTB
+等结合蛋白传信号。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="第二部分大块机制与理论专题" class="level2">
+<h2>第二部分｜大块机制与理论专题</h2>
+<p>这一部分不按单一名词来背，而是把多个考点串成<strong>能解释现象、画图、预测干预后果的知识块</strong>。无论题目如何换皮，尽量从发起条件→关键分子/部位→传递步骤→结果→终止或异常写出完整论证。每个专题末尾有一个推理题及答案。标记同上：「真题」或「重点」表示已有依据，「拓展」表示本资料设计的新题。</p>
+<section id="m01-膜结构理论为什么膜既可流动又能形成区室" class="level3">
+<h3>M01 ★★★ 膜结构理论：为什么膜既可流动，又能形成区室？</h3>
+<p><strong>核心链：</strong> 两亲性磷脂 → 脂双层自组装 →
+疏水屏障与膜蛋白嵌入 → 侧向流动但跨层不对称 → 局部组织和胞器特异性。</p>
+<p>流动镶嵌模型（Singer &amp;
+Nicolson）：膜为动态连续的脂双层，脂和相当一部分蛋白可在平面内移动；膜蛋白分布、膜叶成分、糖链朝向不对称。胆固醇缓冲流动性，不饱和脂肪酸增加空间弯曲，低温使膜趋于有序。膜脂的运动有侧向扩散、旋转、跨层翻转等；跨层通常依赖专门蛋白。脂筏及骨架限制使膜并非均匀液体。脂双层本身具有选择透过性，而通道、载体、泵提供对极性分子/离子的通路。</p>
+<p><strong>真题迁移：</strong> 人鼠融合实验和
+FRAP，分别以颜色空间混合与荧光恢复作为侧向运动的证据。若 FRAP
+平台下降而初始恢复速度相似，优先考虑可动组分比例降低；若平台相似而慢，则扩散较慢。若破坏连接膜蛋白的骨架后恢复加快，支持骨架限制扩散。课件：第4章，4-p9–11、56–78。</p>
+</section>
+<section id="m02-离子梯度钠钾泵如何驱动细胞运输与稳态" class="level3">
+<h3>M02 ★★★ 离子梯度：钠钾泵如何驱动细胞运输与稳态？</h3>
+<p><strong>真题、重点 1。</strong> α 催化、β 稳定定位；按课件传统 α₂β₂
+模型理解泵的结构，基本功能单位 αβ。</p>
+<p><strong>E1 → E1-P → E2-P → E2 → E1</strong></p>
+<ol type="1">
+<li>E1 开口向胞内，高亲和结合 3Na⁺。</li>
+<li>ATP 使泵自身 Asp 位点磷酸化，构象改变；ADP 释放。</li>
+<li>E2-P 开口朝胞外，Na⁺亲和力下降，3Na⁺外排。</li>
+<li>E2-P 高亲和结合胞外 2K⁺，触发去磷酸化。</li>
+<li>E2 恢复 E1，向胞质释放 2K⁺。</li>
+</ol>
+<p>每轮消耗 1ATP，净外移一个正电荷。泵不仅形成
+Na⁺/K⁺梯度，还是继发性主动运输的能源基础（如
+Na⁺-葡萄糖同向运输），也参与膜电位、渗透平衡。把「泵」「通道」「同向载体」放在一张图：泵耗
+ATP
+建梯度，通道顺电化学梯度，协同载体利用一种离子回流驱动另一种底物。</p>
+<p><strong>推理题（拓展）：</strong>
+加哇巴因，Na⁺-葡萄糖共转运为何在短时仍可进行、之后下降？<br />
+答案：泵被抑制后梯度不是瞬间消失，尚有储存的电化学势；随着 Na⁺
+梯度耗散，驱动力下降。课件：4-p104–139。</p>
+</section>
+<section id="m03-ecm连接骨架细胞如何构建组织并传递机械信号"
+class="level3">
+<h3>M03 ★★★ ECM—连接—骨架：细胞如何构建组织并传递机械信号？</h3>
+<p><strong>重点 2，真题涉及整联蛋白、连接分类。</strong> ECM 的 collagen
+抗拉，蛋白聚糖/GAG 水合抗压，fibronectin 与 laminin
+参与定位与黏附。细胞通过不同分子连接不同对象：</p>
+<ul>
+<li><strong>细胞对细胞</strong>：claudin/occludin（紧密连接）；cadherin—catenin—actin（黏着带）；desmosomal
+cadherin—IF（桥粒）；connexin—connexon（间隙连接）。</li>
+<li><strong>细胞对基质</strong>：ECM—integrin—talin/vinculin—actin（黏着斑）；基底板
+laminin—α6β4 integrin—keratin IF（半桥粒）。</li>
+<li><strong>植物通讯</strong>：细胞壁穿通的胞间连丝。</li>
+</ul>
+<p>Integrin αβ 从低亲和弯曲到高亲和伸展构象。细胞内 talin
+等调节胞外结合（inside-out）；配体结合及受力促进胞内骨架/激酶信号（outside-in）。白细胞滚动依赖
+selectin 短暂结合，趋化信号使 integrin 活化，牢固黏附后穿出。</p>
+<p><strong>推理题（拓展）：</strong>
+哪类连接缺陷会分别引起上皮屏障泄漏、受力时表皮与基底板脱离？<br />
+答案：紧密连接负责旁细胞封闭；半桥粒固定细胞与基底板。记忆：微丝对应黏着斑/带，中间纤维对应桥粒/半桥粒。课件：5.1–5.6。</p>
+</section>
+<section id="m04-信号假说与细胞器靶向蛋白如何找到目的地" class="level3">
+<h3>M04 ★★★ 信号假说与细胞器靶向：蛋白如何找到目的地？</h3>
+<p><strong>真题、重点 3。</strong>
+细胞并非靠蛋白合成地点随机决定去向，而靠新生蛋白携带的定位信息与受体决定。</p>
+<ul>
+<li>分泌及内膜系统路线：信号肽露出→SRP 识别→SRP 受体→Sec61
+转位→共翻译输入 ER。腔内蛋白折叠、二硫键、N
+糖修饰及品质检查。跨膜蛋白的信号锚、停止转移序列决定在膜中的方向；在囊泡出芽和融合中膜拓扑保持。</li>
+<li>ER 到 Golgi：COPII 前向输送；Golgi 早期接收、中间修饰、反面 TGN
+分类。COPI 可回收 ER 驻留蛋白（KDEL/KKXX）和高尔基常驻组分。</li>
+<li>以<strong>溶酶体酸性水解酶</strong>为例：ER
+糖基化→顺/早期高尔基磷酸转移酶等使甘露糖获得 M6P→TGN 的 M6P
+受体选货→送到内体→低 pH 使酶解离，受体回收至
+TGN→水解酶在溶酶体成熟发挥作用。</li>
+<li>核蛋白通过
+NLS/importin/Ran；线粒体和叶绿体蛋白常在胞质完成翻译后，借靶向肽和跨膜转位系统进入；过氧化物酶体借
+PTS1/PTS2
+等信号和受体输入。定位信号决定选择，核糖体本身不是永久分为两类。</li>
+</ul>
+<p><strong>推理题（真题关联 I-cell）：</strong>
+新合成酸性水解酶大量出现在胞外，胞内溶酶体膨大而积累底物，最可能影响什么环节？<br />
+答案：M6P 标记/识别分选异常，经典 I-cell 缺陷为
+GlcNAc-1-phosphotransferase，水解酶错误分泌；并非水解酶全都无法合成。设计
+pulse–chase 比较细胞内外水解酶及 M6P
+标记；补回功能酶观察是否恢复分选。课件：6-p39–116。</p>
+</section>
+<section id="m05-膜泡交通与膜融合为什么货物不送错地方" class="level3">
+<h3>M05 ★★★ 膜泡交通与膜融合：为什么货物不送错地方？</h3>
+<p><strong>拓展，连接内膜系统和内吞两类大题。</strong>
+囊泡交通不是简单膜泡碰撞，必须有货物筛选、膜形变、靶向和膜融合。</p>
+<p>①货物及分选信号与受体/接头蛋白相互作用（COPII、COPI、clathrin
+分工不同）→②小 GTP 酶等驱动外被募集及出芽，clathrin 介导的典型胞吞可由
+dynamin 参与切离→③脱被，沿骨架由马达移动→④Rab-GTP
+及系留蛋白识别目标区室→⑤相匹配的 SNARE
+组装使两膜紧密接近、融合→⑥释放货物并循环回收运输蛋白。SNARE 复合体可由
+NSF 等促进拆解再利用。</p>
+<p>组成型分泌不断将蛋白及脂质送至膜或细胞外；调节型分泌储存于分泌颗粒，刺激升高
+Ca²⁺等触发融合。内吞和胞吐共同调节表面积与膜流，区室特异的脂质及蛋白帮助确定身份。</p>
+<p><strong>推理题：</strong>
+出芽正常、靶膜附近积累大量无衣小泡但货物不能释放；考虑哪一步？答案：重点检查
+Rab/系留或 SNARE 融合，而非货物合成。若阻断某条逆向途径，可观察 ER
+驻留蛋白错误分泌。课件：6-p79–98。</p>
+</section>
+<section id="m06-ldl-内吞胆固醇反馈与溶酶体降解" class="level3">
+<h3>M06 ★★★ LDL 内吞、胆固醇反馈与溶酶体降解</h3>
+<p><strong>真题、重点 4。</strong> LDL(ApoB-100)→LDLR→接头蛋白与
+clathrin 小窝→dynamin 切离→脱被→早期内体→低 pH 解离→LDLR 回收→LDL
+送至溶酶体→胆固醇酯水解。</p>
+<p>LDL
+受体可不断回收以重复摄取；胆固醇可用于膜或被酯化储存，胞内胆固醇水平会反馈调节合成和
+LDLR
+表达。受体介导内吞使配体得到选择性浓缩。若配体/受体不能因酸化解离，则受体回收和重复利用可能受损。EGFR
+的典型下调则可将受体一起分选至溶酶体，减少信号响应。另有跨细胞转运
+transcytosis。</p>
+<p><strong>推理题：</strong> 将荧光 LDL 与细胞在 4℃结合，随后升温到
+37℃，再酸洗表面配体；若膜上结合正常、胞内荧光少，故障可能是（1）受体尾分选信号突变；（2）对
+clathrin/dynamin
+干预导致内吞失败。若胞内荧光累积却胆固醇释放少，则进一步检查内体–溶酶体分选或水解步骤。课件：6-p121–139。</p>
+</section>
+<section id="m07-微丝微管动态与马达运动的结构基础" class="level3">
+<h3>M07 ★★★ 微丝、微管动态与马达：运动的结构基础</h3>
+<p><strong>真题。</strong>
+微丝与微管是极性聚合物，运输和运动由聚合动力学及马达 ATP
+水解共同驱动。</p>
+<ul>
+<li>MF：ATP-actin
+聚合后水解；正端临界浓度低于负端，单体浓度介于两者时出现踏车（正端净聚合、负端净解聚）。前端聚合顶推膜形成突起，黏着斑固定，肌球蛋白
+II 收缩，尾部脱黏，实现迁移。</li>
+<li>MT：α/β-tubulin 二聚体聚合，β 上 GTP 水解后若 GTP 帽丢失发生
+catastrophe；rescue 恢复长。动态不稳定使微管不断搜索细胞空间，进入 M
+期重组纺锤体。典型 kinesin 向正端，dynein 向负端；轴丝 dynein
+使双联管滑动而曲折。IF 提供力学稳定。</li>
+<li>肌节滑丝模型：Ca²⁺-肌钙蛋白→原肌球蛋白移动→肌球蛋白头接触 actin；ATP
+结合解离、水解复位，Pi 释放动力冲程，ADP
+释放。粗细肌丝本身长度基本不变，I/H 带缩短。</li>
+</ul>
+<p><strong>推理题：</strong>
+秋水仙素抑制微管聚合、紫杉醇稳定微管，为什么都干扰有丝分裂？两者都阻碍微管动态重塑、正确动粒连接与染色体分离。FRAP
+和药物实验分别可研究动态/依赖性；鱼色素颗粒用微管、微丝特异干预加定量观察。课件：9-p25–131。</p>
+</section>
+<section id="m08-核进出染色体结构和基因表达遗传信息如何被保存和使用"
+class="level3">
+<h3>M08 ★★★
+核进出、染色体结构和基因表达：遗传信息如何被保存和使用？</h3>
+<p><strong>真题涉及 NLS、染色体三要素、组蛋白。</strong>
+细胞核是选择性区室：双层核膜、外膜连 ER，NPC 负责交换，lamins
+维持结构。</p>
+<p><strong>核质运输循环：</strong> NLS-cargo+importin→NPC 跨孔→核内
+Ran-GTP 结合受体释放货物→受体/Ran 回胞质→RanGAP 水解 GTP，NTF2 促进
+Ran-GDP 返核→RCC1 交换 GTP。核输出通常 exportin+NES+Ran-GTP
+同时装配，胞质水解解离。用 WT、删除/突变 NLS、报告蛋白融合 NLS
+的必要性/充分性实验考法。</p>
+<p><strong>染色质：</strong> 核小体核心八聚体+147 bp DNA→连接
+DNA/H1→高阶折叠和动态调节。复制起点保证复制；着丝粒使动粒连接纺锤体；端粒保护并维持末端。常/异染色质的活性依相关修饰、DNA
+甲基化、染色质可及性和转录因子。基因表达受多层控制，蛋白最终经泛素
+E1/E2/E3 选择性标记、蛋白酶体降解。</p>
+<p><strong>推理题（拓展）：</strong> H1 缺失会不会破坏核心八聚体？H1
+不属于核心，首先影响连接 DNA 与压缩。Ran-GTP
+梯度崩溃则方向性核转运受损。若活性状态与启动子开放度关联，测
+RNA、染色质可及性和组蛋白修饰可将表达变化与调控联系。课件：10-p5–98。</p>
+</section>
+<section id="m09-camp-信号链与葡萄糖动员" class="level3">
+<h3>M09 ★★★ cAMP 信号链与葡萄糖动员</h3>
+<p><strong>真题、重点 5、6。</strong> 配体→七跨膜 GPCR（GEF
+功能）→Gsα-GDP 换 GTP→AC 激活→ATP 形成 cAMP→PKA 调节亚基结合
+cAMP、催化亚基活化→靶蛋白磷酸化。</p>
+<p><strong>代谢大题：</strong>
+胰高血糖素（主要肝）或肾上腺素→Gs→AC→cAMP→PKA→磷酸化酶激酶→糖原磷酸化酶→糖原分解增加。同时磷酸化调节抑制糖原合酶，合成下降；肝糖原经
+G1P、G6P 及 G6Pase
+可供血糖，骨骼肌缺乏有效葡萄糖-6-磷酸酶通路，主要自身糖酵解利用。一个受体可引发多个效应分子的反应，激酶层层放大。另一路
+PKA→CREB→基因表达。</p>
+<p>终止：Gα 自身 GTPase（受 RGS 等调节）、PDE 水解
+cAMP、磷酸酶去磷酸化、受体脱敏。Gi 抑制 AC。<br />
+<strong>推理题：</strong> 激活 Gs 与抑制 PDE，均可提高
+cAMP，但分别改变合成和清除，测时间序列可区分。若 PKA 抑制，则 cAMP
+仍可上升而靶蛋白磷酸化受阻。课件：11-p37–76。</p>
+</section>
+<section id="m10-pip₂ca²与-pkc双信使模型" class="level3">
+<h3>M10 ★★★ PIP₂、Ca²⁺与 PKC：双信使模型</h3>
+<p><strong>重点 7。</strong> ligand→Gq-GPCR→Gqα-GTP→PLCβ→质膜内侧 PIP₂
+水解→IP₃（可溶）+DAG（留在膜）。</p>
+<p>IP₃ 与 ER 膜 IP₃R 结合，打开 Ca²⁺通道，使胞质 Ca²⁺迅速上升；Ca²⁺结合
+CaM 调节多种酶，也与 DAG 协同激活经典 PKC。PKC
+磷酸化靶蛋白引起细胞应答；Ca²⁺脉冲可实现时空编码。终止依靠 GTP
+水解，IP₃/DAG 代谢、Ca²⁺由 SERCA 泵回 ER 或 PMCA/NCX
+等外排，靶蛋白去磷酸化。</p>
+<table>
+<thead>
+<tr class="header">
+<th>通路</th>
+<th>上游</th>
+<th>效应酶</th>
+<th>底物</th>
+<th>第二信使</th>
+<th>效应激酶</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cAMP</td>
+<td>Gs、Gi</td>
+<td>AC</td>
+<td>ATP</td>
+<td>cAMP</td>
+<td>PKA</td>
+</tr>
+<tr class="even">
+<td>PIP₂</td>
+<td>Gq</td>
+<td>PLCβ</td>
+<td>PIP₂</td>
+<td>IP₃、DAG、Ca²⁺</td>
+<td>经典 PKC / CaM 依赖酶</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推理题（拓展）：</strong> IP₃R被阻断，DAG 仍可能生成，但 ER
+Ca²⁺释放降低，经典 PKC 的响应受影响（新型 PKC 可不依赖 Ca²⁺）。PLC
+抑制则两种产物均减少。课件：11-p80–84。</p>
+</section>
+<section id="m11-rtkrasmapkpi3kakt-与-nocgmp扩展" class="level3">
+<h3>M11 ★★ RTK—Ras—MAPK、PI3K—Akt 与 NO/cGMP【扩展】</h3>
+<p><strong>主线：</strong>
+不同受体通过介质把胞外信息变成胞内磷酸化网络，调节增殖/生存/转录；它们并非都通过
+GPCR。</p>
+<ul>
+<li>生长因子→RTK → 跨自磷酸化 → Grb2-SOS → Ras-GDP 换 GTP → Raf (MAPKKK)
+→ MEK (MAPKK) → ERK (MAPK) → 胞质靶蛋白/细胞核转录因子 →
+增殖、分化等。RasGAP 促进水解、蛋白磷酸酶、受体内吞等终止。持续活化 Ras
+可促癌。</li>
+<li>RTK 等→PI3K 将 PIP₂ 磷酸化成 PIP₃→招募 PDK1/Akt 等→Akt
+活化参与存活、生长、代谢；PTEN 去除 PIP₃ 的 3 位磷酸，拮抗。特别注意
+PI3K 不是 PLC。</li>
+<li>NO 合成酶使 NO 生成→跨膜扩散→胞内可溶性鸟苷酸环化酶→GTP 生成
+cGMP→PKG→平滑肌舒张等。</li>
+</ul>
+<p><strong>推理题：</strong> Raf 抑制使 MEK、ERK
+磷酸化降低，若表达组成型活化 MEK 后 ERK 活性恢复，支持 Raf→MEK→ERK
+的顺序。为何同一配体对两种细胞效果不同？受体与下游表达、交叉通路、细胞状态不同。课件
+11-p34、89、通路整合；详细 RTK 本科教材补充。</p>
+</section>
+<section id="m12-细胞周期控制系统cdkcyclin检查点与-mpf" class="level3">
+<h3>M12 ★★★ 细胞周期控制系统：CDK、Cyclin、检查点与 MPF</h3>
+<p><strong>真题、重点 8。</strong> 周期进程由 CDK-Cyclin
+组合及调节蛋白驱动，而检查点根据状态暂停或放行。</p>
+<p>G₁ 生长信号→Cyclin D-CDK4/6→Rb 磷酸化、E2F 释放，推动 G₁/S；Cyclin
+E-CDK2 与 S 期进入，Cyclin A-CDK 促进 S/G₂，Cyclin B-CDK1 驱动 M。</p>
+<p><strong>MPF 开关：</strong> Cyclin B 积累与 CDK1(Cdc2) 结合→CAK
+活化位点磷酸化、Wee1/Mik1 抑制位点磷酸化→pre-MPF。Cdc25 去抑制磷酸→MPF
+活化→进一步激活 Cdc25、抑制
+Wee1（正反馈）→染色体凝缩、核膜解体、纺锤体重组进入
+M。正确动粒双向连接后 APC/C-Cdc20 促进 securin、Cyclin B
+等泛素化；separase 释放、姐妹分开；Cyclin B 降解使 MPF
+失活，磷酸酶恢复间期状态。此为一个能快速启动又及时关闭的开关。</p>
+<p>损伤检查点：DNA 损伤传感与 ATM/ATR 等→Chk/p53/p21 等→抑
+CDK/Cdc25→暂停周期、修复或凋亡；纺锤体组装检查点保持未正确连接时 APC/C
+受抑。<br />
+<strong>推理题：</strong> Wee1 缺陷可能提前入 M、细胞分裂尺寸较小；Cdc25
+缺陷常 G₂ 阻滞；无法降解 Cyclin B 难退出 M；p53
+丧失使损伤细胞更易通过检查点。PCC 融合实验支持 M
+期胞质中促进入分裂状态的活性因子。课件：12-p16–49、69–84。</p>
+</section>
+<section id="m13-有丝分裂与胞质分裂怎样确保母细胞染色体正确分配"
+class="level3">
+<h3>M13 ★★★ 有丝分裂与胞质分裂：怎样确保母细胞染色体正确分配？</h3>
+<p><strong>真题及扩展。</strong> 复制期建立姐妹染色单体，cohesin
+保持连接；染色体凝缩、纺锤体成形、核膜解体后，动粒捕获微管。错误连接经动态调整，正确双向附着并排列赤道板。所有动粒检查点满足→APC/C-Cdc20→securin
+降解→separase 切 cohesin→后期 A 染色体向两极（动粒微管缩短等），后期 B
+两极相互分开（极间微管滑动及星状微管等作用）→Cyclin B
+降解、核膜重建→两个子核。</p>
+<p>胞质分裂：动物中央纺锤体定位 RhoA 等，actin-myosin II
+收缩环内缩；植物成膜体组织引导高尔基囊泡在中部融合形成细胞板，向周围扩展与原质膜/壁连接。<br />
+<strong>推理题：</strong> APC/C 受抑或 separase 不能裂解 cohesin
+时，染色体难正常进入后期，即使纺锤体已形成。分析 Feulgen
+染色切片用染色体的凝缩、赤道排列、姐妹分离和解凝缩判断时期。课件：12-p53–92。</p>
+</section>
+<section id="m14-凋亡程序双通路汇聚到-caspase-执行" class="level3">
+<h3>M14 ★★★ 凋亡程序：双通路汇聚到 Caspase 执行</h3>
+<p><strong>真题：形态学。扩展：机制、实验判断。</strong>
+内源性（线粒体）通路：DNA 损伤、氧化压力、缺乏存活信号→Bcl-2
+家族调控→Bax/Bak 寡聚使线粒体外膜通透化→cytochrome c
+释放→Apaf-1、核苷酸、procaspase-9 组装
+apoptosome（凋亡体，非形态学上的凋亡小体）→Caspase-9→Caspase-3/7。</p>
+<p>外源性：FasL/Fas→FADD→DISC→Caspase-8→Caspase-3/7，并可裂解 Bid
+与内源性通路交叉。效应 Caspase 裂解底物（核纤层、细胞骨架、ICAD
+等），释放 CAD 切割 DNA，造成细胞皱缩、染色质凝集、膜出芽及凋亡小体。PS
+外翻助吞噬清除；膜早期完整使炎症通常较小。抑制凋亡的 Bcl-2 平衡 Bax/Bak
+等作用。</p>
+<p><strong>推理题：</strong> Annexin V⁺ PI⁻ 提示早期凋亡样状态，但需结合
+Caspase 激活等证据；PI⁺ 则膜完整性已受损，可见于晚期凋亡或坏死。测
+Caspase-9、8 激活及细胞色素 c
+释放有助区分上游通路。课件：14-p15–43。</p>
+</section>
+<section id="m15-衰老理论癌变多阶段学说与细胞命运" class="level3">
+<h3>M15 ★★ 衰老理论、癌变多阶段学说与细胞命运</h3>
+<p><strong>课程拓展及真题相关（oncogene、全能性、衰老/凋亡）。</strong></p>
+<ul>
+<li><strong>端粒学说：</strong>
+末端复制问题及损伤使端粒缩短，临界长度触发 DNA 损伤反应，p53-p21、p16-Rb
+等可使细胞持续停滞。端粒酶由 RNA 模板和逆转录酶相关组分延长端粒。</li>
+<li><strong>自由基学说：</strong> ROS 过量导致脂质过氧化、蛋白及 DNA
+损伤，积累使功能衰退。遗传与程序性调控强调细胞内在调节、基因表达和应激系统。Hayflick
+界限为体外正常二倍体细胞分裂有限次数，衰老不等于凋亡。</li>
+<li><strong>癌变多阶段：</strong>
+正常组织→促生长或损伤应答异常→选择性扩增→更多改变/异质性→侵袭转移。原癌基因功能获得（如
+Ras 持续活化），抑癌基因功能丧失（如
+Rb、p53），逃避凋亡、增殖限制和衰老等可共同促癌。</li>
+<li><strong>分化与重编程：</strong>
+同一基因组经不同转录因子组合、染色质可及性及信号形成不同命运。MyoD
+可驱动肌源程序，Hox
+指定区域身份；卵细胞质重编程体细胞核说明核仍保有大量遗传信息；iPSC
+经调控因子恢复多能性。分化细胞的稳定状态与可塑性并存。</li>
+</ul>
+<p><strong>推理题：</strong> 给细胞持续增殖信号却观察到稳定 G₁
+停滞，可考虑 DNA 损伤或癌基因诱导的衰老；若抑制 p53/Rb
+等制动系统，可能逃避停滞但风险是损伤累积。课件：第13章
+12-p95–138；14-p2–43；附录13-p1–41。</p>
+</section>
+<section id="m16-额外区室机制线粒体叶绿体和过氧化物酶体" class="level3">
+<h3>M16 ★ 额外区室机制：线粒体、叶绿体和过氧化物酶体</h3>
+<p>现有复习站主干章节不包含独立的第7、8章，故此处作为<strong>本科细胞生物学通用补充</strong>，优先熟悉结构与定位，不深入生化反应式。</p>
+<ul>
+<li><strong>线粒体</strong>：外膜较通透、内膜形成嵴并有选择性，膜间隙与基质。电子传递链在内膜建立
+H⁺ 电化学梯度，ATP 合酶借 H⁺回流合成
+ATP。多数核编码线粒体蛋白胞质合成，N 端前导肽被 TOM 识别，TIM
+等参与内膜/基质输入，依靠膜电位、ATP 及伴侣蛋白。</li>
+<li><strong>叶绿体</strong>：双层包膜，基质内有类囊体；类囊体膜光反应形成
+H⁺梯度供 ATP 合成，基质利用有关产物同化 CO₂。多数核编码蛋白借 transit
+peptide 和 TOC/TIC 系统输入；去往类囊体者还依额外靶向信息。</li>
+<li><strong>过氧化物酶体</strong>：单层膜，氧化反应形成
+H₂O₂，过氧化氢酶分解；许多基质蛋白在胞质合成并借 C 端 PTS1（如 SKL）与
+Pex5 输入，可输入已折叠蛋白。</li>
+</ul>
+<p><strong>推理题：</strong> 离子载体消散线粒体 H⁺ 梯度，ATP
+合成会降低；依赖膜电位的蛋白转位也可能受影响。作为结构与能量耦联的通用考题学习。</p>
+</section>
+</section>
+<section id="第三部分考前快速调用表" class="level2">
+<h2>第三部分｜考前快速调用表</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>看到题面</th>
+<th>立即调取的知识块</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“工作原理/ATP/离子进出”</td>
+<td>M02：3Na⁺出、2K⁺入、ATP、E1/E2、梯度意义</td>
+</tr>
+<tr class="even">
+<td>“分选信号/蛋白合成/M6P/SRP”</td>
+<td>M04–M05：RER→Golgi→TGN→内体/溶酶体、标记和受体</td>
+</tr>
+<tr class="odd">
+<td>“低密度脂蛋白、内吞缺陷、酸化”</td>
+<td>M06：结合、出芽、脱被、内体分离、回收/降解</td>
+</tr>
+<tr class="even">
+<td>“微管时间曲线、药物、运动”</td>
+<td>M07：正负端、GTP帽、灾变挽救、斜率、对照与马达</td>
+</tr>
+<tr class="odd">
+<td>“染色质、核定位、核膜、传代”</td>
+<td>M08：NPC、NLS/Ran、核小体、复制起点/着丝粒/端粒</td>
+</tr>
+<tr class="even">
+<td>“cAMP、糖原、PIP₂、Ca²⁺”</td>
+<td>M09–M10：受体、G蛋白、效应酶、第二信使、激酶、下游和终止</td>
+</tr>
+<tr class="odd">
+<td>“磷酸化、Cdc2、Wee1、周期、分裂”</td>
+<td>M12–M13：CDK1+Cyclin B、CAK/Wee1/Cdc25、APC/C、检查点</td>
+</tr>
+<tr class="even">
+<td>“凋亡、线粒体、癌和衰老”</td>
+<td>M14–M15：Caspase 级联、两通路、失控增殖、端粒与 ROS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自查清单（默写不看答案）：</strong><br />
+① Na⁺/K⁺ 泵 5 步；② 7种细胞连接的分子/骨架；③ 溶酶体蛋白全链；④ LDL
+受体回收路径；⑤ cAMP 通路及终止；⑥ 糖原分解/合成双向调控；⑦ PIP₂
+双信使；⑧ MPF 激活/退出；⑨ 微管动态曲线；⑩ NLS 验证；⑪
+有丝分裂后期开关；⑫ 凋亡双通路；⑬ RTK/Ras/MAPK；⑭
+端粒、癌基因与细胞分化。</p>
+</section>
+<section id="第四部分陌生题迁移训练27-题" class="level2">
+<h2>第四部分｜陌生题迁移训练（27 题）</h2>
+<p>这些都是根据课件知识设计的<strong>新情境题</strong>，不是历年真题。先独立说出「题面现象→机制节点→因果链→可验证结果」，看答案后尝试再变式。HTML
+版可在页面顶部抽题、看提示、标记不熟及续练。Markdown
+版也可按题编号自行练习。</p>
+<section id="t01-定位与因果" class="level3">
+<h3>T01 · 定位与因果</h3>
+<p><strong>题目：</strong> 某分泌蛋白的 N 端疏水信号肽被删除，mRNA
+和总蛋白量与 WT 相近，但培养液中的蛋白大幅减少。结合 GFP
+定位推断卡在哪一步，并设计能验证的救援组。</p>
+<p><strong>答案与推理：</strong> ER 共翻译转位受阻。WT 与缺失组做 GFP
+定位及培养液 Western；将原信号肽或验证有效的 ER 信号肽接回突变体，若 ER
+定位与分泌恢复，支持信号肽功能。</p>
+<p><strong>迁移抓手：</strong>
+定位题先分开合成量与运输量，再做缺失/恢复两个方向。</p>
+<p><strong>再变一步：</strong> 若删除的是 KDEL，ER
+驻留会受损而可能增加误分泌，不能与 ER 进入失败混为一谈。</p>
+<p><strong>回查：</strong> Q12 / M04（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t02-定位与因果" class="level3">
+<h3>T02 · 定位与因果</h3>
+<p><strong>题目：</strong>
+一种酸性水解酶正常合成并进入高尔基体，但胞外活性很高、溶酶体活性低。检测发现其糖链无
+M6P，TGN 受体正常。指出故障位置并解释底物积累。</p>
+<p><strong>答案与推理：</strong> 高尔基体早期 M6P 标签形成受损（经典
+I-cell 病的 GlcNAc-1-phosphotransferase 缺陷）；无标记使酶未被 TGN 的
+M6P 受体正常捕获，被误分泌，溶酶体底物不能有效降解。</p>
+<p><strong>迁移抓手：</strong> 标签产生、标签识别和递送分三步定位。</p>
+<p><strong>再变一步：</strong>
+若标签正常但受体不存在，表型类似；故障转移到 TGN 分选步骤。</p>
+<p><strong>回查：</strong> Q15 / M04（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t03-定位与因果" class="level3">
+<h3>T03 · 定位与因果</h3>
+<p><strong>题目：</strong> 荧光 LDL 正常进入细胞，LDL
+与受体在早期内体中长期共定位；实验发现内体 pH
+升高。受体回收及胆固醇释放会如何变化？</p>
+<p><strong>答案与推理：</strong> 酸化不足使 LDL
+与受体解离受阻，受体正常回收和配体继续转运/降解均可能受影响；还需检测胞质游离胆固醇与受体回到质膜的比例。上游结合及内吞不是首要故障。</p>
+<p><strong>迁移抓手：</strong>
+顺序运输题先锁定已完成的步骤，再推断第一处异常。</p>
+<p><strong>再变一步：</strong>
+若细胞表面结合正常但胞内荧光少，优先检查接头蛋白、clathrin
+与切离环节。</p>
+<p><strong>回查：</strong> Q16 / M06（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t04-定位与因果" class="level3">
+<h3>T04 · 定位与因果</h3>
+<p><strong>题目：</strong> 在分泌蛋白的脉冲追踪中，标记蛋白 10 min 在
+ER，30 min 在 Golgi，60 min
+大量无衣小泡积累于质膜附近，培养液却无标记。最值得检查什么？</p>
+<p><strong>答案与推理：</strong>
+ER→Golgi→囊泡出芽已经发生，后期货物释放受阻；检查 Rab/系留蛋白、SNARE
+和调节型分泌的触发信号。对照 WT
+标记随时间进入培养液并验证小泡与目标膜接近但不融合。</p>
+<p><strong>迁移抓手：</strong>
+同一条运输路线按时间逐级定位；去掉已成功的步骤。</p>
+<p><strong>再变一步：</strong> 若标记始终积累于
+ER，则改查折叠质控、出口信号或 COPII。</p>
+<p><strong>回查：</strong> Q14 / M05（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t05-定位与因果" class="level3">
+<h3>T05 · 定位与因果</h3>
+<p><strong>题目：</strong> 某 ER 腔蛋白经 Golgi 后释放到培养液；其 C 端
+4 个氨基酸被突变。更可能是进入 ER 失败还是回收失败？</p>
+<p><strong>答案与推理：</strong> 回收失败。C 端 KDEL 类驻留信号使逃离 ER
+的可溶蛋白在高尔基被受体识别并经 COPI 返回
+ER；突变可能让蛋白继续前向分泌。</p>
+<p><strong>迁移抓手：</strong>
+信号的作用是决定进入、停留、回收还是下一站分选。</p>
+<p><strong>再变一步：</strong> 内质网膜常驻蛋白可以有胞质侧 KKXX
+类回收信号。</p>
+<p><strong>回查：</strong> Q12 / M04（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t06-图表与计算" class="level3">
+<h3>T06 · 图表与计算</h3>
+<p><strong>题目：</strong> 两组 FRAP 均已做漂白校正，漂白前 1.00、漂白后
+0.20。A 恢复平台 0.84，B 平台
+0.60；两组到各自半恢复时间相近。算可动比例，比较结论。</p>
+<p><strong>答案与推理：</strong>
+A=(0.84−0.20)/(1−0.20)=80%，B=(0.60−0.20)/0.80=50%。B
+可动比例较低；半恢复时间接近表示在相同条件下恢复动力学接近，不能推出 B
+的扩散必定更慢。</p>
+<p><strong>迁移抓手：</strong> FRAP
+平台回答能动多少；时间/动力学回答动得多快。</p>
+<p><strong>再变一步：</strong> 若平台相同而 B
+半恢复时间更长，优先推断扩散动力学减慢。</p>
+<p><strong>回查：</strong> Q08 / M01（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t07-图表与计算" class="level3">
+<h3>T07 · 图表与计算</h3>
+<p><strong>题目：</strong> 某微管正端在 0–10 s 长度 2→7 μm，10–12 s 由
+7→3 μm，12–18 s 又长至 6 μm。计算第一增长/缩短速率，并命名两次转换。</p>
+<p><strong>答案与推理：</strong> 增长 +0.5 μm/s，缩短 −2.0
+μm/s，缩短速率绝对值更大；10 s 生长转缩短＝灾变，12 s
+缩短转生长＝挽救。体现动态不稳定性。</p>
+<p><strong>迁移抓手：</strong>
+先读轴、分段算斜率，判断趋势和状态转换。</p>
+<p><strong>再变一步：</strong>
+踏车应表现两端净交换并总长度相对稳定，而非单端增长与缩短的交替。</p>
+<p><strong>回查：</strong> Q18 / M07（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t08-图表与计算" class="level3">
+<h3>T08 · 图表与计算</h3>
+<p><strong>题目：</strong> 流式 DNA 含量图中对照 2C 占50%、中间 30%、4C
+占20%，药物 X 处理后 4C 占75%；磷酸化组蛋白 H3
+阳性细胞也增加。推断滞留在什么期。</p>
+<p><strong>答案与推理：</strong> 4C 富集可为 G₂/M；p-H3
+阳性增多支持有丝分裂群体增多，结合纺锤体及染色体形态判断 M 期阻滞。仅
+DNA 含量不足以把 G₂ 和 M 分开。</p>
+<p><strong>迁移抓手：</strong> 图表题用两个独立指标减少歧义。</p>
+<p><strong>再变一步：</strong> 若 4C 富集但 p-H3
+很低而核膜完整，优先判断 G₂ 停滞。</p>
+<p><strong>回查：</strong> Q26 / M12（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t09-图表与计算" class="level3">
+<h3>T09 · 图表与计算</h3>
+<p><strong>题目：</strong> 某球形细胞半径从10 μm 增大到20
+μm。体积增加几倍，表面积增加几倍，S/V
+如何变化？若要保持交换效率，有哪些结构适应？</p>
+<p><strong>答案与推理：</strong> 体积 8 倍，面积 4 倍，S/V
+减半；可形成微绒毛/膜褶皱增加有效面积，或改变几何形态并增加运输体系。扩散时间随距离平方增长。</p>
+<p><strong>迁移抓手：</strong>
+先根据几何量纲说数量，再联系结构功能。</p>
+<p><strong>再变一步：</strong>
+若题目让比较多个小细胞与一个等体积大细胞，小细胞群体总面积更大。</p>
+<p><strong>回查：</strong> Q03（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t10-跨章节推理" class="level3">
+<h3>T10 · 跨章节推理</h3>
+<p><strong>题目：</strong>
+质膜钠钾泵被抑制后，Na⁺-葡萄糖同向载体本身未突变，为什么葡萄糖摄取仍下降？哪些转运可直接受
+ATP 缺乏影响？</p>
+<p><strong>答案与推理：</strong> 钠钾泵原发耗 ATP 维持 Na⁺
+梯度；梯度耗散使继发主动运输驱动力减弱。直接受 ATP 缺乏影响的还有
+Ca²⁺泵等 ATPase，GLUT 载体本身顺梯度，不直接耗 ATP。</p>
+<p><strong>迁移抓手：</strong> 区分直接靶点、储存驱动力和间接表型。</p>
+<p><strong>再变一步：</strong> 若只改变葡萄糖浓度而 Na⁺
+梯度不变，需结合葡萄糖和 Na⁺的电化学势判断同向运输。</p>
+<p><strong>回查：</strong> Q09–10 / M02（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t11-跨章节推理" class="level3">
+<h3>T11 · 跨章节推理</h3>
+<p><strong>题目：</strong> 细胞内 ATP
+供应显著下降，溶酶体逐渐不酸，受体介导内吞的货物降解变慢。给一条连接能量、膜运输和细胞器的机制链。</p>
+<p><strong>答案与推理：</strong> ATP下降→V型H⁺-ATPase泵
+H⁺能力降低→内体/溶酶体酸性变弱→某些受体配体解离、酸性水解酶活性及货物降解受损；同时多种耗能交通过程可能受影响。</p>
+<p><strong>迁移抓手：</strong> 能量→泵→梯度→区室环境→酶或受体功能。</p>
+<p><strong>再变一步：</strong> 若仅 V
+型泵特异受抑，直接效应是酸化减弱，并不等于所有 ATPase 均受抑。</p>
+<p><strong>回查：</strong> Q10、15–16 / M02、M06（Q
+对应第一部分数字题组，M 对应机制专题）。</p>
+</section>
+<section id="t12-跨章节推理" class="level3">
+<h3>T12 · 跨章节推理</h3>
+<p><strong>题目：</strong>
+细胞能形成迁移前缘但总在原地反复伸缩；微丝聚合标记提示前缘正常，整联蛋白无法有效连接
+talin。解释为什么。</p>
+<p><strong>答案与推理：</strong> 前缘 actin 聚合能推膜，但
+integrin—talin—actin 黏着斑连接受损，细胞难将 actomyosin
+收缩产生的力传给 ECM；牵引效率降低。</p>
+<p><strong>迁移抓手：</strong>
+迁移必需前端突出、基质抓附、收缩和尾端脱黏协调。</p>
+<p><strong>再变一步：</strong>
+半桥粒缺陷主要影响上皮与基底板的牢固锚定，不是典型迁移黏着斑的微丝联系。</p>
+<p><strong>回查：</strong> Q11、17、19 / M03、M07（Q
+对应第一部分数字题组，M 对应机制专题）。</p>
+</section>
+<section id="t13-跨章节推理" class="level3">
+<h3>T13 · 跨章节推理</h3>
+<p><strong>题目：</strong>
+药物使微管完全稳定、不再正常解聚。为什么色素颗粒运输可能仍存在，而细胞分裂发生严重异常？</p>
+<p><strong>答案与推理：</strong>
+微管稳定时微管可作为马达轨道（运输是否保留还依具体情况）；纺锤体需要动态不稳定性进行搜索捕获、错误连接纠正、染色体运动。抑制动态而非简单失去全部轨道也会妨碍分裂。</p>
+<p><strong>迁移抓手：</strong>
+同一结构的不同功能依赖不同性质，分别推导。</p>
+<p><strong>再变一步：</strong>
+若秋水仙素破坏微管组装，轨道和纺锤体都可能受损。</p>
+<p><strong>回查：</strong> Q17–19、28 / M07、M13（Q
+对应第一部分数字题组，M 对应机制专题）。</p>
+</section>
+<section id="t14-跨章节推理" class="level3">
+<h3>T14 · 跨章节推理</h3>
+<p><strong>题目：</strong> 核仁较大、RER
+和高尔基体发达的细胞，最可能正在执行何种功能？用信息流串起这三个结构。</p>
+<p><strong>答案与推理：</strong>
+可能为大量合成并分泌蛋白的细胞（如浆细胞）。核仁生成核糖体亚基→胞质核糖体合成蛋白→RER
+进入与折叠→Golgi 加工分选→分泌。</p>
+<p><strong>迁移抓手：</strong>
+形态—结构—功能题不能仅报胞器名称，要串起产物和路径。</p>
+<p><strong>再变一步：</strong> 若 SER
+特别发达，常提示甾体/脂质合成、解毒或 Ca²⁺储存等功能。</p>
+<p><strong>回查：</strong> Q12–13、21 / M04、M08（Q
+对应第一部分数字题组，M 对应机制专题）。</p>
+</section>
+<section id="t15-信号与干预" class="level3">
+<h3>T15 · 信号与干预</h3>
+<p><strong>题目：</strong> 受体受刺激后 cAMP
+正常升高，但糖原磷酸化酶激活失败。加入可跨膜 cAMP
+类似物仍不能救援。故障更可能在哪？</p>
+<p><strong>答案与推理：</strong> AC 上游已经产生 cAMP，额外 cAMP
+无法救援，检查
+PKA、磷酸化酶激酶或糖原磷酸化酶本身；分别测各蛋白磷酸化/活性。</p>
+<p><strong>迁移抓手：</strong>
+用已正常的上游指标排除，再沿链测下游；补充中间产物救援是定位工具。</p>
+<p><strong>再变一步：</strong> 如果 AC 被抑制、PKA 正常，跨膜 cAMP
+类似物可绕过 AC 促下游应答。</p>
+<p><strong>回查：</strong> Q24 / M09（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t16-信号与干预" class="level3">
+<h3>T16 · 信号与干预</h3>
+<p><strong>题目：</strong> 某 Gq 受体刺激后 IP₃、DAG
+浓度同时上升，但胞质 Ca²⁺ 无明显升高。PKC
+经典亚型活化降低。最合理的故障是什么？</p>
+<p><strong>答案与推理：</strong> PLC 的水解反应已经发生，应重点检查 ER
+内 Ca²⁺储量、IP₃ 受体/通道及 Ca²⁺清除；DAG 有但 Ca²⁺不足使经典 PKC
+不能充分激活。</p>
+<p><strong>迁移抓手：</strong>
+双信使把同一上游分成两个下游支路，哪个产物正常就优先排除该上游。</p>
+<p><strong>再变一步：</strong> 若 PLC 直接被抑制，IP₃ 与 DAG
+两支均减少。</p>
+<p><strong>回查：</strong> Q24 / M10（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t17-信号与干预" class="level3">
+<h3>T17 · 信号与干预</h3>
+<p><strong>题目：</strong> 生长因子刺激能引起 Ras-GTP 升高，但 ERK
+磷酸化下降。表达持续活化 MEK 后 ERK 恢复。这支持什么上下游关系？</p>
+<p><strong>答案与推理：</strong> 支持故障位于 Ras 到 MEK 的传递或 MEK
+激活这一区段；持续活化 MEK 绕过前述节点，使下游 ERK 得以激活。检测 Raf
+和 MEK 的磷酸化进一步定位。</p>
+<p><strong>迁移抓手：</strong>
+激酶级联的救援是由下游绕过上游，不一定证明直接物理结合。</p>
+<p><strong>再变一步：</strong> 若持续活化 MEK 仍不能恢复，检查 ERK
+本身或其磷酸酶等。</p>
+<p><strong>回查：</strong> Q25 / M11（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t18-信号与干预" class="level3">
+<h3>T18 · 信号与干预</h3>
+<p><strong>题目：</strong> 同一激素能在甲细胞促糖原分解，在乙细胞引起
+Ca²⁺波动。解释其合理性，设计两个读出。</p>
+<p><strong>答案与推理：</strong> 不同细胞表达不同 GPCR 亚型或
+G蛋白/效应蛋白。甲可走 Gs→cAMP→PKA；乙可能 Gq→PLC→IP₃/Ca²⁺。分别测
+cAMP/PKA底物磷酸化和 Ca²⁺荧光动态；受体选择性阻断验证。</p>
+<p><strong>迁移抓手：</strong>
+同一配体不保证同一信号链，效应取决于受体和细胞状态。</p>
+<p><strong>再变一步：</strong>
+不同配体也可经相同下游激酶汇聚到同一应答。</p>
+<p><strong>回查：</strong> Q23–25 / M09–11（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t19-周期与解读" class="level3">
+<h3>T19 · 周期与解读</h3>
+<p><strong>题目：</strong> Cyclin B 高表达，CDK1
+与其结合；检测发现抑制位点仍高度磷酸化，细胞 G₂
+富集。补哪个调控因子或干预哪类激酶最可能帮助激活？</p>
+<p><strong>答案与推理：</strong> 活性 Cdc25 去抑制性磷酸，或降低
+Wee1/Mik1 的抑制性激酶功能。前提是 CAK 所需活化位点等条件具备；检测 CDK1
+激酶活性及 M 期进入。</p>
+<p><strong>迁移抓手：</strong> MPF
+组成不等于活性；还要看激活和抑制位点。</p>
+<p><strong>再变一步：</strong> 若 Cyclin B 根本不积累，单纯去除 CDK1
+抑制性磷酸未必能形成 MPF。</p>
+<p><strong>回查：</strong> Q27 / M12（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t20-周期与解读" class="level3">
+<h3>T20 · 周期与解读</h3>
+<p><strong>题目：</strong>
+细胞的染色体已经排列于赤道板，却有一个动粒未建立正确连接。在此时
+APC/C-Cdc20 被抑制。为什么姐妹染色单体不分离？</p>
+<p><strong>答案与推理：</strong>
+纺锤体组装检查点仍活跃→APC/C-Cdc20不充分活化→securin未降解→separase被抑制→cohesin不裂解→姐妹染色单体不能正常进入后期。</p>
+<p><strong>迁移抓手：</strong>
+检查点不是机械障碍，而是通过蛋白降解的时序开关阻断后期。</p>
+<p><strong>再变一步：</strong> 若 APC/C
+在所有动粒连接前异常活化，可能产生错误分配。</p>
+<p><strong>回查：</strong> Q28 / M13（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t21-周期与解读" class="level3">
+<h3>T21 · 周期与解读</h3>
+<p><strong>题目：</strong> 一种突变使 Cyclin B 不能被泛素化，但 separase
+正常激活、姐妹染色单体能够分开。预期后期之后哪个过程受阻？</p>
+<p><strong>答案与推理：</strong> Cyclin B 不能正常降解使 CDK1/MPF
+持续活跃，阻碍有丝分裂退出，包括核膜重建及染色体解凝缩等；并不要求染色单体分离本身失败。</p>
+<p><strong>迁移抓手：</strong> APC/C 底物不止一个；securin
+主要关联分离，Cyclin B 主要关联退出 M。</p>
+<p><strong>再变一步：</strong> 若只有 securin
+不能降解，姐妹分离首先受到影响。</p>
+<p><strong>回查：</strong> Q27–28 / M12–13（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t22-实验设计" class="level3">
+<h3>T22 · 实验设计</h3>
+<p><strong>题目：</strong> 要验证某候选核定位序列既必要又充分，只有 WT
+核蛋白-GFP 和 NLS 删除-GFP 两组是否够？补什么构建并解释。</p>
+<p><strong>答案与推理：</strong> 这两组主要测试必要性；添加无原有 NLS
+的足够大胞质报告蛋白，并分别融合候选 NLS/突变
+NLS，比较核/质荧光比，可测试充分性。控制表达量及报告蛋白大小，减少被动扩散。</p>
+<p><strong>迁移抓手：</strong>
+必要性＝删去后失功能，充分性＝加入原不具功能的系统后获得功能。</p>
+<p><strong>再变一步：</strong>
+同样逻辑可用来研究信号肽或受体的内吞尾部信号。</p>
+<p><strong>回查：</strong> Q20 / M08（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t23-实验设计" class="level3">
+<h3>T23 · 实验设计</h3>
+<p><strong>题目：</strong>
+用一种破坏微管的药物后鱼色素颗粒不移动。有人指出药物可能只是毒死了细胞。如何改良实验使结论更可信？</p>
+<p><strong>答案与推理：</strong>
+车辆对照、微管特异和微丝特异干预、活性/ATP
+或存活指标，荧光验证各自骨架，录像定量移动速度与方向；可增加洗脱恢复和另一种独立干预。</p>
+<p><strong>迁移抓手：</strong>
+观察表型＋验证干预＋排除非特异损伤＋救援更有说服力。</p>
+<p><strong>再变一步：</strong>
+若两种骨架干预均降低运动，可进一步区分长距离运输与局部捕获等步骤。</p>
+<p><strong>回查：</strong> Q17、34 / M07（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t24-实验设计" class="level3">
+<h3>T24 · 实验设计</h3>
+<p><strong>题目：</strong>
+荧光标记在局部漂白后逐渐恢复，研究者说所有膜蛋白都能自由移动。应怎样更准确地解释，并验证骨架的限制作用？</p>
+<p><strong>答案与推理：</strong>
+FRAP说明观察区域的标记分子存在可动组分；平台与恢复动力学分别衡量可动比例和扩散。对照与骨架干预组做同样漂白，校正光漂白和初始强度，比较动力学与平台。</p>
+<p><strong>迁移抓手：</strong>
+用实验实际读出解释结论，不把部分群体的性质推广到全部。</p>
+<p><strong>再变一步：</strong>
+若整个区域一直无恢复，可能可动比例低、扩散慢或测量时间不足，需延长和验证标记。</p>
+<p><strong>回查：</strong> Q08 / M01（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t25-细胞命运" class="level3">
+<h3>T25 · 细胞命运</h3>
+<p><strong>题目：</strong> 同一刺激后，细胞 A Annexin V⁺ PI⁻ 且活化
+Caspase-9，B PI⁺、迅速肿胀且无明显 Caspase
+激活。比较其可能死亡形式和通路。</p>
+<p><strong>答案与推理：</strong> A 符合早期凋亡，Caspase-9
+激活支持线粒体内源性通路；B
+更符合典型坏死样表现，膜完整性受损。再结合形态、时间、细胞色素 c 及
+Caspase-3/7 等验证。</p>
+<p><strong>迁移抓手：</strong>
+状态分类依多个读出，标志物单独不绝对。</p>
+<p><strong>再变一步：</strong> 晚期凋亡也可 PI⁺，但时间过程及 Caspase
+证据更有区分力。</p>
+<p><strong>回查：</strong> Q31 / M14（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t26-细胞命运" class="level3">
+<h3>T26 · 细胞命运</h3>
+<p><strong>题目：</strong> 细胞遭受持久 DNA
+损伤后数日不再增殖，仍保持代谢和膜完整；没有显著凋亡标志。可能发生何种变化？如果
+p53 或 Rb 失活会怎样？</p>
+<p><strong>答案与推理：</strong>
+符合稳定增殖停滞（可能细胞衰老），可检测持续停滞、p21/p16 等证据；p53/Rb
+通路受损可能解除停滞使损伤积累、增加恶性转化风险。</p>
+<p><strong>迁移抓手：</strong> 细胞不增殖≠死亡；区分
+G₀、检查点暂时停滞、稳定衰老与凋亡。</p>
+<p><strong>再变一步：</strong>
+若移除刺激后恢复正常分裂，支持可逆停滞而非典型复制性衰老。</p>
+<p><strong>回查：</strong> Q29–32 / M15（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+<section id="t27-细胞命运" class="level3">
+<h3>T27 · 细胞命运</h3>
+<p><strong>题目：</strong>
+两个不同分化细胞的核基因组基本相同，为什么表达和功能差异巨大？将其中一个体细胞核移入去核卵细胞的意义是什么？</p>
+<p><strong>答案与推理：</strong>
+转录因子组合、表观遗传修饰、染色质可及性及细胞信号塑造不同的选择性表达。核移植检验分化细胞核在卵细胞质作用下可被重编程，保留发育信息；不等于未经重编程的体细胞本身能独立形成完整个体。</p>
+<p><strong>迁移抓手：</strong> 区分遗传信息、表达状态和发育潜能。</p>
+<p><strong>再变一步：</strong>
+诱导多能干细胞通过重编程恢复多能状态，仍须区别于受精卵全能性。</p>
+<p><strong>回查：</strong> Q32 / M15（Q 对应第一部分数字题组，M
+对应机制专题）。</p>
+</section>
+</section>
+<section id="来源与查阅" class="level2">
+<h2>来源与查阅</h2>
+<ul>
+<li>用户上传的南京农业大学细胞生物学三份 2012–2015 学年试卷（2013–2014
+为现存残卷），以及用户单列八道重点问答。真题转录、答案与图题可见<a
+href="exam.html">细胞生物学历年真题与重点问答</a>。</li>
+<li><a
+href="index.html">现有课程复习站的章节、课件页图及
+119 条名词解释</a>；上文 4-p 等是站内课件页码标记（第13章癌细胞收录于
+12-p95 之后，分化为附录
+13-p）。主要内容依这些章节；非现有题干的举例和变式为独立练习。</li>
+<li>补充参考：Geoffrey M. Cooper, <em>The Cell: A Molecular
+Approach</em>, 2nd ed.（2000），<a
+href="https://www.ncbi.nlm.nih.gov/books/NBK9897/">蛋白分选和运输</a>、<a
+href="https://www.ncbi.nlm.nih.gov/books/NBK9893/">细胞骨架与运动</a>、<a
+href="https://www.ncbi.nlm.nih.gov/books/NBK9870/">信号转导</a>、<a
+href="https://www.ncbi.nlm.nih.gov/books/NBK9852/">细胞周期</a>、<a
+href="https://www.ncbi.nlm.nih.gov/books/NBK9902/">程序性细胞死亡</a>。采用本科通行机制的自主归纳，不引用教材原文。补充部分用于理解与变式，不把已有题目样本当作考试范围的上限。</li>
+</ul>
+</section>
+</main>
+<script>
+document.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.append(t)});
+document.querySelectorAll('section.level3').forEach(sec=>{
+  const h=sec.querySelector(':scope > h3');if(!h)return;
+  let first=h.nextElementSibling;const prompt=first&&first.tagName==='P'&&(/^T\d{2}/.test(h.textContent)||(/^\d{2}/.test(h.textContent)&&/真题|变式|指定|题目/.test(first.textContent)));if(prompt)first=first.nextElementSibling;
+  if(!first)return;const d=document.createElement('details');d.className='answer-more';d.open=!/^T\d{2}/.test(h.textContent);const sm=document.createElement('summary');sm.textContent=prompt?'答案与知识点':'查看机制与推理';d.append(sm);first.before(d);let n=first;while(n){const next=n.nextSibling;d.append(n);n=next;}
+});
+const setOpen=v=>document.querySelectorAll('.answer-more').forEach(d=>d.open=v);document.getElementById('close').addEventListener('click',()=>setOpen(false));document.getElementById('open').addEventListener('click',()=>setOpen(true));
+window.addEventListener('beforeprint',()=>setOpen(true));
+</script>
+<script type="application/json" id="training-data">[["定位与因果", "某分泌蛋白的 N 端疏水信号肽被删除，mRNA 和总蛋白量与 WT 相近，但培养液中的蛋白大幅减少。结合 GFP 定位推断卡在哪一步，并设计能验证的救援组。", "ER 共翻译转位受阻。WT 与缺失组做 GFP 定位及培养液 Western；将原信号肽或验证有效的 ER 信号肽接回突变体，若 ER 定位与分泌恢复，支持信号肽功能。", "定位题先分开合成量与运输量，再做缺失/恢复两个方向。", "若删除的是 KDEL，ER 驻留会受损而可能增加误分泌，不能与 ER 进入失败混为一谈。", "Q12 / M04"], ["定位与因果", "一种酸性水解酶正常合成并进入高尔基体，但胞外活性很高、溶酶体活性低。检测发现其糖链无 M6P，TGN 受体正常。指出故障位置并解释底物积累。", "高尔基体早期 M6P 标签形成受损（经典 I-cell 病的 GlcNAc-1-phosphotransferase 缺陷）；无标记使酶未被 TGN 的 M6P 受体正常捕获，被误分泌，溶酶体底物不能有效降解。", "标签产生、标签识别和递送分三步定位。", "若标签正常但受体不存在，表型类似；故障转移到 TGN 分选步骤。", "Q15 / M04"], ["定位与因果", "荧光 LDL 正常进入细胞，LDL 与受体在早期内体中长期共定位；实验发现内体 pH 升高。受体回收及胆固醇释放会如何变化？", "酸化不足使 LDL 与受体解离受阻，受体正常回收和配体继续转运/降解均可能受影响；还需检测胞质游离胆固醇与受体回到质膜的比例。上游结合及内吞不是首要故障。", "顺序运输题先锁定已完成的步骤，再推断第一处异常。", "若细胞表面结合正常但胞内荧光少，优先检查接头蛋白、clathrin 与切离环节。", "Q16 / M06"], ["定位与因果", "在分泌蛋白的脉冲追踪中，标记蛋白 10 min 在 ER，30 min 在 Golgi，60 min 大量无衣小泡积累于质膜附近，培养液却无标记。最值得检查什么？", "ER→Golgi→囊泡出芽已经发生，后期货物释放受阻；检查 Rab/系留蛋白、SNARE 和调节型分泌的触发信号。对照 WT 标记随时间进入培养液并验证小泡与目标膜接近但不融合。", "同一条运输路线按时间逐级定位；去掉已成功的步骤。", "若标记始终积累于 ER，则改查折叠质控、出口信号或 COPII。", "Q14 / M05"], ["定位与因果", "某 ER 腔蛋白经 Golgi 后释放到培养液；其 C 端 4 个氨基酸被突变。更可能是进入 ER 失败还是回收失败？", "回收失败。C 端 KDEL 类驻留信号使逃离 ER 的可溶蛋白在高尔基被受体识别并经 COPI 返回 ER；突变可能让蛋白继续前向分泌。", "信号的作用是决定进入、停留、回收还是下一站分选。", "内质网膜常驻蛋白可以有胞质侧 KKXX 类回收信号。", "Q12 / M04"], ["图表与计算", "两组 FRAP 均已做漂白校正，漂白前 1.00、漂白后 0.20。A 恢复平台 0.84，B 平台 0.60；两组到各自半恢复时间相近。算可动比例，比较结论。", "A=(0.84−0.20)/(1−0.20)=80%，B=(0.60−0.20)/0.80=50%。B 可动比例较低；半恢复时间接近表示在相同条件下恢复动力学接近，不能推出 B 的扩散必定更慢。", "FRAP 平台回答能动多少；时间/动力学回答动得多快。", "若平台相同而 B 半恢复时间更长，优先推断扩散动力学减慢。", "Q08 / M01"], ["图表与计算", "某微管正端在 0–10 s 长度 2→7 μm，10–12 s 由 7→3 μm，12–18 s 又长至 6 μm。计算第一增长/缩短速率，并命名两次转换。", "增长 +0.5 μm/s，缩短 −2.0 μm/s，缩短速率绝对值更大；10 s 生长转缩短＝灾变，12 s 缩短转生长＝挽救。体现动态不稳定性。", "先读轴、分段算斜率，判断趋势和状态转换。", "踏车应表现两端净交换并总长度相对稳定，而非单端增长与缩短的交替。", "Q18 / M07"], ["图表与计算", "流式 DNA 含量图中对照 2C 占50%、中间 30%、4C 占20%，药物 X 处理后 4C 占75%；磷酸化组蛋白 H3 阳性细胞也增加。推断滞留在什么期。", "4C 富集可为 G₂/M；p-H3 阳性增多支持有丝分裂群体增多，结合纺锤体及染色体形态判断 M 期阻滞。仅 DNA 含量不足以把 G₂ 和 M 分开。", "图表题用两个独立指标减少歧义。", "若 4C 富集但 p-H3 很低而核膜完整，优先判断 G₂ 停滞。", "Q26 / M12"], ["图表与计算", "某球形细胞半径从10 μm 增大到20 μm。体积增加几倍，表面积增加几倍，S/V 如何变化？若要保持交换效率，有哪些结构适应？", "体积 8 倍，面积 4 倍，S/V 减半；可形成微绒毛/膜褶皱增加有效面积，或改变几何形态并增加运输体系。扩散时间随距离平方增长。", "先根据几何量纲说数量，再联系结构功能。", "若题目让比较多个小细胞与一个等体积大细胞，小细胞群体总面积更大。", "Q03"], ["跨章节推理", "质膜钠钾泵被抑制后，Na⁺-葡萄糖同向载体本身未突变，为什么葡萄糖摄取仍下降？哪些转运可直接受 ATP 缺乏影响？", "钠钾泵原发耗 ATP 维持 Na⁺ 梯度；梯度耗散使继发主动运输驱动力减弱。直接受 ATP 缺乏影响的还有 Ca²⁺泵等 ATPase，GLUT 载体本身顺梯度，不直接耗 ATP。", "区分直接靶点、储存驱动力和间接表型。", "若只改变葡萄糖浓度而 Na⁺ 梯度不变，需结合葡萄糖和 Na⁺的电化学势判断同向运输。", "Q09–10 / M02"], ["跨章节推理", "细胞内 ATP 供应显著下降，溶酶体逐渐不酸，受体介导内吞的货物降解变慢。给一条连接能量、膜运输和细胞器的机制链。", "ATP下降→V型H⁺-ATPase泵 H⁺能力降低→内体/溶酶体酸性变弱→某些受体配体解离、酸性水解酶活性及货物降解受损；同时多种耗能交通过程可能受影响。", "能量→泵→梯度→区室环境→酶或受体功能。", "若仅 V 型泵特异受抑，直接效应是酸化减弱，并不等于所有 ATPase 均受抑。", "Q10、15–16 / M02、M06"], ["跨章节推理", "细胞能形成迁移前缘但总在原地反复伸缩；微丝聚合标记提示前缘正常，整联蛋白无法有效连接 talin。解释为什么。", "前缘 actin 聚合能推膜，但 integrin—talin—actin 黏着斑连接受损，细胞难将 actomyosin 收缩产生的力传给 ECM；牵引效率降低。", "迁移必需前端突出、基质抓附、收缩和尾端脱黏协调。", "半桥粒缺陷主要影响上皮与基底板的牢固锚定，不是典型迁移黏着斑的微丝联系。", "Q11、17、19 / M03、M07"], ["跨章节推理", "药物使微管完全稳定、不再正常解聚。为什么色素颗粒运输可能仍存在，而细胞分裂发生严重异常？", "微管稳定时微管可作为马达轨道（运输是否保留还依具体情况）；纺锤体需要动态不稳定性进行搜索捕获、错误连接纠正、染色体运动。抑制动态而非简单失去全部轨道也会妨碍分裂。", "同一结构的不同功能依赖不同性质，分别推导。", "若秋水仙素破坏微管组装，轨道和纺锤体都可能受损。", "Q17–19、28 / M07、M13"], ["跨章节推理", "核仁较大、RER 和高尔基体发达的细胞，最可能正在执行何种功能？用信息流串起这三个结构。", "可能为大量合成并分泌蛋白的细胞（如浆细胞）。核仁生成核糖体亚基→胞质核糖体合成蛋白→RER 进入与折叠→Golgi 加工分选→分泌。", "形态—结构—功能题不能仅报胞器名称，要串起产物和路径。", "若 SER 特别发达，常提示甾体/脂质合成、解毒或 Ca²⁺储存等功能。", "Q12–13、21 / M04、M08"], ["信号与干预", "受体受刺激后 cAMP 正常升高，但糖原磷酸化酶激活失败。加入可跨膜 cAMP 类似物仍不能救援。故障更可能在哪？", "AC 上游已经产生 cAMP，额外 cAMP 无法救援，检查 PKA、磷酸化酶激酶或糖原磷酸化酶本身；分别测各蛋白磷酸化/活性。", "用已正常的上游指标排除，再沿链测下游；补充中间产物救援是定位工具。", "如果 AC 被抑制、PKA 正常，跨膜 cAMP 类似物可绕过 AC 促下游应答。", "Q24 / M09"], ["信号与干预", "某 Gq 受体刺激后 IP₃、DAG 浓度同时上升，但胞质 Ca²⁺ 无明显升高。PKC 经典亚型活化降低。最合理的故障是什么？", "PLC 的水解反应已经发生，应重点检查 ER 内 Ca²⁺储量、IP₃ 受体/通道及 Ca²⁺清除；DAG 有但 Ca²⁺不足使经典 PKC 不能充分激活。", "双信使把同一上游分成两个下游支路，哪个产物正常就优先排除该上游。", "若 PLC 直接被抑制，IP₃ 与 DAG 两支均减少。", "Q24 / M10"], ["信号与干预", "生长因子刺激能引起 Ras-GTP 升高，但 ERK 磷酸化下降。表达持续活化 MEK 后 ERK 恢复。这支持什么上下游关系？", "支持故障位于 Ras 到 MEK 的传递或 MEK 激活这一区段；持续活化 MEK 绕过前述节点，使下游 ERK 得以激活。检测 Raf 和 MEK 的磷酸化进一步定位。", "激酶级联的救援是由下游绕过上游，不一定证明直接物理结合。", "若持续活化 MEK 仍不能恢复，检查 ERK 本身或其磷酸酶等。", "Q25 / M11"], ["信号与干预", "同一激素能在甲细胞促糖原分解，在乙细胞引起 Ca²⁺波动。解释其合理性，设计两个读出。", "不同细胞表达不同 GPCR 亚型或 G蛋白/效应蛋白。甲可走 Gs→cAMP→PKA；乙可能 Gq→PLC→IP₃/Ca²⁺。分别测 cAMP/PKA底物磷酸化和 Ca²⁺荧光动态；受体选择性阻断验证。", "同一配体不保证同一信号链，效应取决于受体和细胞状态。", "不同配体也可经相同下游激酶汇聚到同一应答。", "Q23–25 / M09–11"], ["周期与解读", "Cyclin B 高表达，CDK1 与其结合；检测发现抑制位点仍高度磷酸化，细胞 G₂ 富集。补哪个调控因子或干预哪类激酶最可能帮助激活？", "活性 Cdc25 去抑制性磷酸，或降低 Wee1/Mik1 的抑制性激酶功能。前提是 CAK 所需活化位点等条件具备；检测 CDK1 激酶活性及 M 期进入。", "MPF 组成不等于活性；还要看激活和抑制位点。", "若 Cyclin B 根本不积累，单纯去除 CDK1 抑制性磷酸未必能形成 MPF。", "Q27 / M12"], ["周期与解读", "细胞的染色体已经排列于赤道板，却有一个动粒未建立正确连接。在此时 APC/C-Cdc20 被抑制。为什么姐妹染色单体不分离？", "纺锤体组装检查点仍活跃→APC/C-Cdc20不充分活化→securin未降解→separase被抑制→cohesin不裂解→姐妹染色单体不能正常进入后期。", "检查点不是机械障碍，而是通过蛋白降解的时序开关阻断后期。", "若 APC/C 在所有动粒连接前异常活化，可能产生错误分配。", "Q28 / M13"], ["周期与解读", "一种突变使 Cyclin B 不能被泛素化，但 separase 正常激活、姐妹染色单体能够分开。预期后期之后哪个过程受阻？", "Cyclin B 不能正常降解使 CDK1/MPF 持续活跃，阻碍有丝分裂退出，包括核膜重建及染色体解凝缩等；并不要求染色单体分离本身失败。", "APC/C 底物不止一个；securin 主要关联分离，Cyclin B 主要关联退出 M。", "若只有 securin 不能降解，姐妹分离首先受到影响。", "Q27–28 / M12–13"], ["实验设计", "要验证某候选核定位序列既必要又充分，只有 WT 核蛋白-GFP 和 NLS 删除-GFP 两组是否够？补什么构建并解释。", "这两组主要测试必要性；添加无原有 NLS 的足够大胞质报告蛋白，并分别融合候选 NLS/突变 NLS，比较核/质荧光比，可测试充分性。控制表达量及报告蛋白大小，减少被动扩散。", "必要性＝删去后失功能，充分性＝加入原不具功能的系统后获得功能。", "同样逻辑可用来研究信号肽或受体的内吞尾部信号。", "Q20 / M08"], ["实验设计", "用一种破坏微管的药物后鱼色素颗粒不移动。有人指出药物可能只是毒死了细胞。如何改良实验使结论更可信？", "车辆对照、微管特异和微丝特异干预、活性/ATP 或存活指标，荧光验证各自骨架，录像定量移动速度与方向；可增加洗脱恢复和另一种独立干预。", "观察表型＋验证干预＋排除非特异损伤＋救援更有说服力。", "若两种骨架干预均降低运动，可进一步区分长距离运输与局部捕获等步骤。", "Q17、34 / M07"], ["实验设计", "荧光标记在局部漂白后逐渐恢复，研究者说所有膜蛋白都能自由移动。应怎样更准确地解释，并验证骨架的限制作用？", "FRAP说明观察区域的标记分子存在可动组分；平台与恢复动力学分别衡量可动比例和扩散。对照与骨架干预组做同样漂白，校正光漂白和初始强度，比较动力学与平台。", "用实验实际读出解释结论，不把部分群体的性质推广到全部。", "若整个区域一直无恢复，可能可动比例低、扩散慢或测量时间不足，需延长和验证标记。", "Q08 / M01"], ["细胞命运", "同一刺激后，细胞 A Annexin V⁺ PI⁻ 且活化 Caspase-9，B PI⁺、迅速肿胀且无明显 Caspase 激活。比较其可能死亡形式和通路。", "A 符合早期凋亡，Caspase-9 激活支持线粒体内源性通路；B 更符合典型坏死样表现，膜完整性受损。再结合形态、时间、细胞色素 c 及 Caspase-3/7 等验证。", "状态分类依多个读出，标志物单独不绝对。", "晚期凋亡也可 PI⁺，但时间过程及 Caspase 证据更有区分力。", "Q31 / M14"], ["细胞命运", "细胞遭受持久 DNA 损伤后数日不再增殖，仍保持代谢和膜完整；没有显著凋亡标志。可能发生何种变化？如果 p53 或 Rb 失活会怎样？", "符合稳定增殖停滞（可能细胞衰老），可检测持续停滞、p21/p16 等证据；p53/Rb 通路受损可能解除停滞使损伤积累、增加恶性转化风险。", "细胞不增殖≠死亡；区分 G₀、检查点暂时停滞、稳定衰老与凋亡。", "若移除刺激后恢复正常分裂，支持可逆停滞而非典型复制性衰老。", "Q29–32 / M15"], ["细胞命运", "两个不同分化细胞的核基因组基本相同，为什么表达和功能差异巨大？将其中一个体细胞核移入去核卵细胞的意义是什么？", "转录因子组合、表观遗传修饰、染色质可及性及细胞信号塑造不同的选择性表达。核移植检验分化细胞核在卵细胞质作用下可被重编程，保留发育信息；不等于未经重编程的体细胞本身能独立形成完整个体。", "区分遗传信息、表达状态和发育潜能。", "诱导多能干细胞通过重编程恢复多能状态，仍须区别于受精卵全能性。", "Q32 / M15"]]</script><script>(()=>{
+'use strict';
+const el=id=>document.getElementById(id), cards=JSON.parse(el('training-data').textContent), KEY='cell-review-transfer-v2';
+let mem={marks:{},session:null}, keep=true;
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw&&typeof raw==='object'){if(raw.marks&&typeof raw.marks==='object')for(let i=0;i<cards.length;i++)if(['weak','good'].includes(raw.marks[i]))mem.marks[i]=raw.marks[i];if(raw.session&&Array.isArray(raw.session.ids)&&raw.session.ids.length&&raw.session.ids.every(i=>Number.isInteger(i)&&i>=0&&i<cards.length)&&Number.isInteger(raw.session.at)&&raw.session.at>=0&&raw.session.at<raw.session.ids.length)mem.session={ids:[...raw.session.ids],at:raw.session.at};}}catch(e){keep=false}
+let session=null, revealed=false, hint=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){keep=false}};
+const order=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a};
+const ids=()=>cards.map((_,i)=>i), weak=()=>ids().filter(i=>mem.marks[i]==='weak');
+const counts=()=>({weak:weak().length,good:ids().filter(i=>mem.marks[i]==='good').length});
+function status(){const {weak:w,good:g}=counts();el('practice-status').textContent='会了 '+g+' · 不熟 '+w+' · 未评 '+(cards.length-w-g)+(keep?'':' · 本次有效');el('start-resume').hidden=!mem.session;el('start-weak').disabled=!w;}
+function mix(){
+  // Interleave concept families: one question from each family first, then fill the round.
+  const pool=order(ids()), cats=[...new Set(pool.map(i=>cards[i][0]))], picked=[];
+  for(const cat of cats){const group=pool.filter(i=>cards[i][0]===cat);group.sort((a,b)=>rank(a)-rank(b));picked.push(group[0]);}
+  const rem=pool.filter(i=>!picked.includes(i));rem.sort((a,b)=>rank(a)-rank(b));
+  return order(picked.concat(rem).slice(0,8));
+}
+function rank(i){return mem.marks[i]==='weak'?0:mem.marks[i]==='good'?2:1}
+function start(list){if(!list.length){el('practice-finish').textContent='还没有标记为不熟的题目，先做一轮混合训练。';return}session={ids:[...list],at:0};draw();}
+function draw(){
+  if(!session||session.at>=session.ids.length){mem.session=null;save();el('practice-card').hidden=true;const {weak:w,good:g}=counts();el('practice-finish').textContent='这一轮完成。已标会了 '+g+' 题，待复习 '+w+' 题；可以只练不熟的题目。';status();return}
+  mem.session={ids:[...session.ids],at:session.at};save();revealed=false;hint=false;
+  const i=session.ids[session.at], c=cards[i];
+  el('practice-card').hidden=false;el('practice-finish').textContent='';
+  el('practice-meta').textContent='本轮 '+(session.at+1)+' / '+session.ids.length+' · T'+String(i+1).padStart(2,'0')+(mem.marks[i]==='weak'?' · 待复习':'');
+  // Do not display the question type or source until after answering; this preserves transfer practice.
+  el('practice-question').textContent=c[1];el('practice-hint').textContent=c[3];
+  el('practice-reason').textContent=c[2];el('practice-method').textContent=c[3];el('practice-variant').textContent=c[4];
+  const refs=el('practice-ref');refs.textContent='';c[5].split(/\s*\/\s*/).forEach((ref,k)=>{if(k)refs.append(document.createTextNode(' / '));const a=document.createElement('a');a.textContent=ref;const key=ref.match(/^[QM](\d{2})/)?.[0];const h=key?[...document.querySelectorAll('section.level3 > h3')].find(t=>t.textContent.startsWith(key[0]==='Q'?key.slice(1):key)):null;if(h){a.href='#'+h.parentElement.id;a.title='回看知识点'}else a.removeAttribute('href');refs.append(a)});
+  el('practice-hint').hidden=true;el('practice-answer').hidden=true;el('practice-ratings').hidden=true;
+  el('practice-clue').disabled=false;el('practice-clue').textContent='提示一下';el('practice-reveal').textContent='查看答案';el('practice-prev').disabled=session.at===0;status();
+}
+function mark(value){if(!session||session.at>=session.ids.length||!revealed)return;mem.marks[session.ids[session.at]]=value;session.at++;draw()}
+el('start-mix').onclick=()=>start(mix());el('start-all').onclick=()=>start(order(ids()));el('start-weak').onclick=()=>start(order(weak()));el('start-resume').onclick=()=>{if(mem.session){session={ids:[...mem.session.ids],at:mem.session.at};draw()}};
+el('practice-clue').onclick=()=>{hint=!hint;el('practice-hint').hidden=!hint;el('practice-clue').textContent=hint?'收起提示':'提示一下'};
+el('practice-reveal').onclick=()=>{revealed=!revealed;el('practice-answer').hidden=!revealed;el('practice-ratings').hidden=!revealed;el('practice-reveal').textContent=revealed?'重新遮挡':'查看答案';el('practice-clue').disabled=revealed;if(revealed){el('practice-hint').hidden=true;hint=false;el('practice-clue').textContent='提示一下'}};
+el('practice-prev').onclick=()=>{if(session&&session.at>0){session.at--;draw()}};
+el('practice-skip').onclick=()=>{if(session&&session.at<session.ids.length){session.at++;draw()}};
+el('rate-weak').onclick=()=>mark('weak');el('rate-good').onclick=()=>mark('good');status();
+if(mem.session)el('practice-finish').textContent='上次的题目位置已保留，可继续或开新一轮。';
+})();
+</script>
+<script>
+(()=>{
+const qs=['c1','c2','c2','c3','c3','c3','c4','c4','c4','c4','c5','c6','c6','c6','c6','c6','c9','c9','c9','c10','c10','c10','c11','c11','c11','c12','c12','c12','c13','c14','c14','x-diff','c3','t-experiments'];
+const ms=['c4','c4','c5','c6','c6','c6','c9','c10','c11','c11','c11','c12','c12','c14','c13',null];
+const topics=[...document.querySelectorAll('section.level3 > h3')].map(h=>({h,sec:h.parentElement,title:h.textContent.trim()}));
+for(const {h,title} of topics){const m=title.match(/^(M?)(\d{2})/);if(!m)continue;const c=(m[1]?ms:qs)[Number(m[2])-1];if(!c)continue;const a=document.createElement('a');a.className='ch-ref';a.href='index.html#/'+c;a.textContent='原章 ↗';a.title='返回原站章节与课件';h.append(a);}
+const toggle=document.getElementById('find-toggle'),box=document.getElementById('guide-find-box'),input=document.getElementById('guide-find'),out=document.getElementById('guide-find-results');
+toggle.addEventListener('click',()=>{box.hidden=!box.hidden;toggle.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)input.focus()});
+input.addEventListener('input',()=>{out.replaceChildren();const query=input.value.trim().toLowerCase();if(!query)return;const words=query.split(/\s+/), results=topics.map(t=>({t,score:words.every(w=>t.title.toLowerCase().includes(w))?2:words.every(w=>t.sec.textContent.toLowerCase().includes(w))?1:0})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,12);
+if(!results.length){out.textContent='没有匹配项，试试缩短关键词。';return;}
+for(const {t} of results){const a=document.createElement('a');a.href='#'+t.sec.id;a.textContent=t.title;a.setAttribute('role','listitem');a.addEventListener('click',()=>{box.hidden=true;toggle.setAttribute('aria-expanded','false');const d=t.sec.querySelector('.answer-more');if(d)d.open=true});out.append(a);}
+});
+})();
+</script>
+</body></html>

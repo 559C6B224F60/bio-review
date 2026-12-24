@@ -1252,8 +1252,9 @@ body.g-hide .gterm:not(.open) .def,
 body.g-hide .gterm:not(.open) .notes { color: transparent; background: var(--cover-bg); border-radius: 5px; cursor: pointer; }
 body.g-hide .gterm:not(.open) .def *,
 body.g-hide .gterm:not(.open) .notes * { visibility: hidden; }
-body.g-hide .gterm:not(.open) .cover { display: inline-block; }
-body.g-hide .gterm.open .cover { display: none; }
+body.g-hide .gterm:not(.open) .cover:not(.cover-again),
+body.g-hide .gterm.open .cover-again { display: inline-block; }
+body.g-hide .gterm.open .cover-again { border-style: solid; border-color: var(--rule); background: var(--paper); color: var(--ink-3); }
 body.g-cloze .gterm .def b:not(.rv) { color: transparent; background: var(--cover-bg); border-radius: 4px; cursor: pointer; padding: 0 2px; }
 body.g-cloze .gterm .def b.rv { background: var(--gfp-bg); color: var(--gfp); border-radius: 4px; padding: 0 2px; }
 
@@ -14851,7 +14852,20 @@ function initGloss(resume) {
       saveGlossResume();
       return;
     }
-    if (e.target.closest('.cover')) { art.classList.add('open'); saveGlossResume(); return; }
+    if (e.target.closest('.cover-again')) {
+      if (gState.mode === 'hide') {
+        art.classList.remove('open');
+        art.querySelector('.cover:not(.cover-again)')?.focus({preventScroll:true});
+        saveGlossResume();
+      }
+      return;
+    }
+    if (e.target.closest('.cover')) {
+      art.classList.add('open');
+      art.querySelector('.cover-again')?.focus({preventScroll:true});
+      saveGlossResume();
+      return;
+    }
     if (gState.mode === 'cloze' && e.target.tagName === 'B' && e.target.closest('.def')) {
       e.target.classList.add('rv');
       if (!art.querySelector('.def b:not(.rv)')) art.classList.add('open');
@@ -14939,7 +14953,7 @@ function drawGloss(resume) {
     html += `<article class="gterm ${m}" id="g-t-${encodeURIComponent(d.id)}" data-id="${esc(d.id)}">
       <div class="th"><h3${d.en ? ' lang="en"' : ''}>${esc(d.en || d.cn)}</h3>${d.en ? `<span class="term-cn" lang="zh-CN">${esc(d.cn)}</span>` : ''}${d.st ? `<span class="stars">${'★'.repeat(d.st)}</span>` : ''}${d.add ? '<span class="badge b-add">补充</span>' : ''}${d.ref ? (d.pg ? `<a class="b-ref" href="#/ppt/${d.pg[0]}/${d.pg[1]}" title="打开课件">〔${esc(d.ref)}〕</a>` : `<span class="b-ref">〔${esc(d.ref)}〕</span>`) : ''}${d.al ? `<span class="b-al">原资料作“${esc(d.al)}”</span>` : ''}
       <span class="mk"><button data-m="k" type="button" class="${m === 'k' ? 'on-k' : ''}" aria-pressed="${m === 'k'}">记住了</button><button data-m="u" type="button" class="${m === 'u' ? 'on-u' : ''}" aria-pressed="${m === 'u'}">不熟</button></span></div>
-      <div class="body"><p class="def">${d.d}</p>${notes ? `<ul class="notes">${notes}</ul>` : ''}<button class="cover" type="button">点击显示中文与解释</button></div></article>`;
+      <div class="body"><p class="def">${d.d}</p>${notes ? `<ul class="notes">${notes}</ul>` : ''}<button class="cover" type="button">点击显示中文与解释</button><button class="cover cover-again" type="button">重新遮挡</button></div></article>`;
   }
   list.innerHTML = html || '<p class="s-empty">没有符合条件的名词。试试放宽筛选，或者切到“全部”范围。</p>';
   restoreGlossRevealed(resume);

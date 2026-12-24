@@ -2126,7 +2126,7 @@ if(mem.session)el('practice-finish').textContent='上次的题目位置已保留
 const qs=['c1','c2','c2','c3','c3','c3','c4','c4','c4','c4','c5','c6','c6','c6','c6','c6','c9','c9','c9','c10','c10','c10','c11','c11','c11','c12','c12','c12','c13','c14','c14','x-diff','c3','t-experiments'];
 const ms=['c4','c4','c5','c6','c6','c6','c9','c10','c11','c11','c11','c12','c12','c14','c13',null];
 const topics=[...document.querySelectorAll('section.level3 > h3')].map(h=>({h,sec:h.parentElement,title:h.textContent.trim()}));
-for(const {h,title} of topics){const m=title.match(/^(M?)(\d{2})/);if(!m)continue;const c=(m[1]?ms:qs)[Number(m[2])-1];if(!c)continue;const a=document.createElement('a');a.className='ch-ref';a.href='index.html#/'+c;a.textContent='原章 ↗';a.title='返回原站章节与课件';h.append(a);}
+for(const {h,title} of topics){const m=title.match(/^(M?)(\d{2})\b/);if(!m)continue;const c=(m[1]?ms:qs)[Number(m[2])-1];if(!c)continue;const a=document.createElement('a');a.className='ch-ref';a.href='index.html#/'+c;a.textContent='原章 ↗';a.title='返回原站章节与课件';h.append(a);}
 const toggle=document.getElementById('find-toggle'),box=document.getElementById('guide-find-box'),input=document.getElementById('guide-find'),out=document.getElementById('guide-find-results');
 toggle.addEventListener('click',()=>{box.hidden=!box.hidden;toggle.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden)input.focus()});
 input.addEventListener('input',()=>{out.replaceChildren();const query=input.value.trim().toLowerCase();if(!query)return;const words=query.split(/\s+/), results=topics.map(t=>({t,score:words.every(w=>t.title.toLowerCase().includes(w))?2:words.every(w=>t.sec.textContent.toLowerCase().includes(w))?1:0})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,12);

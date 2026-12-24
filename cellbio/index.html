@@ -1202,6 +1202,22 @@ html[data-theme="night"] .seg button[aria-pressed="true"] { color: #0B1120; }
   color: var(--ink-2); text-decoration: none; border-radius: 5px;
 }
 .gtoc a:hover { background: var(--cbb-bg); color: var(--cbb); }
+.gtoc a[aria-current="true"] {
+  background: var(--cbb-bg); color: var(--cbb); font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--cbb);
+}
+.gtoc a[aria-current="true"] i { color: var(--cbb); }
+.gloss-read-col { min-width: 0; }
+.gloss-reading-progress {
+  position: sticky; top: calc(var(--bar-h) + 8px); z-index: 5;
+  padding: 7px 11px 8px; margin-bottom: 8px; border: 1px solid var(--rule);
+  border-radius: var(--radius-md); background: var(--paper); box-shadow: var(--shadow-sm);
+  color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums;
+}
+.gloss-reading-progress .info { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gloss-reading-progress .pos { font-weight: 600; color: var(--cbb); white-space: nowrap; }
+.gloss-reading-progress .track { height: 5px; margin-top: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.gloss-reading-progress .track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--cbb); }
 .gtoc a i { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 .sec-h {
@@ -2146,7 +2162,7 @@ body.compare-on .page { max-width: 820px; }
       <button class="linkbtn" id="g-clear" type="button">清除掌握标记</button>
     </div>
     <p class="gcount" id="g-count"></p>
-    <div class="gloss-layout" id="g-layout"><nav class="gtoc" id="g-toc" aria-label="章节"></nav><div id="g-list"></div></div>
+    <div class="gloss-layout" id="g-layout"><nav class="gtoc" id="g-toc" aria-label="章节"></nav><div class="gloss-read-col"><div class="gloss-reading-progress" id="g-reading-progress"><div class="info"><span>名词阅读位置</span><span class="pos" id="g-reading-pos">0 / 0 · 0%</span></div><div class="track" id="g-reading-track" role="progressbar" aria-label="当前筛选下的名词阅读位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="g-list"></div></div></div>
     <div id="g-deck" hidden></div>
   </div>
   <div class="gloss-view" data-view="cmp" hidden><table>
@@ -13565,6 +13581,7 @@ function updateScrollChrome() {
   if (prog) prog.style.transform = `scaleX(${ratio.toFixed(4)})`;
   const fab = $('#fab-top');
   if (fab) fab.hidden = window.scrollY < 360;
+  updateGlossReading();
 }
 window.addEventListener('scroll', () => { hideHeatTip(); requestAnimationFrame(updateScrollChrome); }, { passive: true });
 
@@ -14706,10 +14723,55 @@ function writeGlossResume(raw, force=false) {
     }
   } catch(e) {}
 }
+function glossReadingLine() {
+  const panel = $('#g-reading-progress',view);
+  return barH() + 12 + (panel?.offsetHeight || 0) + (panel?.offsetHeight ? 8 : 0);
+}
+function updateGlossReading() {
+  const panel = $('#g-reading-progress',view);
+  if (!panel || !panel.offsetHeight || $('[data-view="list"]',view)?.hidden) return;
+  const rows = view.querySelectorAll('#g-list .gterm');
+  const total = rows.length, line = glossReadingLine();
+  let index = -1;
+  for (let i=0; i<total; i++) {
+    if (rows[i].getBoundingClientRect().bottom > line) { index=i; break; }
+  }
+  if (total && index < 0) index=total-1;
+  const max = document.documentElement.scrollHeight-window.innerHeight;
+  if (total && max>5 && window.scrollY>=max-3) index=total-1;
+  const pos = index+1, pct = total ? Math.round(pos/total*100) : 0;
+  const label = $('#g-reading-pos',panel);
+  const track = $('#g-reading-track',panel);
+  const str = pos+' / '+total+' · '+pct+'%';
+  if (label.textContent!==str) {
+    label.textContent=str;
+    track.setAttribute('aria-valuenow',String(pct));
+    track.setAttribute('aria-valuetext','第 '+pos+' / '+total+' 条');
+    track.querySelector('i').style.width=pct+'%';
+  }
+  const sec = index>=0 ? glossById.get(rows[index].dataset.id)?.s : null;
+  const toc = $('#g-toc',view);
+  if (!toc) return;
+  const links = toc.querySelectorAll('a');
+  for (const a of links) {
+    const active=sec!=null && a.getAttribute('href')==='#g-s-'+sec;
+    const was=a.getAttribute('aria-current')==='true';
+    if (active && !was) {
+      a.setAttribute('aria-current','true');
+      // Keep the active item visible inside its own desktop scroll area only.
+      if (getComputedStyle(toc).position==='sticky') {
+        const r=a.getBoundingClientRect(), t=toc.getBoundingClientRect();
+        if(r.top<t.top) toc.scrollTop+=r.top-t.top;
+        else if(r.bottom>t.bottom) toc.scrollTop+=r.bottom-t.bottom;
+      }
+    } else if (!active && was) a.removeAttribute('aria-current');
+  }
+}
 function saveGlossResume() {
   if (!glossResumeReady || !$('.gloss-page',view) || $('[data-view="list"]',view)?.hidden || !$('#viewer')?.hidden) return;
   try {
-  const y=window.scrollY, top=barH()+12;
+  updateGlossReading();
+  const y=window.scrollY, top=glossReadingLine();
   const rows = gState.mode === 'card' ? [] : view.querySelectorAll('#g-list .gterm');
   let anchor = null;
   const open=[],cloze=[];
@@ -14747,7 +14809,7 @@ function finishGlossResume(resume) {
     let y=scroll?.y || 0;
     if (scroll?.id && gState.mode !== 'card') {
       const anchor=document.getElementById('g-t-'+encodeURIComponent(scroll.id));
-      if (anchor && anchor.offsetParent !== null) y=window.scrollY+anchor.getBoundingClientRect().top-barH()-12-scroll.offset;
+      if (anchor && anchor.offsetParent !== null) y=window.scrollY+anchor.getBoundingClientRect().top-glossReadingLine()-scroll.offset;
     }
     window.scrollTo({top:Math.max(0,y),behavior:'instant'});
   };
@@ -14762,6 +14824,7 @@ function bindGlossResume() {
     if (!glossResumeReady || glossResumeTimer) return;
     glossResumeTimer=window.setTimeout(()=>{glossResumeTimer=0;saveGlossResume();},250);
   },{passive:true});
+  window.addEventListener('resize',updateGlossReading,{passive:true});
   window.addEventListener('pagehide',saveGlossResume);
   document.addEventListener('visibilitychange',()=>{if (document.hidden) saveGlossResume();});
 }
@@ -14809,6 +14872,16 @@ function initGloss(resume) {
     $$('.gloss-page .gloss-view').forEach(v => { v.hidden = v.dataset.view !== b.dataset.tab; });
     if (b.dataset.tab !== 'list') {body.classList.remove('g-hide', 'g-cloze');window.scrollTo({top:0,behavior:'instant'});}
     else {applyGlossMode(); if (!wasList) finishGlossResume(readGlossResume());}
+  });
+  $('#g-toc').addEventListener('click', e => {
+    const a=e.target.closest('a[href^="#g-s-"]');
+    if(!a) return;
+    const target=document.getElementById(a.getAttribute('href').slice(1));
+    if(!target) return;
+    e.preventDefault();
+    window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-glossReadingLine()+1),behavior:'instant'});
+    updateGlossReading();
+    saveGlossResume();
   });
   $('#g-scope').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -14966,6 +15039,7 @@ function drawGloss(resume) {
     return `<h4>${g}</h4>` + vis.map(s => `<a href="#g-s-${s.id}">${s.id} ${esc(s.t)}<i>${cnt[s.id]}</i></a>`).join('');
   }).join('');
   updateGlossCount();
+  updateGlossReading();
   saveGlossResume();
 }
 function updateGlossCount() {

@@ -1755,6 +1755,93 @@ body.compare-on .page { max-width: 820px; }
 .pn-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .pn-links a { display: inline-block; padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--cbb-ink); background: var(--cbb-bg); text-decoration: none; }
 .pn-links a:last-child { color: var(--ink-3); background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Homepage editorial layout — scoped, uses the existing theme and progress data. */
+.page.home{max-width:1120px;padding:38px clamp(20px,4vw,62px) 38px;}
+.home .home-editorial{--home-champagne:#b39c71;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;align-items:center;min-height:365px;padding:36px 34px 32px 42px;border:1px solid var(--rule);border-radius:23px;overflow:hidden;background:var(--surface);background:radial-gradient(ellipse at 88% 41%,color-mix(in srgb,var(--cbb-bg) 68%,transparent),transparent 66%),linear-gradient(135deg,var(--surface) 15%,color-mix(in srgb,var(--surface-2) 77%,var(--surface)) 100%);box-shadow:0 12px 44px rgba(27,41,67,.065);}
+.home .home-editorial:before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--home-champagne) 26%,transparent);border-radius:17px;pointer-events:none;z-index:-1;}
+.home .home-editorial:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--home-champagne),transparent);opacity:.55;pointer-events:none}
+.home .home-hero-txt{position:relative;z-index:2;min-width:0;align-self:center}
+.home .home-issue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:650 11px/1.5 var(--sans);letter-spacing:.14em;color:var(--ink-3);margin-bottom:16px}
+.home .home-issue-dot{width:6px;height:6px;border-radius:50%;background:#b39c71;box-shadow:0 0 0 4px color-mix(in srgb,#b39c71 16%,transparent)}
+.home .home-issue-year{padding-left:8px;border-left:1px solid var(--rule);font-weight:500;letter-spacing:.05em}
+.home .home-editorial h1{font:750 clamp(36px,4.3vw,55px)/1.13 var(--serif);letter-spacing:-.045em;color:var(--ink-strong);margin:0 0 12px;white-space:nowrap}
+.home .home-title-accent{color:#b39c71;font-family:Georgia,serif;font-weight:400;padding-left:3px;opacity:.95}
+.home .home-editorial .lead{color:var(--ink-3);font-size:14px;letter-spacing:.035em;margin:0;line-height:1.5}
+.home .home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:29px}
+.home .home-primary.btn.pri{display:flex;align-items:center;gap:13px;padding:13px 15px;min-width:0;width:min(100%,345px);border:1px solid color-mix(in srgb,var(--cbb) 75%,#111d42);border-radius:13px;color:white;background:linear-gradient(125deg,#25417c,#243761 65%,#314e83);box-shadow:0 7px 20px rgba(32,52,99,.17);font-weight:500;text-align:left;transition:transform 180ms ease,box-shadow 180ms ease,filter 180ms ease}
+.home .home-primary.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(32,52,99,.22);filter:brightness(1.06)}
+.home .home-primary.btn.pri:active{transform:translateY(0)}
+.home .home-primary-icon{width:37px;height:37px;flex:0 0 37px;border:1px solid #ffffff2f;border-radius:9px;display:grid;place-items:center;background:#ffffff12}
+.home .home-primary-icon .ic{width:21px;height:21px}
+.home .home-primary-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.home .home-primary-copy b{font-size:17px;line-height:1.2;font-weight:650;letter-spacing:.015em}
+.home .home-primary-copy small{font-size:11px;color:#edf2ffcf;line-height:1.35;font-weight:400}
+.home .home-primary-arrow{margin-left:auto;font:400 24px/1 var(--sans);color:#e9d9b5;transition:transform 180ms ease}
+.home .home-primary:hover .home-primary-arrow{transform:translateX(3px)}
+.home .home-drill-link{font-size:13px;font-weight:500;color:var(--ink-3);text-decoration:none;white-space:nowrap;padding:6px 4px}
+.home .home-drill-link:hover{color:var(--cbb)}
+.home .home-drill-link span{color:#b39c71}
+.home .home-editorial .continue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:17px 0 0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;color:var(--ink-3);font-size:12px}
+.home .home-editorial .continue strong{font-weight:550;color:var(--ink-2)}
+.home .home-editorial .continue a{font-size:12px;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--cbb)}
+.home .home-hero-art{position:relative;display:grid;place-items:center;width:100%;height:auto;min-width:0;aspect-ratio:1.09;max-height:335px;border:0;background:transparent;box-shadow:none;border-radius:0;pointer-events:none;color:var(--ink-2)}
+.home .home-hero-art svg{width:100%;height:100%;overflow:visible;object-fit:contain;max-width:405px;max-height:345px}
+.home .hc-cell-float{transform-box:fill-box;transform-origin:center;animation:homeCellBreathe 12s ease-in-out infinite}
+.home .hc-orbit{transform-origin:230px 211px;animation:homeCellOrbit 55s linear infinite}
+@keyframes homeCellBreathe{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes homeCellOrbit{to{transform:rotate(360deg)}}
+.home .home-exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border:1px solid var(--rule);border-radius:13px;background:color-mix(in srgb,var(--surface) 87%,transparent);box-shadow:var(--shadow-sm);overflow:hidden}
+.home .home-exam-link{position:relative;display:flex;min-width:0;align-items:center;gap:11px;padding:18px 15px;line-height:1.48;text-decoration:none;color:var(--ink-strong);transition:background 160ms}
+.home .home-exam-link+.home-exam-link{border-left:1px solid var(--rule)}
+.home .home-exam-link:hover{background:var(--cbb-bg)}
+.home .home-exam-link>.ic{width:18px;height:18px;color:var(--cbb);opacity:.9;flex:0 0 18px}
+.home .home-exam-link b{display:block;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.home .home-exam-link small{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}
+.home .home-arr{display:block;color:var(--ink-3);opacity:.72;font-size:14px;margin-left:auto;flex-shrink:0}
+.home .home-fold{margin:15px 0 0;background:transparent;border:0;border-bottom:1px solid var(--rule)}
+.home .home-fold>summary{display:flex;justify-content:space-between;align-items:center;padding:14px 3px;cursor:pointer;list-style:none;color:var(--ink);font-size:14px;font-weight:550}
+.home .home-fold>summary::-webkit-details-marker{display:none}
+.home .home-fold>summary>i{width:8px;height:8px;border-bottom:1.5px solid var(--ink-3);border-right:1.5px solid var(--ink-3);transform:rotate(45deg);margin-right:6px;transition:transform .2s ease}
+.home .home-fold[open]>summary>i{transform:rotate(225deg)}
+.home .home-fold[open]>summary{color:var(--cbb)}
+.home .home-resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:0 2px 12px}
+.home .home-resource-list>a{display:flex;align-items:center;gap:9px;min-width:0;padding:10px 6px;border-top:1px solid var(--rule-2);font-size:13.5px;text-decoration:none;color:var(--ink-2)}
+.home .home-resource-list>a:hover{color:var(--cbb)}
+.home .home-resource-list .ic{color:var(--ink-3);width:15px;height:15px}
+.home .home-progress-body{padding:0 2px 12px}
+.home .home-progress-body .home-sec{margin-top:24px}
+.home .home-progress-body .stats-grid{margin-top:6px}
+.home .home-utility{display:flex;justify-content:flex-end;margin:7px 0 0}
+.home .home-utility .linkbtn{font-size:12px;color:var(--ink-3);text-decoration:none}
+.home .foot{font-size:11px;color:var(--ink-3);opacity:.70;text-align:center;margin:34px 0 2px;border:0;padding:0}
+.home .home-handoff{position:relative;margin:15px auto 0;padding:11px 0 8px;text-align:center;min-height:100px;transform:translateY(var(--home-pull,0px));transition:transform .28s cubic-bezier(.22,1.15,.36,1),opacity .2s ease}
+.home .handoff-rule{display:block;position:relative;width:36px;height:2px;background:var(--rule);margin:0 auto 12px;border-radius:2px;overflow:hidden}
+.home .handoff-rule i{height:100%;display:block;width:100%;background:#b39c71;transform:scaleX(var(--home-pull-progress,0));transform-origin:left center;transition:transform .18s ease}
+.home .handoff-link{display:inline-flex;flex-direction:column;gap:1px;padding:0 15px;text-decoration:none;color:var(--ink-2)}
+.home .handoff-link>span{font-size:11px;letter-spacing:.10em;color:var(--ink-3)}
+.home .handoff-link>b{font:600 22px/1.4 var(--serif);color:var(--ink-strong)}
+.home .handoff-link>b>span{font-size:17px;color:#b39c71;font-family:var(--sans);font-weight:400}
+.home .handoff-link:hover>b{color:var(--cbb)}
+.home .handoff-hint{display:block;margin:4px auto 0;font-size:11px;color:var(--ink-3);opacity:.77;transition:opacity .2s}
+.home .home-handoff.primed .handoff-hint{opacity:1;color:var(--cbb)}
+.page.home{transform:translateY(var(--home-scroll-shift,0px));transition:transform .28s cubic-bezier(.22,1.15,.36,1)}
+.home.home-exit{opacity:0;transform:translateY(-12px);transition:opacity .20s ease,transform .20s ease;pointer-events:none}
+html.home-scroll-mode{overscroll-behavior-y:contain}
+body.home-gloss-enter #view>.gloss-page{animation:homeGlossIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes homeGlossIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+html[data-theme="night"] .home .home-editorial{background:radial-gradient(ellipse at 88% 42%,#43537044,transparent 66%),linear-gradient(135deg,var(--surface),#242d3d);box-shadow:0 12px 45px #0005}
+html[data-theme="night"] .home .home-hero-art{filter:saturate(.8) brightness(.82)}
+html[data-theme="night"] .home .home-primary.btn.pri{background:linear-gradient(120deg,#c2d0f2,#91abd8);color:#132344;border-color:#b2c7ee}
+html[data-theme="night"] .home .home-primary-copy small{color:#2b4165}
+html[data-theme="night"] .home .home-primary-icon{background:#13234412;border-color:#13234422}
+html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
+@media(max-width:1080px){.page.home{padding-left:26px;padding-right:26px}.home .home-editorial{padding:30px 24px 27px 30px;min-height:320px}}
+@media(max-width:620px){.page.home{padding:20px 15px 28px}.home .home-editorial{display:block;min-height:0;padding:27px 22px 23px;border-radius:17px}.home .home-editorial:before{inset:7px;border-radius:12px}.home .home-hero-txt{padding:0}.home .home-editorial h1{font-size:38px}.home .home-issue{font-size:10px;margin-bottom:11px}.home .home-editorial .lead{font-size:12px}.home .home-actions{margin-top:22px;gap:7px}.home .home-primary.btn.pri{width:100%;padding:12px;max-width:345px}.home .home-drill-link{padding:5px 1px}.home .home-hero-art{position:absolute;right:-6px;top:9px;width:145px;max-height:145px;opacity:.25;z-index:0;filter:blur(.1px)}.home .home-hero-art svg{width:100%;height:100%}.home .home-issue,.home .home-editorial h1,.home .home-editorial .lead{position:relative}.home .home-exams{grid-template-columns:1fr;margin-top:14px}.home .home-exam-link{padding:11px 14px;gap:10px}.home .home-exam-link+.home-exam-link{border-left:0;border-top:1px solid var(--rule)}.home .home-exam-link b,.home .home-exam-link small{display:inline;vertical-align:baseline}.home .home-exam-link small{margin:0 0 0 6px}.home .home-resource-list{grid-template-columns:1fr}.home .home-fold{margin-top:11px}.home .foot{margin-top:23px}.home .home-handoff{min-height:92px}}
+@media(prefers-reduced-motion:reduce){.home .hc-cell-float,.home .hc-orbit,body.home-gloss-enter #view>.gloss-page{animation:none!important} .page.home,.home.home-exit,.home .home-handoff,.home .home-primary,.home .home-primary-arrow{transition:none!important;transform:none!important}}
+@media print{.home .home-hero-art,.home .home-handoff,.home .home-utility{display:none!important}.home .home-editorial{box-shadow:none}}
+
+.page.home{min-height:calc(100vh - var(--bar-h) + 24px);min-height:calc(100dvh - var(--bar-h) + 24px);display:flex;flex-direction:column}.page.home>.home-editorial,.page.home>.home-exams,.page.home>.home-fold,.page.home>.home-handoff{flex-shrink:0}.page.home>.foot{margin-top:auto;padding-top:30px}
 </style>
 </head>
 <body>
@@ -2031,61 +2118,94 @@ body.compare-on .page { max-width: 820px; }
 <noscript><p class="noscript" style="padding:2em;font:16px sans-serif">这个复习站需要在浏览器里运行脚本：请用 Chrome、Edge 或 Safari 打开，并允许本地文件运行 JavaScript。</p></noscript>
 
 <template id="tpl-home"><div class="page home">
-  <header class="home-hero">
-    <div class="home-hero-txt">
-      <p class="kicker">细胞生物学 · 2026–2027 · 南京农业大学生命科学学院</p>
-      <h1>期末复习总站</h1>
-      <p class="lead">119 条名词解释 · 历年真题 · 8 道重点问答</p>
-      <div class="home-actions">
-        <a class="btn pri" href="#/gloss"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cards"/></svg><span>名词解释</span></a>
-        <a class="btn" href="exam.html#2026"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span>2026 拔尖基地真题</span></a>
-        <a class="btn" href="exam.html#papers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span>历年真题</span></a>
-        <a class="btn" href="exam.html#focus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg><span>重点问答</span></a>
-        <a class="btn" href="#/drill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg><span>名词默写</span></a>
-      </div>
-      <div id="continue" class="continue" hidden></div>
+  <header class="home-hero home-editorial">
+  <div class="home-hero-txt">
+    <div class="home-issue"><span class="home-issue-dot"></span><span>CELL BIOLOGY</span><span class="home-issue-year">2026—2027</span></div>
+    <h1>期末复习<span class="home-title-accent">.</span></h1>
+    <p class="lead">南京农业大学生命科学学院</p>
+    <div class="home-actions">
+      <a class="btn pri home-primary" href="#/gloss"><span class="home-primary-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cards"/></svg></span><span class="home-primary-copy"><b>名词解释</b><small>119 条 · 英文主动回忆</small></span><span class="home-primary-arrow" aria-hidden="true">→</span></a>
+      <a class="home-drill-link" href="#/drill">名词默写 <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="home-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="cell-emblem-title">
-  <title id="cell-emblem-title">Cell membrane, nucleus and organelle emblem</title>
-  <defs>
-    <radialGradient id="cell-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#23419E" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#23419E" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="cell-mem" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#23419E"/>
-      <stop offset="55%" stop-color="#632B9E"/>
-      <stop offset="100%" stop-color="#157A46"/>
-    </linearGradient>
-  </defs>
-  <circle cx="60" cy="60" r="52" fill="url(#cell-glow)"/>
-  <circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 4"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="60" cy="60" r="37" stroke="url(#cell-mem)" stroke-width="2.4"/>
-    <circle cx="60" cy="60" r="31" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-    <circle cx="64" cy="56" r="13" fill="#23419E" fill-opacity="0.10" stroke="#23419E" stroke-opacity="0.7" stroke-width="1.6"/>
-    <circle cx="64" cy="56" r="4.5" fill="#632B9E" fill-opacity="0.35" stroke="#632B9E" stroke-width="1.2"/>
-    <path d="M 27 48 C 33 41, 40 41, 44 47 C 48 53, 42 58, 35 55 C 29 52, 25 54, 27 48 Z" stroke="#157A46" stroke-width="1.4"/>
-    <path d="M 78 78 C 83 73, 89 74, 91 80 C 92 85, 86 88, 81 85 C 77 83, 76 81, 78 78 Z" stroke="#D49B06" stroke-width="1.4"/>
-    <path d="M 39 72 C 43 68, 48 68, 51 72" stroke="#632B9E" stroke-width="1.3"/>
-    <path d="M 39 76 C 43 72, 48 72, 51 76" stroke="#632B9E" stroke-width="1.3"/>
-    <circle cx="82" cy="43" r="3.2" fill="#9C2862" fill-opacity="0.55" stroke="#9C2862" stroke-width="1"/>
+    <div id="continue" class="continue" hidden></div>
+  </div>
+  <div class="home-hero-art" aria-hidden="true"><svg viewBox="0 0 460 428" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="hc-halo"><stop stop-color="#6F91C7" stop-opacity=".20"/><stop offset=".56" stop-color="#B0C7DC" stop-opacity=".10"/><stop offset="1" stop-color="#D2E1EA" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hc-membrane" x1="75" y1="45" x2="380" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#D0B679"/><stop offset=".30" stop-color="#7397AE"/><stop offset=".63" stop-color="#557C9E"/><stop offset="1" stop-color="#B19B71"/></linearGradient>
+ <radialGradient id="hc-cell" cx=".38" cy=".26" r=".85"><stop stop-color="#FFFFFF" stop-opacity=".87"/><stop offset=".35" stop-color="#BFD9DF" stop-opacity=".26"/><stop offset=".78" stop-color="#7EABC5" stop-opacity=".11"/><stop offset="1" stop-color="#97B2D8" stop-opacity=".30"/></radialGradient>
+ <radialGradient id="hc-nucleus" cx=".36" cy=".27" r=".8"><stop stop-color="#FFFFFF" stop-opacity=".93"/><stop offset=".43" stop-color="#C1D9EA" stop-opacity=".61"/><stop offset=".83" stop-color="#719DC3" stop-opacity=".30"/><stop offset="1" stop-color="#7891BB" stop-opacity=".25"/></radialGradient>
+ <radialGradient id="hc-nucleolus" cx=".34" cy=".28" r=".9"><stop stop-color="#FBE9C8"/><stop offset=".48" stop-color="#AEBFD3"/><stop offset="1" stop-color="#6B8CAD"/></radialGradient>
+ <linearGradient id="hc-vesicle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFBEB" stop-opacity=".8"/><stop offset="1" stop-color="#8EAFBE" stop-opacity=".42"/></linearGradient>
+ <filter id="hc-shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1" dy="14" stdDeviation="15" flood-color="#2D466A" flood-opacity=".15"/></filter>
+ <filter id="hc-light"><feGaussianBlur stdDeviation="3"/></filter>
+ <pattern id="hc-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#7892AC" opacity=".24"/></pattern>
+ <clipPath id="hc-mask"><path d="M217 51C280 48 341 80 375 130C412 183 401 244 365 301C331 353 272 376 208 372C138 370 82 334 57 281C31 228 45 166 83 113C115 73 163 54 217 51Z"/></clipPath>
+</defs>
+<rect x="8" y="0" width="444" height="428" rx="24" fill="url(#hc-dots)" opacity=".55"/>
+<circle cx="230" cy="211" r="202" fill="url(#hc-halo)"/>
+<g stroke="#9EACA9" stroke-opacity=".42" stroke-width=".75">
+ <circle cx="230" cy="211" r="187" stroke-dasharray="2 6"/>
+ <circle cx="230" cy="211" r="175"/>
+ <path d="M230 11V28M230 394V416M30 211H50M411 211H432M96 75l9 12m259 248 9 10M95 346l11-12m258-249 10-11"/>
+ <path d="M22 326h37m-37 0v-37M436 102h-37m37 0v37" stroke="#BAA174" stroke-width="1.2"/>
+</g>
+<g class="hc-cell-float" filter="url(#hc-shadow)">
+ <path d="M217 51C280 48 341 80 375 130C412 183 401 244 365 301C331 353 272 376 208 372C138 370 82 334 57 281C31 228 45 166 83 113C115 73 163 54 217 51Z" fill="url(#hc-cell)" stroke="url(#hc-membrane)" stroke-width="2.6"/>
+ <path d="M217 60C278 56 335 85 367 134C405 187 390 244 355 296C324 344 270 366 209 363C143 360 90 328 66 277C40 227 55 170 91 119C121 82 165 64 217 60Z" stroke="#C0B391" stroke-opacity=".68" stroke-width="1.3"/>
+ <g clip-path="url(#hc-mask)">
+  <g stroke="#759CC1" stroke-opacity=".20" stroke-width="1.1" stroke-linecap="round">
+   <path d="M80 130C149 102 213 105 266 120M66 158C132 142 300 160 374 203M67 219C161 245 223 303 327 328M94 310C172 307 275 285 361 252M150 81C162 139 97 247 128 344M314 89C302 166 335 237 312 345"/>
   </g>
-  <g fill="#23419E">
-    <circle cx="23" cy="60" r="2.2"/><circle cx="97" cy="60" r="2.2"/>
-    <circle cx="60" cy="23" r="2.2"/><circle cx="60" cy="97" r="2.2"/>
+  <g stroke="#85A8C2" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+   <path d="M100 164C123 143 155 152 168 131C184 111 221 112 249 126" />
+   <path d="M105 173C139 148 158 162 178 141C194 122 226 123 254 136"/>
+   <path d="M107 183C139 165 163 174 182 154C198 136 230 136 256 146"/>
+   <path d="M113 193C145 178 173 186 190 167C206 150 235 147 261 156"/>
   </g>
+  <g fill="#7397BC" opacity=".80">
+   <circle cx="104.0" cy="158.0" r="1.8"/><circle cx="110.3" cy="155.3" r="1.15"/><circle cx="116.6" cy="153.1" r="1.15"/><circle cx="122.9" cy="142.5" r="1.15"/><circle cx="129.2" cy="142.0" r="1.15"/><circle cx="135.5" cy="142.8" r="1.8"/><circle cx="141.8" cy="136.0" r="1.15"/><circle cx="148.1" cy="139.7" r="1.15"/><circle cx="154.4" cy="144.8" r="1.15"/><circle cx="160.7" cy="142.2" r="1.15"/><circle cx="167.0" cy="149.7" r="1.8"/><circle cx="173.3" cy="157.9" r="1.15"/><circle cx="179.6" cy="157.5" r="1.15"/><circle cx="185.9" cy="166.2" r="1.15"/><circle cx="192.2" cy="174.5" r="1.15"/><circle cx="198.5" cy="173.1" r="1.8"/><circle cx="204.8" cy="179.7" r="1.15"/><circle cx="211.1" cy="185.1" r="1.15"/><circle cx="217.4" cy="180.0" r="1.15"/><circle cx="223.7" cy="182.4" r="1.15"/><circle cx="230.0" cy="183.4" r="1.8"/><circle cx="236.3" cy="174.1" r="1.15"/><circle cx="242.6" cy="172.7" r="1.15"/><circle cx="248.9" cy="170.6" r="1.15"/><circle cx="255.2" cy="158.9" r="1.15"/>
+  </g>
+  <g>
+   <ellipse cx="238" cy="205" rx="69" ry="62" transform="rotate(-19 238 205)" fill="url(#hc-nucleus)" stroke="#789BBE" stroke-width="1.8"/>
+   <ellipse cx="238" cy="205" rx="63" ry="56" transform="rotate(-19 238 205)" stroke="#B6CEDD" stroke-width="1.2"/>
+   <ellipse cx="218" cy="189" rx="24" ry="22" fill="url(#hc-nucleolus)" opacity=".92" stroke="#B7B496" stroke-width="1"/>
+   <path d="M191 210c25-41 58-19 80-37m-66 63c18-23 39-6 48-30s25-21 33-13M232 249c-7-21 21-38 36-30m-76 4c-3-16 4-29 13-30" stroke="#5F84AD" stroke-opacity=".45" stroke-width="1.55" stroke-linecap="round"/>
+   <ellipse cx="219" cy="162" rx="26" ry="9" transform="rotate(-24 219 162)" fill="#FFFFFF" opacity=".38" filter="url(#hc-light)"/>
+   <circle cx="279" cy="170" r="2" fill="#B89D65"/><circle cx="298" cy="199" r="2" fill="#B89D65"/><circle cx="266" cy="254" r="2" fill="#B89D65"/><circle cx="183" cy="225" r="2" fill="#B89D65"/>
+  </g>
+  <g stroke="#B99F69" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M92 251c5-21 21-37 44-35 24 3 26 24 13 37-15 13-2 24-27 26-19 1-35-10-30-28Z" fill="#E4D3AB" fill-opacity=".24"/>
+   <path d="M104 247c13 2 6 13 16 13s4-20 15-21 1 10 10 10m-13-25c-9 8-10 15-24 14"/>
+   <path d="M301 282c14-18 42-21 49-6 7 17-5 24-19 31-13 7-36-4-30-25Z" fill="#E4D3AB" fill-opacity=".28"/>
+   <path d="M313 284c9 2 2 14 12 12s-1-18 10-20 3 12 9 11"/>
+  </g>
+  <g stroke="#719FB2" stroke-width="3.4" stroke-linecap="round" opacity=".89">
+   <path d="M122 303q23 23 64 18"/><path d="M125 294q23 21 60 17"/><path d="M129 285q22 18 55 15"/><path d="M139 279q18 12 43 12"/>
+  </g>
+  <g stroke="#91ADBB" stroke-width="1.1" fill="url(#hc-vesicle)">
+   <circle cx="155" cy="338" r="7"/><circle cx="181" cy="333" r="3.7"/><circle cx="118" cy="324" r="4.5"/><circle cx="344" cy="153" r="12"/><circle cx="328" cy="178" r="4"/><circle cx="338" cy="230" r="9"/><circle cx="310" cy="118" r="6"/><circle cx="146" cy="107" r="6"/><circle cx="90" cy="211" r="8"/><circle cx="281" cy="327" r="10"/>
+  </g>
+  <g stroke="#B5C8C8" fill="#A7BEC7" opacity=".8">
+   <circle cx="334.0" cy="211.0" r="2.1"/><circle cx="144.2" cy="284.0" r="1.25"/><circle cx="239.9" cy="93.9" r="1.25"/><circle cx="311.1" cy="311.7" r="1.25"/><circle cx="125.6" cy="193.8" r="2.1"/><circle cx="326.0" cy="153.0" r="1.25"/><circle cx="196.5" cy="324.5" r="1.25"/><circle cx="166.8" cy="98.4" r="1.25"/><circle cx="327.6" cy="244.9" r="2.1"/><circle cx="122.7" cy="252.2" r="1.25"/><circle cx="282.0" cy="104.6" r="1.25"/><circle cx="269.4" cy="332.1" r="1.25"/><circle cx="138.2" cy="161.5" r="2.1"/><circle cx="341.3" cy="187.8" r="1.25"/><circle cx="157.1" cy="307.1" r="1.25"/><circle cx="211.7" cy="85.2" r="1.25"/><circle cx="309.3" cy="274.6" r="2.1"/><circle cx="114.1" cy="215.5" r="1.25"/><circle cx="317.6" cy="128.1" r="1.25"/><circle cx="222.8" cy="337.8" r="1.25"/><circle cx="161.7" cy="135.2" r="2.1"/><circle cx="343.0" cy="225.4" r="1.25"/><circle cx="126.4" cy="278.1" r="1.25"/><circle cx="258.6" cy="87.2" r="1.25"/><circle cx="281.2" cy="296.6" r="2.1"/><circle cx="119.4" cy="178.1" r="1.25"/><circle cx="342.5" cy="161.7" r="1.25"/><circle cx="176.9" cy="328.1" r="1.25"/><circle cx="193.5" cy="118.1" r="2.1"/><circle cx="330.8" cy="261.3" r="1.25"/><circle cx="108.1" cy="241.0" r="1.25"/><circle cx="302.0" cy="104.3" r="1.25"/><circle cx="246.8" cy="308.3" r="2.1"/>
+  </g>
+  <path d="M79 159Q126 73 210 65" stroke="#FFFFFF" stroke-opacity=".83" stroke-width="4" stroke-linecap="round" filter="url(#hc-light)"/>
+ </g>
+</g>
+<g class="hc-orbit" fill="#B7A16F">
+ <circle cx="230" cy="24" r="2.8"/><circle cx="405" cy="211" r="2.5"/><circle cx="230" cy="398" r="2.4"/><circle cx="43" cy="211" r="2.4"/>
+</g>
+<g stroke="#A7ADA8" stroke-opacity=".58" stroke-width="1"><path d="M381 69h23v23M52 357H29v-23"/><path d="M381 69l-16 16M52 357l16-16"/></g>
 </svg></div>
-  </header>
-  <section class="home-sec"><div class="home-sec-head"><h2>其他复习</h2><button class="btn tiny" id="btn-export2" type="button">导出进度</button></div><div class="tool-grid"><a class="tool" href="#/c1"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg></div><div><b>章节讲义</b><span>按章节回查知识点。</span></div></a>
-      <a class="tool" href="#/quiz"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-quiz"/></svg></div><div><b>互动题库 · 错题本</b><span>364 道自测题与错题重练。</span></div></a>
-      <a class="tool" href="review-guide.html"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-quiz"/></svg></div><div><b>刷题向考点 · 机制专题</b><span>考点、机制与情境迁移题。</span></div></a>
-      <a class="tool" href="#/mock"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg></div><div><b>仿真卷 · 按题型组卷</b><span>按题型组卷、计时与自评。</span></div></a>
-      <a class="tool" href="#/eve"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bolt"/></svg></div><div><b>考前一页</b><span>易混、数字及公式速查。</span></div></a>
-      <a class="tool" href="#/ppt"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-slides"/></svg></div><div><b>课件库与页码索引</b><span>22 份课件，按页回查。</span></div></a>
-      <a class="tool" href="#/syll"><div class="tool-ic"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg></div><div><b>提纲覆盖表</b><span>64 条考纲要点对照。</span></div></a></div></section>
+</header>
+<section class="home-exams" aria-label="真题与重点问答">
+ <a class="home-exam-link" href="exam.html#2026"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span><b>2026 拔尖基地</b><small>期末真题</small></span><span class="home-arr" aria-hidden="true">↗</span></a>
+ <a class="home-exam-link" href="exam.html#papers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span><b>历年真题</b><small>往年试卷</small></span><span class="home-arr" aria-hidden="true">↗</span></a>
+ <a class="home-exam-link" href="exam.html#focus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg><span><b>重点问答</b><small>8 道核心题</small></span><span class="home-arr" aria-hidden="true">↗</span></a>
+</section>
+  <details class="home-fold home-resources"><summary><span>其他复习</span><i aria-hidden="true"></i></summary><div class="home-resource-list"><a href="#/c1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-book"/></svg><span>章节讲义</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="#/quiz"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-quiz"/></svg><span>互动题库 · 错题本</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="review-guide.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-quiz"/></svg><span>刷题向考点 · 机制专题</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="#/mock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span>仿真卷 · 按题型组卷</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="#/eve"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bolt"/></svg><span>考前一页</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="#/ppt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-slides"/></svg><span>课件库与页码索引</span><span aria-hidden="true" class="home-arr">↗</span></a><a href="#/syll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>提纲覆盖表</span><span aria-hidden="true" class="home-arr">↗</span></a></div></details>
 
-  <section class="stats-grid" id="home-stats" aria-label="复习准备度统计"></section>
+  <details class="home-fold home-progress-fold"><summary><span>复习进度与热力图</span><i aria-hidden="true"></i></summary><div class="home-progress-body"><section class="stats-grid" id="home-stats" aria-label="复习准备度统计"></section>
   <div class="col-strip" id="home-cols" aria-label="专项汇编直达"></div>
 
   <section class="home-sec" aria-labelledby="heat-h">
@@ -2115,7 +2235,14 @@ body.compare-on .page { max-width: 820px; }
   </section>
 
   
-  <footer class="foot">依据 2026–2027 复习提纲与课程课件整理；如与老师课堂讲授不一致，以课堂为准。</footer>
+  </div></details>
+  <div class="home-utility"><button class="linkbtn" id="btn-export2" type="button">导出进度</button></div>
+<footer class="foot">2026–2027 · 细胞生物学复习</footer>
+<section class="home-handoff" id="home-handoff" aria-label="下一步">
+ <span class="handoff-rule" aria-hidden="true"><i></i></span>
+ <a class="handoff-link" href="#/gloss"><span>继续复习</span><b>名词解释 <span aria-hidden="true">↓</span></b></a>
+ <span class="handoff-hint" id="home-pull-hint">继续向下滑动</span>
+</section>
 </div></template>
 <template id="tpl-search"><div class="page search-page">
   <header class="hero"><h1><span class="h1-ch">检索</span>搜索全书</h1>
@@ -12960,6 +13087,7 @@ function mount(id) {
   return view.firstElementChild;
 }
 function teardownPage() {
+  if (disposeHomePull) disposeHomePull();
   if (seenObs) { seenObs.disconnect(); seenObs = null; }
   if (seenTimer) { clearInterval(seenTimer); seenTimer = null; }
   visibleBlocks.clear();
@@ -13381,6 +13509,130 @@ function enhanceChapterQuizzes(defaultPid) {
 }
 
 /* ================= 首页考前驾驶舱 ================= */
+
+// Home-only, two-stage end-of-page gesture. A first push gives elastic feedback;
+// a distinct second push (or deliberate sustained wheel input) enters the
+// glossary through its normal route, preserving the existing resume state.
+let disposeHomePull = null;
+function bindHomePull() {
+  if (disposeHomePull) disposeHomePull();
+  const home = view.querySelector('.home');
+  const handoff = home?.querySelector('#home-handoff');
+  const hint = home?.querySelector('#home-pull-hint');
+  if (!home || !handoff || !hint) return;
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const root = document.documentElement;
+  root.classList.add('home-scroll-mode');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stage=0, started=0, lastWheel=0, total=0, wave=0, until=0;
+  let bounceTimer=0, expireTimer=0, jumpTimer=0, committed=false;
+  let touch=null;
+  const isHome=()=>home.isConnected && (location.hash===''||location.hash==='#/'||location.hash==='#');
+  const atBottom=()=> {
+    const scroller=document.scrollingElement || root;
+    return scroller.scrollHeight - (window.scrollY + window.innerHeight) <= 4;
+  };
+  const targetInView=e=> {
+    const node=e.target;
+    return node instanceof Element && (node===root||node===document.body||!!node.closest('#main'))
+      && !node.closest('input,textarea,select,[contenteditable],.modal,.viewer,.side,.bar');
+  };
+  const isModalOpen=()=>body.classList.contains('modal-open') || body.classList.contains('viewer-open') ||
+    !!document.querySelector('[aria-modal="true"]:not([hidden]),dialog[open],#scrim:not([hidden])');
+  const setPull=(y,progress)=> {
+    home.style.setProperty('--home-scroll-shift',reducedMotion?'0px':(y*.5)+'px');
+    handoff.style.setProperty('--home-pull',reducedMotion?'0px':(y*.5)+'px');
+    handoff.style.setProperty('--home-pull-progress',String(Math.max(0,Math.min(1,progress))));
+  };
+  function clearVisual() {
+    handoff.classList.remove('primed');
+    hint.textContent='继续向下滑动';
+    setPull(0,0);
+  }
+  function reset() {
+    if (committed) return;
+    stage=0;started=0;lastWheel=0;total=0;wave=0;until=0;touch=null;
+    clearTimeout(bounceTimer);clearTimeout(expireTimer);
+    clearVisual();
+  }
+  function arm(now) {
+    stage=1;started=now;total=0;wave=0;until=now+3800;
+    handoff.classList.add('primed');
+    hint.textContent='再向下滑一次';
+    clearTimeout(expireTimer);
+    expireTimer=setTimeout(()=>{if(!committed)reset()},3900);
+  }
+  function pulse(power) {
+    setPull(-Math.min(17,Math.sqrt(Math.max(0,power))*1.05),stage===2?Math.min(1,wave/80):.42);
+    clearTimeout(bounceTimer);
+    bounceTimer=setTimeout(()=>{if(!committed)setPull(0,stage===2?Math.min(1,wave/80):.42)},125);
+  }
+  function go() {
+    if(committed||!isHome()||!atBottom())return;
+    committed=true;clearTimeout(bounceTimer);clearTimeout(expireTimer);
+    hint.textContent='进入名词解释…';
+    setPull(-7,1);
+    if(!reducedMotion)home.classList.add('home-exit');
+    jumpTimer=setTimeout(()=>{
+      if(!isHome())return;
+      if(!reducedMotion){body.classList.add('home-gloss-enter');setTimeout(()=>body.classList.remove('home-gloss-enter'),650)}
+      location.hash='#/gloss';
+    },reducedMotion?0:190);
+  }
+  function onWheel(e) {
+    if(committed||!isHome()||!targetInView(e)||isModalOpen()||e.ctrlKey||e.metaKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(e.deltaY<0){reset();return;}
+    if(e.deltaY<=0||!atBottom())return;
+    const now=performance.now();
+    const dy=e.deltaMode===1?e.deltaY*18:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
+    if(!stage||now>until){reset();arm(now);}
+    else if(lastWheel&&now-lastWheel>150){stage=2;wave=0;}
+    // The first impulse never jumps alone, including a mouse wheel page-scroll.
+    total+=Math.min(dy,160);if(stage===2)wave+=Math.min(dy,160);
+    lastWheel=now;
+    if(e.cancelable)e.preventDefault();
+    pulse(stage===2?wave:total);
+    if((stage===2&&wave>=72)||(stage===1&&now-started>=680&&total>=340&&dy>=9))go();
+  }
+  function onTouchStart(e) {
+    if(committed||!isHome()||!targetInView(e)||isModalOpen()||e.touches.length!==1||!atBottom()){touch=null;return;}
+    const now=performance.now(),ready=stage!==0&&now<=until;
+    if(!ready)reset();
+    touch={y:e.touches[0].clientY,second:ready,pull:0};
+  }
+  function onTouchMove(e) {
+    if(!touch||committed||e.touches.length!==1)return;
+    const dy=touch.y-e.touches[0].clientY;
+    if(dy< -10){reset();return;}
+    if(dy<=8)return;
+    if(e.cancelable)e.preventDefault();
+    touch.pull=Math.max(touch.pull,dy);
+    if(touch.second){stage=2;wave=dy;}
+    else if(!stage)arm(performance.now());
+    pulse(dy);
+  }
+  function onTouchEnd() {
+    if(!touch)return;
+    const t=touch;touch=null;
+    if(t.second&&t.pull>=58)go();
+    else if(t.pull<28)reset();
+    else {setPull(0,.42);stage=1;wave=0;}
+  }
+  function onScroll(){if(!atBottom())reset();}
+  function onTouchCancel(){reset();}
+  window.addEventListener('wheel',onWheel,{passive:false,signal});
+  window.addEventListener('touchstart',onTouchStart,{passive:true,signal});
+  window.addEventListener('touchmove',onTouchMove,{passive:false,signal});
+  window.addEventListener('touchend',onTouchEnd,{passive:true,signal});
+  window.addEventListener('touchcancel',onTouchCancel,{passive:true,signal});
+  window.addEventListener('scroll',onScroll,{passive:true,signal});
+  disposeHomePull=()=>{
+    controller.abort();clearTimeout(bounceTimer);clearTimeout(expireTimer);clearTimeout(jumpTimer);
+    root.classList.remove('home-scroll-mode');disposeHomePull=null;
+  };
+}
+
 function renderHome() {
   currentPid = null;
   mount('home');
@@ -13388,6 +13640,7 @@ function renderHome() {
   $$('.nav-pg').forEach(n => n.classList.remove('current'));
   refreshHome();
   bindHeatInteractions();
+  bindHomePull();
   applyModes();
   window.scrollTo({ top: routeScroll.get(currentKey) || 0, behavior: 'auto' });
 }

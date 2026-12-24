@@ -52,9 +52,10 @@ a:hover{color:var(--accent)}h3{color:var(--ink)}.crumb{display:flex;gap:8px;alig
 .ch-ref{font-size:11.5px;font-weight:400;color:var(--secondary);margin-left:8px;white-space:nowrap}#practice-ratings .good{color:var(--accent);border-color:var(--rule)}#practice-ratings .again{color:var(--secondary);border-color:var(--rule)}
 @media print{html[data-theme]{color-scheme:light;--paper:#fff;--ink:#000;--secondary:#333;--rule:#ccc;--soft:#eee;--accent:#000}.crumb,.ch-ref{display:none}}
 </style>
+<script src="navigation.js"></script>
 </head>
 <body><script>try{const t=JSON.parse(localStorage.getItem("cb-site-v1")||"{}").prefs?.theme;if(["paper","day","night"].includes(t))document.documentElement.dataset.theme=t}catch(e){}</script><main>
-<header><nav class="crumb" aria-label="返回复习站"><a href="index.html#/"><span aria-hidden="true">←</span> 细胞生物学复习站</a><span class="sep">/</span><a href="exam.html">历年真题</a></nav><div class="kicker">CELL BIOLOGY · EXAM REVIEW</div><h1>细胞生物学
+<header><nav class="crumb" aria-label="返回复习站"><a data-cb-back href="index.html#/">← 返回复习站</a><span class="sep">/</span><a href="exam.html#papers">历年真题</a></nav><div class="kicker">CELL BIOLOGY · EXAM REVIEW</div><h1>细胞生物学
 ·
 刷题向考点梳理与机制专题</h1><div style="color:var(--secondary);font-size:13px">真题反查 · 变式加练 · 机制论述 · 离线阅读</div></header>
 <div class="tools"><a href="#toc">目录</a><a href="#practice">迁移训练</a><button id="find-toggle" type="button" aria-expanded="false" aria-controls="guide-find-box">查找考点</button><button type="button" id="close">收起知识点 · 自测</button><button type="button" id="open">展开知识点 · 学习</button><span class="hint">34 组考点 · 16 个机制专题 · 27 道新情境题</span><div id="guide-find-box" hidden><input id="guide-find" type="search" aria-label="查找考点或机制" placeholder="输入英文名词、题型或知识点…"><div id="guide-find-results" role="list"></div></div></div>
@@ -2133,6 +2134,26 @@ input.addEventListener('input',()=>{out.replaceChildren();const query=input.valu
 if(!results.length){out.textContent='没有匹配项，试试缩短关键词。';return;}
 for(const {t} of results){const a=document.createElement('a');a.href='#'+t.sec.id;a.textContent=t.title;a.setAttribute('role','listitem');a.addEventListener('click',()=>{box.hidden=true;toggle.setAttribute('aria-expanded','false');const d=t.sec.querySelector('.answer-more');if(d)d.open=true});out.append(a);}
 });
+})();
+</script>
+<script>
+(()=>{
+function restoreGuideAnchor(){
+ let h=location.hash;
+ if(h){
+  try{
+   const target=document.getElementById(decodeURIComponent(h.slice(1)));
+   if(target){
+    for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+   }
+  }catch(e){}
+ }
+ window.CBNav?.remember('review-guide.html'+h,'考点与机制专题');
+ window.CBNav?.syncBack();
+}
+restoreGuideAnchor();
+window.addEventListener('hashchange',restoreGuideAnchor);
 })();
 </script>
 </body></html>

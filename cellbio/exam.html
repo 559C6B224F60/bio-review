@@ -42,8 +42,14 @@ section h2{font-size:22px;margin:28px 0 10px}.group-title{font-size:17px;color:v
 #year26-jump select{padding:5px 8px;font-size:14px}
 @media(max-width:560px){#year26 .y26-card{padding:12px}#year26 .y26-stem,#year26 .y26-subquestions{font-size:15px}#year26 .y26-heading{margin-top:18px}}
 @media print{#year26 .y26-card{break-inside:avoid}}
-</style></head><body><main>
-<a class="back" href="index.html#/quiz">← 返回细胞生物学复习站</a>
+html[data-theme="day"]{--bg:#f7f9fc;--paper:#fff;--ink:#142037;--muted:#64748b;--rule:#dce3ee;--blue:#23419e;--soft:#eef3ff;--warm:#f0f4f9}
+html[data-theme="night"]{color-scheme:dark;--bg:#10131a;--paper:#171b26;--ink:#e6e9f2;--muted:#9ba8bd;--rule:#303a4d;--blue:#9bb3ff;--soft:#24344f;--warm:#202839;--green:#8be2b1;--red:#f6a2a2}
+html[data-theme="night"] button[aria-pressed=true]{background:#91a9ef;color:#10172a;border-color:#91a9ef}
+html[data-theme="night"] .choice[data-state=correct]{background:#233d33;border-color:#4aa77a;color:#b6f5d2}
+html[data-theme="night"] .choice[data-state=wrong]{background:#462831;border-color:#a55f6e;color:#ffc5cd}
+.card[id],.y26-group[id]{scroll-margin-top:75px}</style><script src="navigation.js"></script>
+</head><body><main>
+<a class="back" data-cb-back href="index.html#/">← 返回复习站</a>
 <header><div class="eyebrow">南京农业大学 · 细胞生物学期末复习</div><h1>历年真题与重点问答</h1><p class="muted">三份历年试卷 · 2026 拔尖基地回忆卷 · 八道重点简答；答题后可展开答案。<br><a href="review-guide.html">考点梳理与机制迁移训练 →</a></p></header>
 <nav aria-label="复习模式"><button id="tab-focus" aria-pressed="true">重点问答（8）</button><button id="tab-papers" aria-pressed="false">历年真题</button><button id="tab-year26" aria-pressed="false">2026 拔尖基地</button></nav>
 <div class="toolbar"><label id="paper-select-label" hidden>年度 <select id="paper-select"></select></label><button id="all-answers">展开全部答案</button><button id="hide-answers">收起全部答案</button><span class="muted" id="status" aria-live="polite"></span><label id="year26-jump" hidden><select id="year26-select" aria-label="跳至题型"><option value="">跳至题型</option><option value="y26-terms">名词解释</option><option value="y26-tf">是非题</option><option value="y26-mcq">选择题</option><option value="y26-short">简答题</option><option value="y26-analysis">分析题</option><option value="y26-extensions">拓展练习</option></select></label></div>
@@ -81,14 +87,54 @@ function setMode(m){mode=m;focus.hidden=m!=="focus";papers.hidden=m!=="papers";i
 function status(){id("status").textContent=mode==="focus"?"8 道重点问答":mode==="year26"?"":data.papers[Number(sel.value)||0]?.sections.reduce((s,g)=>s+g.items.length,0)+" 道题（含复合题）";}
 function answerBox(card,ans,opened,tag){const d=el("details");d.open=opened;d.append(el("summary",tag||"展开答案 / 解析"),el("div",ans,"answer"));card.append(d);return d}
 function renderFocus(){const host=id("focus-cards");data.focus.forEach((q,i)=>{const card=el("article",null,"card");card.id="focus-"+(i+1);card.append(el("span","重点 "+(i+1),"badge"),el("h3",q.q));const d=answerBox(card,q.a||"",true,"参考答案");if(q.tables){q.tables.forEach(t=>{const wrap=el("div",null,"scroll-table"),table=el("table"),thead=el("thead"),hr=el("tr");t.headers.forEach(x=>hr.append(el("th",x)));thead.append(hr);table.append(thead);const body=el("tbody");t.rows.forEach(r=>{const row=el("tr");r.forEach(x=>row.append(el("td",x)));body.append(row)});table.append(body);wrap.append(table);d.append(el("h4",t.title),wrap);});}if(q.source){const p=el("p",q.source,"muted links");d.append(p)}if(q.links){const p=el("div",null,"links");q.links.forEach(([label,href])=>{const a=el("a",label);a.href=href;p.append(a)});d.append(p)}host.append(card)})}
-function renderPapers(){const paper=data.papers[Number(sel.value)||0];id("paper-note").textContent=paper.note;const host=id("paper-cards");host.replaceChildren();paper.sections.forEach(group=>{host.append(el("h2",group.type,"group-title"));group.items.forEach((q,i)=>{const card=el("article",null,"card");card.append(el("h3",(i+1)+". "+q[0]));if(paper.title.startsWith('2012')&&group.type.startsWith('Essays')&&i===1){const fig=el('figure');fig.style.margin='10px 0';const img=el('img');img.src='data:image/webp;base64,'+data.figure;img.alt='原卷微管两端 A、B 的长度变化曲线图';img.width=725;img.height=396;img.style.cssText='display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px';fig.append(img,el('figcaption','原试卷插图 · 2012–2013 双语 A 卷','muted'));card.append(fig)}const isChoice=Array.isArray(q[1]);let d;if(isChoice){const opts=el("div",null,"options"),buttons=[],feedback=el("div","","correctness");const correct=String(q[2]??"").toUpperCase();const answer=correct?correct+(q[3]?" · "+q[3]:""):(q[3]||"原卷缺答案");q[1].forEach((o,j)=>{const letter=String.fromCharCode(65+j),b=el("button",letter+". "+o,"choice");b.type="button";b.addEventListener("click",()=>{buttons.forEach((x,k)=>{delete x.dataset.state;if(correct.includes(String.fromCharCode(65+k)))x.dataset.state="correct"});if(!correct.includes(letter))b.dataset.state="wrong";feedback.textContent=correct?(correct.length===1?(correct===letter?"答对了":"参考答案："+correct):"参考答案："+correct):"请查看原卷说明。";d.open=true;});buttons.push(b);opts.append(b)});card.append(opts,feedback);d=answerBox(card,answer,false);}
+function renderPapers(){const paper=data.papers[Number(sel.value)||0];id("paper-note").textContent=paper.note;const host=id("paper-cards");host.replaceChildren();paper.sections.forEach((group,gi)=>{host.append(el("h2",group.type,"group-title"));group.items.forEach((q,i)=>{const card=el("article",null,"card");card.id="paper-"+paper.title.slice(0,4)+"-"+(gi+1)+"-"+(i+1);card.append(el("h3",(i+1)+". "+q[0]));if(paper.title.startsWith('2012')&&group.type.startsWith('Essays')&&i===1){const fig=el('figure');fig.style.margin='10px 0';const img=el('img');img.src='data:image/webp;base64,'+data.figure;img.alt='原卷微管两端 A、B 的长度变化曲线图';img.width=725;img.height=396;img.style.cssText='display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:8px';fig.append(img,el('figcaption','原试卷插图 · 2012–2013 双语 A 卷','muted'));card.append(fig)}const isChoice=Array.isArray(q[1]);let d;if(isChoice){const opts=el("div",null,"options"),buttons=[],feedback=el("div","","correctness");const correct=String(q[2]??"").toUpperCase();const answer=correct?correct+(q[3]?" · "+q[3]:""):(q[3]||"原卷缺答案");q[1].forEach((o,j)=>{const letter=String.fromCharCode(65+j),b=el("button",letter+". "+o,"choice");b.type="button";b.addEventListener("click",()=>{buttons.forEach((x,k)=>{delete x.dataset.state;if(correct.includes(String.fromCharCode(65+k)))x.dataset.state="correct"});if(!correct.includes(letter))b.dataset.state="wrong";feedback.textContent=correct?(correct.length===1?(correct===letter?"答对了":"参考答案："+correct):"参考答案："+correct):"请查看原卷说明。";d.open=true;});buttons.push(b);opts.append(b)});card.append(opts,feedback);d=answerBox(card,answer,false);}
 else {d=answerBox(card,String(q[1]??"原卷缺失"),false);}host.append(card);});});status();}
 data.papers.forEach((p,i)=>{const o=el("option",p.title);o.value=String(i);sel.append(o)});
-id("tab-focus").onclick=()=>{setMode("focus");history.replaceState(null,'',location.pathname+'#focus')};id("tab-papers").onclick=()=>{setMode("papers");history.replaceState(null,'',location.pathname+'#papers')};id("tab-year26").onclick=()=>{setMode("year26");history.replaceState(null,'',location.pathname+'#2026')};sel.onchange=renderPapers;
+function tabHash(h){
+  if(location.hash!==h)history.pushState(history.state,'',h);
+  applyHash(true);
+}
+id("tab-focus").onclick=()=>tabHash("#focus");
+id("tab-papers").onclick=()=>tabHash("#papers-"+data.papers[Number(sel.value)||0].title.slice(0,4));
+id("tab-year26").onclick=()=>tabHash("#2026");
+sel.onchange=()=>{renderPapers();tabHash("#papers-"+data.papers[Number(sel.value)||0].title.slice(0,4))};
 id("all-answers").onclick=()=>document.querySelectorAll((mode==="focus"?"#focus":mode==="year26"?"#year26 .y26-card":"#papers")+" details").forEach(d=>d.open=true);
 id("hide-answers").onclick=()=>document.querySelectorAll((mode==="focus"?"#focus":mode==="year26"?"#year26 .y26-card":"#papers")+" details").forEach(d=>d.open=false);
 document.querySelectorAll("#year26 .y26-opts").forEach(group=>{const choices=[...group.querySelectorAll("button")],feedback=group.querySelector(".correctness"),correct=Number(group.dataset.correct);choices.forEach((button,i)=>button.addEventListener("click",()=>{choices.forEach((b,j)=>{delete b.dataset.state;if(j===correct)b.dataset.state="correct"});if(i!==correct)button.dataset.state="wrong";feedback.textContent=i===correct?"答对了":"参考答案："+choices[correct].textContent;group.closest("article").querySelector("details").open=true;}));});
 id("year26-select").onchange=()=>{const target=id("year26-select").value;if(target){location.hash=target;id("year26-select").value="";}};
-function applyHash(){const h=location.hash;if(h==="#2026"||h.startsWith("#y26-")){setMode("year26");if(h==="#y26-extensions"||h.startsWith("#y26-extra-"))id("y26-extensions").open=true;if(h.startsWith("#y26-"))requestAnimationFrame(()=>id(h.slice(1))?.scrollIntoView());}else if(h==="#papers"){setMode("papers");}else{setMode("focus");if(h.startsWith("#focus-"))requestAnimationFrame(()=>id(h.slice(1))?.scrollIntoView());}}
-renderFocus();renderPapers();applyHash();window.addEventListener("hashchange",applyHash);
+// Each recalled-year card also has a stable return anchor.
+document.querySelectorAll('#year26 .y26-group').forEach(group=>{
+  group.querySelectorAll(':scope > .y26-card').forEach((card,i)=>card.id=group.id+'-'+(i+1));
+});
+let appliedHash=null;
+function applyHash(toTop=false){
+  const h=location.hash||"#focus";
+  if(!toTop&&appliedHash===h)return;
+  appliedHash=h;
+  let target=null;
+  if(h==="#2026"||h.startsWith("#y26-")){
+    setMode("year26");
+    if(h==="#y26-extensions"||h.startsWith("#y26-extra-"))id("y26-extensions").open=true;
+    if(h.startsWith("#y26-"))target=id(h.slice(1));
+  }else if(h==="#papers"||h.startsWith("#papers-")||h.startsWith("#paper-")){
+    const year=h.match(/^#papers?-(20\d{2})/)?.[1];
+    if(year){
+      const idx=data.papers.findIndex(p=>p.title.startsWith(year));
+      if(idx>=0&&String(idx)!==sel.value){sel.value=String(idx);renderPapers();}
+    }
+    setMode("papers");
+    if(h.startsWith("#paper-"))target=id(h.slice(1));
+  }else{
+    setMode("focus");
+    if(h.startsWith("#focus-"))target=id(h.slice(1));
+  }
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  else if(toTop)window.scrollTo({top:0,behavior:'instant'});
+  window.CBNav?.remember("exam.html"+h,mode==="year26"?"2026 拔尖基地真题":mode==="papers"?"历年真题 · "+data.papers[Number(sel.value)||0].title:"重点问答");
+  window.CBNav?.syncBack();
+}
+renderFocus();renderPapers();applyHash();
+window.addEventListener("hashchange",()=>applyHash());
+window.addEventListener("popstate",()=>applyHash());
+
 </script></body></html>

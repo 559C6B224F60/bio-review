@@ -1902,7 +1902,11 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
 }
 @media(max-width:460px){.bar .theme-cycle span{display:none}.bar .theme-cycle{min-width:32px}.gloss-page .g-current-chapter{display:none}.gloss-page .gloss-pop-btn{padding:4px 6px}.gloss-page .gloss-sticky .gsearch input{font-size:12px}.gloss-page .gloss-sticky .gsearch input::placeholder{font-size:12px}}
 @media print{.bar .theme-cycle,.gloss-sticky,.gloss-pop,.original-pop{display:none!important}}
+/* A small contextual return, only when a sibling study page opened this view. */
+.cb-context-back{white-space:nowrap;flex-shrink:0;color:var(--cbb);font-size:12.5px;text-decoration:none}
+@media(max-width:620px){.bar .cb-context-back{max-width:86px;overflow:hidden;text-overflow:ellipsis;padding:5px 6px;font-size:11px}}
 </style>
+<script src="navigation.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -2027,6 +2031,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <svg class="ic-brand-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-brand"/></svg>
     <span>细胞生物复习站</span>
   </a>
+  <a class="btn cb-context-back" id="cb-context-back" data-cb-back data-context-only href="index.html#/" hidden aria-label="返回来源">← 返回</a>
   <div class="searchbox" role="search">
     <svg class="ic search-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"/></svg>
     <input id="q" type="search" placeholder="搜索全书：GPCR、钠钾泵、凋亡…" aria-label="搜索全书" autocomplete="off">
@@ -13111,7 +13116,13 @@ function route() {
   const r = parseHash();
   if (glossResumeReady) saveGlossResume();
   if (r.type === 'ppt') { openViewerRoute(r); return; }
-  closeViewer(true);
+  const returningFromViewer = !$('#viewer').hidden;
+  closeViewer();
+  // Browser Back or the close button returns to the already-mounted origin.
+  // Do not redraw it: that would lose open answers, filters and exact scroll.
+  if(returningFromViewer && (location.hash||'#/')===currentKey && view.firstElementChild){
+    lastNonPpt=currentKey;updateScrollChrome();syncContextTools();window.CBNav?.syncBack();return;
+  }
   // 从原页返回时保留已展开的问题、检索范围与阅读位置。
   if (location.hash === currentKey && view.querySelector('.ppt-notes[open]')) return;
   if (r.type !== 'quiz') quizState.mode = 'browse';
@@ -13151,6 +13162,14 @@ function route() {
   updateProgress();
   updateScrollChrome();
   syncContextTools();
+  window.CBNav?.syncBack();
+  if(r.type==='page'&&currentPid&&store.last){
+    window.CBNav?.remember('index.html'+store.last.hash,store.last.title);
+  }else if(r.type==='gloss'){
+    window.CBNav?.remember('index.html#/gloss','名词解释');
+  }else if(['quiz','drill','mock','eve','col','syll','pptlib','pptdeck'].includes(r.type)){
+    window.CBNav?.remember('index.html'+key,document.querySelector('#view h1')?.textContent.trim()||document.title);
+  }
 }
 
 function mount(id) {
@@ -13724,11 +13743,16 @@ function renderHome() {
 function refreshHome() {
   const cont = $('#continue');
   if (cont) {
-    const last = store.last;
-    if (last && isSafeHash(last.hash) && last.hash !== '#/' && pageMap.has((last.hash.match(/^#\/([^/]+)/) || [])[1])) {
-      cont.hidden = false;
-      cont.innerHTML = `<span>继续上次进度：<strong>${esc(last.title || last.hash)}</strong></span><a href="${esc(last.hash)}">立即回到该处 →</a>`;
-    } else cont.hidden = true;
+    const legacy = store.last;
+    const legacyRef = legacy && isSafeHash(legacy.hash) && pageMap.has((legacy.hash.match(/^#\/([^/]+)/) || [])[1]) ? {ref:'index.html'+legacy.hash,title:legacy.title||legacy.hash,ts:legacy.ts||0} : null;
+    const latest=window.CBNav?.last();
+    const last=latest && (!legacyRef || latest.ts>=legacyRef.ts) ? latest : legacyRef;
+    const ref=(last && window.CBNav?.safe(last.ref))||legacyRef?.ref;
+    if(ref){
+      cont.hidden=false;
+      const href=ref.startsWith('index.html#')?ref.slice('index.html'.length):ref;
+      cont.innerHTML = `<span>继续上次进度：<strong>${esc(last.title||ref)}</strong></span><a href="${esc(href)}">← 立即回到该处</a>`;
+    }else cont.hidden=true;
   }
 
   const st = $('#home-stats');
@@ -14315,17 +14339,49 @@ function ensureRefTip() {
   return tip;
 }
 
-function syncHash(h) { try { history.replaceState(null, '', h); } catch (e) {} }
+function syncHash(h) { try { history.replaceState(history.state, '', h); } catch (e) {} }
+let viewerExternalBack = null, viewerExiting = false;
 function goViewer(deck, page) {
-  saveGlossResume();
-  viewerReturn = lastNonPpt || '#/';
-  syncHash(`#/ppt/${deck}/${page}`);
-  openViewer(deck, page);
+  if(!deckMap.has(deck)){toast('找不到这份课件');return;}
+  const hidden=$('#viewer').hidden;
+  if(hidden){
+    saveGlossResume();
+    viewerReturn = currentKey || lastNonPpt || '#/';
+    viewerExternalBack=null;
+    try {history.pushState({...history.state,cbPptFrom:viewerReturn},'',`#/ppt/${deck}/${page}`);}
+    catch(e){location.hash=`#/ppt/${deck}/${page}`;return;}
+  }else syncHash(`#/ppt/${deck}/${page}`);
+  openViewer(deck,page);
 }
 function openViewerRoute(r) {
-  if (!view.firstElementChild) renderHome();
-  viewerReturn = lastNonPpt || '#/';
+  const direct=!view.firstElementChild;
+  const stateReturn=history.state?.cbPptFrom;
+  if (direct) renderHome();
+  viewerReturn = typeof stateReturn==='string'&&stateReturn.startsWith('#/') ? stateReturn :
+    direct ? '#/ppt/'+r.deck : (lastNonPpt || '#/');
+  viewerExternalBack=direct&&!stateReturn ? window.CBNav?.backRef()||null : null;
+  if(!deckMap.has(r.deck)){
+    closeViewer();syncHash('#/ppt');route();return;
+  }
   openViewer(r.deck, r.page);
+}
+function exitViewer(){
+  if($('#viewer').hidden||viewerExiting)return;
+  viewerExiting=true;
+  if(viewerExternalBack){
+    const ref=viewerExternalBack;viewerExternalBack=null;closeViewer();location.assign(ref);return;
+  }
+  if(history.state?.cbPptFrom){
+    // The viewer added exactly one history entry; flipping slides replaces it.
+    // Let route() close the overlay and preserve the mounted source.
+    history.back();return;
+  }
+  const dest=viewerReturn||'#/ppt';
+  try{
+    const state={...history.state};delete state.cbPptFrom;
+    history.replaceState(state,'',dest);
+    route();
+  }catch(e){location.hash=dest;}
 }
 let viewerDeck = null, viewerPage = 1, viewerReturn = '#/', lastViewerFocus = null;
 function trapFocus(dlg, e) {
@@ -14341,6 +14397,7 @@ function trapFocus(dlg, e) {
   }
 }
 function openViewer(deck, page) {
+  viewerExiting=false;
   const d = deckMap.get(deck);
   if (!d) { toast('找不到这份课件'); return; }
   buildPageIndex();
@@ -14411,19 +14468,24 @@ function closeViewer() {
   const v = $('#viewer');
   if (!v || v.hidden) return;
   v.hidden = true;
+  viewerExiting=false;
   body.classList.remove('vopen');
   const img = $('#v-img');
   if (img) img.removeAttribute('src');
   if (lastViewerFocus && typeof lastViewerFocus.focus === 'function' && lastViewerFocus.isConnected) {
-    lastViewerFocus.focus();
+    lastViewerFocus.focus({preventScroll:true});
   }
   lastViewerFocus = null;
 }
 function bindViewer() {
-  $('#v-close').addEventListener('click', () => {
-    closeViewer();
-    if (location.hash.startsWith('#/ppt/')) location.hash = viewerReturn || '#/';
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    const a=e.target.closest('a[href^="#/ppt/"]');
+    const m=a?.getAttribute('href')?.match(/^#\/ppt\/([^/]+)\/(\d+)$/);
+    if(!m)return;
+    e.preventDefault();goViewer(decodeURIComponent(m[1]),Number(m[2]));
   });
+  $('#v-close').addEventListener('click', exitViewer);
   $('#v-prev').addEventListener('click', () => { viewerPage--; drawViewer(); });
   $('#v-next').addEventListener('click', () => { viewerPage++; drawViewer(); });
   $('#v-page').addEventListener('change', e => {
@@ -14445,7 +14507,7 @@ function bindViewer() {
   document.addEventListener('keydown', e => {
     if ($('#viewer').hidden) return;
     if (e.key === 'Tab') { trapFocus($('#viewer'), e); return; }
-    if (e.key === 'Escape') { closeViewer(); if (location.hash.startsWith('#/ppt/')) location.hash = viewerReturn || '#/'; }
+    if (e.key === 'Escape') { e.preventDefault(); exitViewer(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); viewerPage--; drawViewer(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); viewerPage++; drawViewer(); }
   });

@@ -5,7 +5,7 @@
   const pages = new Set(['index.html','exam.html','review-guide.html']);
   const page = location.pathname.endsWith('/') ? 'index.html' : location.pathname.split('/').pop();
   const defaults = {'index.html':'#/','exam.html':'#focus','review-guide.html':''};
-  const KEY='cellbio-nav-last-v1';
+  const KEY='cellbio-nav-last-v1', REV='20261224-3';
   function safe(raw) {
     if(typeof raw!=='string'||raw.length>800||/[\x00-\x20\\]/.test(raw))return null;
     const m=raw.match(/^(index\.html|exam\.html|review-guide\.html)(#[^#]*)?$/);
@@ -42,6 +42,7 @@
     const ref=backRef();
     if(!ref)return null;
     const url=new URL(ref,location.href), rest=trail();
+    url.searchParams.set('navrev',REV);
     while(rest.length&&rest[0].split('#')[0]===ref.split('#')[0])rest.shift();
     if(rest.length){url.searchParams.set('return',rest[0]);if(rest.length>1)url.searchParams.set('trail',JSON.stringify(rest.slice(1)));}
     return url.href;
@@ -74,6 +75,7 @@
     const t=safe(ref),f=safe(from);
     if(!t)return null;
     const url=new URL(t,location.href);
+    url.searchParams.set('navrev',REV);
     if(f&&f.split('#')[0]!==t.split('#')[0]){
       url.searchParams.set('return',f);
       const previous=[backRef(),...trail()].filter(Boolean).slice(0,4);
@@ -99,7 +101,7 @@
     for(const a of document.querySelectorAll('[data-cb-back]')){
       const fallback='index.html#/';
       if(a.hasAttribute('data-context-only')&&!ref){a.hidden=true;continue;}
-      a.hidden=false;a.href=ref?(backUrl()||ref):fallback;
+      a.hidden=false;a.href=ref?(backUrl()||ref):(to(fallback,null)||fallback);
       a.textContent='← 返回'+name(ref||fallback);
       a.title='返回'+name(ref||fallback);
     }

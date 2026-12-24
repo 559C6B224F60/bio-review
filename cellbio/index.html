@@ -1842,6 +1842,66 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
 @media print{.home .home-hero-art,.home .home-handoff,.home .home-utility{display:none!important}.home .home-editorial{box-shadow:none}}
 
 .page.home{min-height:calc(100vh - var(--bar-h) + 24px);min-height:calc(100dvh - var(--bar-h) + 24px);display:flex;flex-direction:column}.page.home>.home-editorial,.page.home>.home-exams,.page.home>.home-fold,.page.home>.home-handoff{flex-shrink:0}.page.home>.foot{margin-top:auto;padding-top:30px}
+
+/* Contextual controls: one theme switch, compact glossary controls, unencumbered content. */
+.bar .theme-cycle{flex:0 0 auto;gap:5px;white-space:nowrap;font-size:12.5px;color:var(--ink-2);min-width:36px;height:34px}
+.bar .theme-cycle .ic{color:var(--cbb)}
+.bar .source-control{display:inline-flex;position:relative;flex-shrink:0;max-width:100%}
+.bar .original-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:96;width:min(310px,calc(100vw - 26px));padding:6px;border:1px solid var(--rule);background:var(--surface);border-radius:9px;box-shadow:var(--shadow-md)}
+.bar .original-pop a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 9px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:13px}
+.bar .original-pop a:hover,.bar .original-pop a:focus-visible{color:var(--cbb);background:var(--cbb-bg)}
+.bar .original-pop a span{font-size:11px;white-space:nowrap;color:var(--ink-3)}
+.page.gloss-page{max-width:1100px;padding:24px clamp(16px,3.2vw,42px) 94px}
+.gloss-page .hero{padding:4px 0 10px;border:0}
+.gloss-page .hero h1{font:750 31px/1.3 var(--serif);margin:0;letter-spacing:0}
+.gloss-page .hero .sub{font-size:13px;margin:4px 0 0;color:var(--ink-3)}
+.gloss-page .tabs{margin-top:3px;gap:5px}
+.gloss-page .tab{font-size:13px;padding:7px 12px}
+.gloss-page .gloss-sticky{display:block;position:sticky;top:var(--bar-h);z-index:35;padding:7px 0 5px;margin:4px 0 0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:var(--bar-bg);backdrop-filter:blur(14px) saturate(1.12);box-shadow:none}
+.gloss-page .gloss-controls{display:flex;align-items:center;gap:7px;position:relative;min-width:0}
+.gloss-page .gloss-sticky .gsearch{display:flex;align-items:center;position:relative;flex:1 1 0;min-width:80px}
+.gloss-page .gloss-sticky .gsearch>.ic{position:absolute;left:8px;width:15px;height:15px;color:var(--ink-3);pointer-events:none}
+.gloss-page .gloss-sticky .gsearch input{height:32px;font-size:13px;padding:4px 9px 4px 28px;border-radius:7px;background:var(--surface)}
+.gloss-page .gloss-pop-btn{font-size:12px;height:32px;padding:4px 9px;gap:4px;white-space:nowrap;color:var(--ink-2);background:var(--surface);border-color:var(--rule)}
+.gloss-page .gloss-pop-btn.filter-active,.gloss-page .gloss-pop-btn[aria-expanded="true"]{color:var(--cbb);background:var(--cbb-bg)}
+.gloss-page .g-current-chapter{max-width:36px;font-size:11px;color:var(--cbb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gloss-page .gloss-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:44;display:block;width:min(310px,100%);max-height:min(58vh,460px);overflow:auto;padding:9px 10px;background:var(--surface);border:1px solid var(--rule);border-radius:11px;box-shadow:var(--shadow-md);overscroll-behavior:contain}
+.gloss-page .gtoc.gloss-pop{font-size:13px;max-height:min(60vh,470px);padding:7px 8px;display:block;border:1px solid var(--rule);padding-right:8px}
+.gloss-page .gtoc.gloss-pop h4{font-size:11px;font-weight:600;margin:8px 5px 4px;color:var(--ink-3)}
+.gloss-page .gtoc.gloss-pop a{border:0;padding:7px 8px;display:flex;font-size:12.5px;line-height:1.5}
+.gloss-page .gloss-filter-pop{width:min(380px,100%);padding:12px}
+.gloss-page .gloss-filter-pop .grp{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.gloss-page .gloss-filter-pop .seg button{padding:6px 8px}
+.gloss-page .gloss-filter-pop .chk{margin-top:3px}
+.gloss-page .gloss-filter-pop select{max-width:100%;min-width:120px}
+.gloss-page .gloss-filter-foot{border-top:1px solid var(--rule);margin-top:11px;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gloss-page .gloss-filter-foot .gcount{margin:0;font-size:11.5px}
+.gloss-page .gloss-mode-pop{width:min(245px,100%);padding:9px}
+.gloss-page .gloss-mode-pop .grp{display:block;color:var(--ink-3);font-size:11px}
+.gloss-page .gloss-mode-pop .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px}
+.gloss-page .gloss-mode-pop .seg button{padding:8px 4px;white-space:nowrap}
+.gloss-page .gloss-reading-progress{position:relative;top:auto;z-index:auto;gap:9px;padding:4px 0 0;margin:0;background:transparent;line-height:1.15}
+.gloss-page .gloss-reading-progress .track{height:2px;opacity:.7}
+.gloss-page .gloss-reading-progress .pos{font-size:10.5px;white-space:nowrap}
+.gloss-page .gloss-layout{display:block;width:100%;min-width:0}
+.gloss-page .gloss-read-col{min-width:0}
+.gloss-page .gterm{padding:14px 17px;margin-bottom:10px}
+.gloss-page .gterm .def{line-height:1.78}
+.gloss-page .sec-h{margin:16px 0 4px;padding-top:9px}
+.gloss-page .sec-src{font-size:12px;margin-bottom:7px;color:var(--ink-3)}
+@media(max-width:780px){
+ .bar .theme-cycle{height:32px;padding:5px 7px}
+ .bar .tools .source-control,.bar .tools .source-control>button{width:100%}
+ .bar .original-pop{top:calc(100% + 5px);right:0}
+ .page.gloss-page{padding:17px 13px 64px}
+ .gloss-page .hero h1{font-size:26px}
+ .gloss-page .gloss-controls{gap:5px}
+ .gloss-page .gloss-pop-btn{padding:4px 6px;font-size:11.5px}
+ .gloss-page .g-current-chapter{max-width:24px}
+ .gloss-page .gterm{padding:12px}
+}
+@media(max-width:460px){.bar .theme-cycle span{display:none}.bar .theme-cycle{min-width:32px}.gloss-page .g-current-chapter{display:none}.gloss-page .gloss-pop-btn{padding:4px 6px}.gloss-page .gloss-sticky .gsearch input{font-size:12px}.gloss-page .gloss-sticky .gsearch input::placeholder{font-size:12px}}
+@media print{.bar .theme-cycle,.gloss-sticky,.gloss-pop,.original-pop{display:none!important}}
 </style>
 </head>
 <body>
@@ -1976,27 +2036,27 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <kbd class="q-kbd" aria-hidden="true">⌘K</kbd>
     <div class="q-drop" id="q-drop" hidden></div>
   </div>
+  <button class="btn theme-cycle" id="theme-cycle" type="button" title="当前：暖纸，点击切换主题" aria-label="当前主题：暖纸；点击切换"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span>暖纸</span></button>
   <button class="btn more" id="btn-more" type="button" aria-expanded="false" aria-controls="tools">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-more"/></svg><span>工具</span>
   </button>
   <div class="tools" id="tools" role="toolbar" aria-label="复习工具">
-    <button class="btn" id="btn-compare" type="button" aria-pressed="false" title="对照课件（宽屏）">
+    <div id="compare-control" class="source-control" hidden><button class="btn" id="btn-compare" type="button" aria-pressed="false" title="对照课件（宽屏）">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-slides"/></svg><span>对照课件</span>
-    </button>
-    <button class="btn" id="btn-recite" type="button" aria-pressed="false" title="遮住加粗重点词主动回忆 (R)">
+    </button><div class="original-pop" id="gloss-source-pop" hidden aria-label="原始资料">
+  <a href="references/细胞生物学名词解释（2026）.docx" target="_blank" rel="noopener">细胞生物学名词解释（2026） <span>DOCX ↗</span></a>
+  <a href="references/细胞生物学复习（学生总结版）.docx" target="_blank" rel="noopener">细胞生物学复习（学生总结版） <span>DOCX ↗</span></a>
+</div></div>
+    <button class="btn" id="btn-recite" type="button" hidden aria-pressed="false" title="遮住加粗重点词主动回忆 (R)">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-eye-off"/></svg><span>遮住重点词</span>
     </button>
-    <button class="btn" id="btn-only3" type="button" aria-pressed="false" title="只看 ★★★ 必考核心块">
+    <button class="btn" id="btn-only3" type="button" hidden aria-pressed="false" title="只看 ★★★ 必考核心块">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg><span>只看★★★</span>
     </button>
-    <button class="btn" id="btn-answers" type="button" aria-pressed="false">
+    <button class="btn" id="btn-answers" type="button" hidden aria-pressed="false">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>展开答案</span>
     </button>
-    <div class="theme-seg" id="theme-seg" role="group" aria-label="阅读主题">
-      <button type="button" data-theme="paper" aria-pressed="true" title="暖纸典藏"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paper"/></svg><span>暖纸</span></button>
-      <button type="button" data-theme="day" aria-pressed="false" title="清朗实验"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"/></svg><span>清朗</span></button>
-      <button type="button" data-theme="night" aria-pressed="false" title="深夜护眼"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"/></svg><span>深夜</span></button>
-    </div>
+    
     <button class="btn icon-only" id="btn-kbd" type="button" title="快捷键 (?)" aria-label="查看键盘快捷键">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-kbd"/></svg>
     </button>
@@ -2265,8 +2325,7 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
   <div id="qz-main"></div>
 </div></template>
 <template id="tpl-gloss"><div class="page gloss-page">
-  <header class="hero"><p class="kicker">细胞生物学 · 名词解释 30 分 · 英文出题</p><h1><span class="h1-ch">英中对照</span>名词精编</h1>
-  <p class="sub">119 条，按章节与星级整理；英文题面在前，中文术语与考试给分点在后。　<a href="#/drill">去练“英→中”默写 →</a></p></header>
+  <header class="hero"><h1>名词解释</h1><p class="sub">英文优先 · 119 条</p></header>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="list" aria-selected="true">名词</button>
     <button class="tab" role="tab" data-tab="cmp" aria-selected="false">易混对比</button>
@@ -2274,17 +2333,24 @@ html[data-theme="night"] .home .home-primary-arrow{color:#334c79}
     <button class="tab" role="tab" data-tab="help" aria-selected="false">怎么用</button>
   </nav>
   <div class="gloss-view" data-view="list">
-    <div class="gloss-bar">
-      <label class="gsearch"><input id="g-q" type="search" placeholder="搜中文、英文或解释里的词，如 GPCR、钠钾泵、凋亡" aria-label="搜索名词"></label>
-      <div class="grp">范围<div class="seg" id="g-scope"><button data-v="A" aria-pressed="true">考试范围</button><button data-v="all" aria-pressed="false">全部</button><button data-v="B" aria-pressed="false">课外</button></div></div>
-      <div class="grp">星级<div class="seg" id="g-star"><button data-v="0" aria-pressed="true">全部</button><button data-v="2" aria-pressed="false">★★ 以上</button><button data-v="3" aria-pressed="false">★★★</button></div></div>
-      <select id="g-sec" aria-label="章节"></select>
-      <label class="chk"><input type="checkbox" id="g-todo"> 只看没掌握的</label>
-      <div class="grp">模式<div class="seg" id="g-mode"><button data-v="read" aria-pressed="true">浏览</button><button data-v="hide" aria-pressed="false">遮中文与解释</button><button data-v="cloze" aria-pressed="false">挖空</button><button data-v="card" aria-pressed="false">卡片</button></div></div>
-      <button class="linkbtn" id="g-clear" type="button">清除掌握标记</button>
+    <div class="gloss-bar gloss-sticky" id="gloss-sticky">
+      <div class="gloss-controls">
+        <label class="gsearch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"/></svg><input id="g-q" type="search" placeholder="搜索名词" aria-label="搜索名词"></label>
+        <button class="btn gloss-pop-btn" type="button" id="g-dir-toggle" data-gpop="g-toc" aria-expanded="false" aria-controls="g-toc">目录 <span id="g-current-chapter" class="g-current-chapter"></span></button>
+        <button class="btn gloss-pop-btn" type="button" id="g-filter-toggle" data-gpop="g-filter-pop" aria-expanded="false" aria-controls="g-filter-pop">筛选</button>
+        <button class="btn gloss-pop-btn" type="button" id="g-mode-toggle" data-gpop="g-mode-pop" aria-expanded="false" aria-controls="g-mode-pop" aria-label="复习模式">浏览</button>
+        <nav class="gtoc gloss-pop" id="g-toc" aria-label="名词章节目录" hidden></nav>
+        <div class="gloss-pop gloss-filter-pop" id="g-filter-pop" hidden>
+          <div class="grp">范围<div class="seg" id="g-scope"><button data-v="A" aria-pressed="true">考试范围</button><button data-v="all" aria-pressed="false">全部</button><button data-v="B" aria-pressed="false">课外</button></div></div><div class="grp">星级<div class="seg" id="g-star"><button data-v="0" aria-pressed="true">全部</button><button data-v="2" aria-pressed="false">★★ 以上</button><button data-v="3" aria-pressed="false">★★★</button></div></div>
+          <label class="grp">按章节筛选<select id="g-sec" aria-label="章节"></select></label>
+          <label class="chk"><input type="checkbox" id="g-todo">只看未掌握</label>
+          <div class="gloss-filter-foot"><span class="gcount" id="g-count"></span><button class="linkbtn" id="g-clear" type="button">清除掌握标记</button></div>
+        </div>
+        <div class="gloss-pop gloss-mode-pop" id="g-mode-pop" hidden><div class="grp">模式<div class="seg" id="g-mode"><button data-v="read" aria-pressed="true">浏览</button><button data-v="hide" aria-pressed="false">遮答</button><button data-v="cloze" aria-pressed="false">挖空</button><button data-v="card" aria-pressed="false">卡片</button></div></div></div>
+      </div>
+      <div class="gloss-reading-progress" id="g-reading-progress"><div class="track" id="g-reading-track" role="progressbar" aria-label="当前筛选下的名词阅读位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="pos" id="g-reading-pos">0 / 0 · 0%</span></div>
     </div>
-    <p class="gcount" id="g-count"></p>
-    <div class="gloss-layout" id="g-layout"><nav class="gtoc" id="g-toc" aria-label="章节"></nav><div class="gloss-read-col"><div class="gloss-reading-progress" id="g-reading-progress"><span class="caption">阅读位置</span><div class="track" id="g-reading-track" role="progressbar" aria-label="当前筛选下的名词阅读位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="pos" id="g-reading-pos">0 / 0 · 0%</span></div><div id="g-list"></div></div></div>
+    <div class="gloss-layout" id="g-layout"><div class="gloss-read-col"><div id="g-list"></div></div></div>
     <div id="g-deck" hidden></div>
   </div>
   <div class="gloss-view" data-view="cmp" hidden><table>
@@ -12684,18 +12750,26 @@ try {
 } catch (e) { glossMarks = {}; }
 const saveGloss = () => { try { localStorage.setItem(GKEY, JSON.stringify(glossMarks)); } catch (e) {} };
 
+const THEME_STATES = ['paper', 'day', 'night'];
+const THEME_UI = { paper:['暖纸','ic-paper'], day:['清朗','ic-sun'], night:['深夜','ic-moon'] };
 function applyTheme(t) {
-  const valid = ['paper', 'day', 'night'].includes(t) ? t : 'paper';
+  const valid = THEME_STATES.includes(t) ? t : 'paper';
   store.prefs.theme = valid;
   document.documentElement.setAttribute('data-theme', valid);
-  $$('#theme-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === valid)));
+  const btn = $('#theme-cycle');
+  if(btn){
+    const [label,icon]=THEME_UI[valid], next=THEME_UI[THEME_STATES[(THEME_STATES.indexOf(valid)+1)%THEME_STATES.length]][0];
+    btn.dataset.theme=valid;
+    btn.querySelector('span').textContent=label;
+    btn.querySelector('use').setAttribute('href','#'+icon);
+    btn.title='当前：'+label+'，点击切换至'+next;
+    btn.setAttribute('aria-label','当前主题：'+label+'；切换至'+next);
+  }
 }
 function bindTheme() {
   applyTheme(store.prefs.theme);
-  $('#theme-seg')?.addEventListener('click', e => {
-    const b = e.target.closest('button[data-theme]');
-    if (!b) return;
-    applyTheme(b.dataset.theme);
+  $('#theme-cycle')?.addEventListener('click', () => {
+    applyTheme(THEME_STATES[(THEME_STATES.indexOf(store.prefs.theme)+1)%THEME_STATES.length]);
     saveStore();
   });
 }
@@ -13076,6 +13150,7 @@ function route() {
   }
   updateProgress();
   updateScrollChrome();
+  syncContextTools();
 }
 
 function mount(id) {
@@ -13088,6 +13163,7 @@ function mount(id) {
 }
 function teardownPage() {
   if (disposeHomePull) disposeHomePull();
+  closeGlossSources();
   if (seenObs) { seenObs.disconnect(); seenObs = null; }
   if (seenTimer) { clearInterval(seenTimer); seenTimer = null; }
   visibleBlocks.clear();
@@ -13989,8 +14065,78 @@ function setRecite(on) {
   syncReciteFocusables();
   updateStatus();
 }
+function isGlossPage(){return !!$('.gloss-page',view);}
+function isGlossList(){return isGlossPage() && !$('[data-view="list"]',view)?.hidden;}
+function closeGlossPopovers(){
+  $$('.gloss-pop',view).forEach(p=>p.hidden=true);
+  $$('[data-gpop]',view).forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+function closeGlossSources(){
+  const pop=$('#gloss-source-pop'), button=$('#btn-compare');
+  if(pop)pop.hidden=true;
+  if(button){if(isGlossPage())button.setAttribute('aria-expanded','false');else button.removeAttribute('aria-expanded');}
+}
+function toggleGlossSources(){
+  if(!isGlossPage())return;
+  const pop=$('#gloss-source-pop'), b=$('#btn-compare');
+  if(!pop||!b)return;
+  const open=pop.hidden;
+  pop.hidden=!open;
+  b.setAttribute('aria-expanded',String(open));
+}
+function syncContextTools(){
+  const gloss=isGlossPage();
+  const list=isGlossList();
+  const glossRecall=list && gState.mode!=='card';
+  const compareOK=!gloss && !!currentPid && window.innerWidth>1200 && pageDecks(currentPid).length>0;
+  const compareWrap=$('#compare-control'),compare=$('#btn-compare');
+  if(compareWrap) compareWrap.hidden=!(gloss||compareOK);
+  if(compare){
+    compare.querySelector('span').textContent=gloss?'查看原始资料':'对照课件';
+    compare.querySelector('use').setAttribute('href',gloss?'#ic-paper':'#ic-slides');
+    compare.title=gloss?'查看原始名词解释及复习资料':'对照课件（宽屏）';
+    if(gloss){
+      compare.removeAttribute('aria-pressed');
+      compare.setAttribute('aria-expanded',String(!$('#gloss-source-pop')?.hidden));
+      compare.setAttribute('aria-controls','gloss-source-pop');
+    }else{
+      closeGlossSources();
+      compare.removeAttribute('aria-controls');
+      compare.setAttribute('aria-pressed',String(compareOK && body.classList.contains('compare-on')));
+    }
+  }
+  const only3Enabled=!gloss && !!$('.content section.ku[data-stars]',view);
+  body.classList.toggle('only3',only3Enabled&&!!store.prefs.only3);
+  const ob=$('#btn-only3');
+  if(ob){ob.hidden=!only3Enabled;ob.setAttribute('aria-pressed',String(only3Enabled&&!!store.prefs.only3));}
+  const reciteOK=!gloss && reciteTargets().length>0;
+  body.classList.toggle('recite',reciteOK&&!!store.prefs.recite);
+  const recite=$('#btn-recite'), reciting=gloss?list&&gState.mode==='hide':reciteOK&&!!store.prefs.recite;
+  if(recite){
+    recite.hidden=!(glossRecall||reciteOK);
+    recite.setAttribute('aria-pressed',String(reciting));
+    recite.querySelector('span').textContent=gloss?(reciting?'显示所有解释':'遮住所有解释'):(reciting?'取消遮挡':'遮住重点词');
+    recite.title=gloss?'切换全部名词解释的遮答 (R)':'遮住加粗重点词主动回忆 (R)';
+  }
+  const ab=$('#btn-answers');
+  if(ab)ab.hidden=gloss||!$$('details.ans',view).some(d=>d.offsetParent!==null);
+  syncReciteFocusables();updateStatus();
+}
+
 function bindModes() {
-  $('#btn-recite').addEventListener('click', () => setRecite(!store.prefs.recite));
+  $('#btn-recite').addEventListener('click', () => {
+    if($('#btn-recite').hidden)return;
+    if(isGlossList()&&gState.mode!=='card'){setGlossReadingMode(gState.mode==='hide'?'read':'hide');return;}
+    setRecite(!store.prefs.recite);
+  });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#gloss-sticky'))closeGlossPopovers();
+    if(!e.target.closest('#compare-control'))closeGlossSources();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape')return;
+    closeGlossPopovers();closeGlossSources();
+  });
   $('#btn-reveal-all')?.addEventListener('click', () => {
     const strongs = reciteTargets();
     const allShown = strongs.every(s => s.classList.contains('shown'));
@@ -14004,6 +14150,7 @@ function bindModes() {
     $('#btn-only3').setAttribute('aria-pressed', String(store.prefs.only3));
     syncReciteFocusables();
     updateStatus();
+    syncContextTools();
   });
   $('#btn-answers').addEventListener('click', () => {
     const btn = $('#btn-answers');
@@ -14308,6 +14455,7 @@ function bindViewer() {
 let cmpBlockKey = null, cmpDeck = null, cmpPage = 1, cmpFollow = true;
 function bindCompare() {
   $('#btn-compare').addEventListener('click', () => {
+    if(isGlossPage()){toggleGlossSources();return;}
     if (currentPid === null) {
       toast('请在任意章节或专题页面开启「对照课件」');
       return;
@@ -14479,7 +14627,7 @@ function renderComparePane() {
 function updateCompare(force) {
   const aside = $('#compare');
   if (!aside) return;
-  const on = store.prefs.compare && currentPid && window.innerWidth > 1200;
+  const on = store.prefs.compare && currentPid && window.innerWidth > 1200 && pageDecks(currentPid).length>0;
   body.classList.toggle('compare-on', !!on);
   $('#btn-compare').setAttribute('aria-pressed', String(!!store.prefs.compare));
   if (!on) { aside.hidden = true; return; }
@@ -14976,8 +15124,8 @@ function writeGlossResume(raw, force=false) {
   } catch(e) {}
 }
 function glossReadingLine() {
-  const panel = $('#g-reading-progress',view);
-  return barH() + 12 + (panel?.offsetHeight || 0) + (panel?.offsetHeight ? 8 : 0);
+  const panel = $('#gloss-sticky',view);
+  return barH() + (panel?.offsetHeight || 0) + 8;
 }
 function updateGlossReading() {
   const panel = $('#g-reading-progress',view);
@@ -15002,6 +15150,11 @@ function updateGlossReading() {
     track.querySelector('i').style.width=pct+'%';
   }
   const sec = index>=0 ? glossById.get(rows[index].dataset.id)?.s : null;
+  const cur=$('#g-current-chapter',view);
+  if(cur){
+    cur.textContent=sec!=null?'· '+sec:'';
+    cur.title=GLOSS.secs.find(s=>s.id===sec)?.t||'';
+  }
   const toc = $('#g-toc',view);
   if (!toc) return;
   const links = toc.querySelectorAll('a');
@@ -15011,7 +15164,7 @@ function updateGlossReading() {
     if (active && !was) {
       a.setAttribute('aria-current','true');
       // Keep the active item visible inside its own desktop scroll area only.
-      if (getComputedStyle(toc).position==='sticky') {
+      if (!toc.hidden) {
         const r=a.getBoundingClientRect(), t=toc.getBoundingClientRect();
         if(r.top<t.top) toc.scrollTop+=r.top-t.top;
         else if(r.bottom>t.bottom) toc.scrollTop+=r.bottom-t.bottom;
@@ -15114,16 +15267,58 @@ function renderGloss(termId) {
   }
   finishGlossResume(resume);
 }
+function setGlossReadingMode(mode) {
+  if(!['read','hide','cloze','card'].includes(mode)||!isGlossList())return;
+  const oldMode=gState.mode, line=glossReadingLine();
+  const anchor=oldMode==='card'||mode==='card'?null:$$('#g-list .gterm',view).find(el=>el.getBoundingClientRect().bottom>line);
+  const top=anchor?anchor.getBoundingClientRect().top-line:0;
+  const id=anchor?.dataset.id;
+  glossResumeReady=false;
+  gState.mode=mode;
+  closeGlossPopovers();
+  drawGloss();
+  if(id){
+    const el=document.getElementById('g-t-'+encodeURIComponent(id));
+    if(el)window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-glossReadingLine()-top),behavior:'instant'});
+  }
+  glossResumeReady=true;
+  saveGlossResume();
+}
+function redrawGlossFilter(){
+  const sticky=$('#gloss-sticky',view);
+  const deep=sticky && sticky.getBoundingClientRect().top<barH()+2 && window.scrollY>50;
+  drawGloss();
+  if(deep){
+    const content=gState.mode==='card'?$('#g-deck',view):$('#g-list',view);
+    if(content)window.scrollTo({top:Math.max(0,window.scrollY+content.getBoundingClientRect().top-glossReadingLine()+2),behavior:'instant'});
+    saveGlossResume();
+  }
+}
+
 function initGloss(resume) {
+  $('#gloss-sticky').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-gpop]');
+    if(!btn)return;
+    const pop=document.getElementById(btn.dataset.gpop);
+    if(!pop)return;
+    const open=pop.hidden;
+    closeGlossPopovers();
+    if(open){
+      pop.hidden=false;btn.setAttribute('aria-expanded','true');
+      if(pop.id==='g-toc'){const active=pop.querySelector('[aria-current="true"]');if(active){const r=active.getBoundingClientRect(), b=pop.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom)pop.scrollTop+=r.top-b.top-16;}}
+    }
+  });
   document.querySelector('.gloss-page .tabs')?.addEventListener('click', e => {
     const b = e.target.closest('.tab');
     if (!b) return;
     const wasList = !$('[data-view="list"]',view).hidden;
+    closeGlossPopovers();
     if(wasList && b.dataset.tab !== 'list') {saveGlossResume();glossResumeReady=false;}
     $$('.gloss-page .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     $$('.gloss-page .gloss-view').forEach(v => { v.hidden = v.dataset.view !== b.dataset.tab; });
     if (b.dataset.tab !== 'list') {body.classList.remove('g-hide', 'g-cloze');window.scrollTo({top:0,behavior:'instant'});}
     else {applyGlossMode(); if (!wasList) finishGlossResume(readGlossResume());}
+    syncContextTools();
   });
   $('#g-toc').addEventListener('click', e => {
     const a=e.target.closest('a[href^="#g-s-"]');
@@ -15131,6 +15326,8 @@ function initGloss(resume) {
     const target=document.getElementById(a.getAttribute('href').slice(1));
     if(!target) return;
     e.preventDefault();
+    closeGlossPopovers();
+    $('#g-dir-toggle')?.focus({preventScroll:true});
     window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-glossReadingLine()+1),behavior:'instant'});
     updateGlossReading();
     saveGlossResume();
@@ -15139,21 +15336,21 @@ function initGloss(resume) {
     const b = e.target.closest('button'); if (!b) return;
     gState.scope = b.dataset.v;
     $$('#g-scope button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    fillGlossSecs(); drawGloss();
+    fillGlossSecs(); redrawGlossFilter();
   });
   $('#g-star').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     gState.star = +b.dataset.v;
     $$('#g-star button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    drawGloss();
+    redrawGlossFilter();
   });
   $('#g-mode').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    gState.mode = b.dataset.v; applyGlossMode(); drawGloss();
+    setGlossReadingMode(b.dataset.v);
   });
-  $('#g-sec').addEventListener('change', e => { gState.sec = e.target.value; drawGloss(); });
-  $('#g-todo').addEventListener('change', e => { gState.todo = e.target.checked; drawGloss(); });
-  $('#g-q').addEventListener('input', debounce(e => { gState.q = e.target.value.trim(); drawGloss(); }, 120));
+  $('#g-sec').addEventListener('change', e => { gState.sec = e.target.value; redrawGlossFilter(); });
+  $('#g-todo').addEventListener('change', e => { gState.todo = e.target.checked; redrawGlossFilter(); });
+  $('#g-q').addEventListener('input', debounce(e => { gState.q = e.target.value.trim(); redrawGlossFilter(); }, 120));
   $('#g-clear').addEventListener('click', () => {
     if (!confirm('清除所有“记住了 / 不熟”标记？')) return;
     glossMarks = {}; saveGloss(); drawGloss();
@@ -15249,6 +15446,13 @@ function applyGlossMode() {
   const layout = $('#g-layout'), deck = $('#g-deck');
   if (layout) layout.hidden = card;
   if (deck) deck.hidden = !card;
+  const modeBtn=$('#g-mode-toggle'), dir=$('#g-dir-toggle'),progress=$('#g-reading-progress');
+  const modeName={read:'浏览',hide:'遮答',cloze:'挖空',card:'卡片'}[gState.mode]||'浏览';
+  if(modeBtn){modeBtn.textContent=modeName;modeBtn.setAttribute('aria-label','复习模式：'+modeName);}
+  if(dir)dir.hidden=card;
+  if(progress)progress.hidden=card;
+  if(card)$('#g-toc').hidden=true;
+  syncContextTools();
 }
 function drawGloss(resume) {
   const list = $('#g-list');
@@ -15298,7 +15502,8 @@ function updateGlossCount() {
   const el = $('#g-count');
   if (!el) return;
   const known = gState.view.filter(d => glossMarks[d.id] === 'k').length;
-  el.textContent = `显示 ${gState.view.length} 条 · 已标“记住了” ${known} 条`;
+  el.textContent = `${gState.view.length} 条 · 已记住 ${known}`;
+  const btn=$('#g-filter-toggle');if(btn)btn.classList.toggle('filter-active',gState.scope!=='A'||!!gState.star||!!gState.sec||gState.todo);
 }
 function startGlossDeck() {
   gState.deck = gState.view.slice();
@@ -15979,9 +16184,9 @@ function bindNavMisc() {
     if (!$('#viewer').hidden || !$('#kbd-modal').hidden) return;
     if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
     else if (e.key === '?' || (e.shiftKey && e.key === '/')) { e.preventDefault(); toggleKbdModal(true); }
-    else if (e.key.toLowerCase() === 'r') { $('#btn-recite').click(); }
-    else if (e.key.toLowerCase() === 'c' && currentPid) { $('#btn-compare').click(); }
-    else if (e.key === '3' && quizState.mode !== 'practice') { $('#btn-only3').click(); }
+    else if (e.key.toLowerCase() === 'r' && !$('#btn-recite').hidden) { $('#btn-recite').click(); }
+    else if (e.key.toLowerCase() === 'c' && currentPid && !$('#compare-control').hidden) { $('#btn-compare').click(); }
+    else if (e.key === '3' && quizState.mode !== 'practice' && !$('#btn-only3').hidden) { $('#btn-only3').click(); }
   });
   window.addEventListener('resize', () => {
     if (window.innerWidth > 780) body.classList.remove('mtools');
@@ -15991,6 +16196,7 @@ function bindNavMisc() {
       $('#scrim').hidden = true;
     }
     updateCompare();
+    syncContextTools();
   });
   window.addEventListener('hashchange', route);
 }

@@ -2497,7 +2497,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     }
     const reviewOptions = ans ? revOpts : optsHtml(q, selSet, false);
     const submitOrNot = ans ? '' : (instantSingle
-      ? `<div class="instant-note">${icon('check', 'icon-sm')}已开启「立即判题」：选定即判对错，无需再按回车或空格。</div>`
+      ? ''
       : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button></div>`);
     const prevBtn = `<button class="btn btn-quiet btn-sm" type="button" data-act="prev-question" ${s.idx <= 0 ? 'disabled' : ''}>${icon('arrowLeft', 'icon-sm')}上一题</button>`;
     const nextLabel = s.idx + 1 >= total ? '查看结果' : '下一题';
@@ -2851,11 +2851,16 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       const s = currentSession(); if (!s) return;
       const key = t.dataset.quizToggle; if (key !== 'instant' && key !== 'speed') return;
       s.settings[key] = t.checked; S.setup[key] = t.checked; save();
-      if (key === 'instant') toast(t.checked ? '已开启立即判题：选定即判对错' : '已关闭立即判题：选完再提交');
-      else toast(t.checked ? '已开启极速模式：答对自动进入下一题' : '已关闭极速模式：答对停留并显示解析');
+      if (key === 'instant') toast(t.checked ? '已开启「立即判题」：选定即判对错' : '已关闭「立即判题」：选完再提交');
+      else toast(t.checked ? '已开启「极速模式」：答对自动下一题' : '已关闭「极速模式」：答对显示解析');
       render(); focusQuizCard(); return;
     }
-    if (t.matches('[data-setup-toggle]')) { S.setup[t.dataset.setupToggle] = t.checked; save(); render(); }
+    if (t.matches('[data-setup-toggle]')) {
+      const key = t.dataset.setupToggle; S.setup[key] = t.checked;
+      if (key === 'instant') toast(t.checked ? '已开启「立即判题」：选定即判对错' : '已关闭「立即判题」：选完再提交');
+      else if (key === 'speed') toast(t.checked ? '已开启「极速模式」：答对自动下一题' : '已关闭「极速模式」：答对显示解析');
+      save(); render(); return;
+    }
   });
   [ $('#theme-btn'), $('#rail-theme') ].forEach(b => b && b.addEventListener('click', toggleTheme));
   document.querySelector('.skip-link').addEventListener('click', e => { e.preventDefault(); main.focus(); window.scrollTo(0, 0); });

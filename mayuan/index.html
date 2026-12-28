@@ -1730,6 +1730,55 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
   .compact-actions .muted { width: 100%; }
 }
 
+/* ---------- 顺序练习：跳转到第 xx 题 ---------- */
+.quiz-top { position: relative; z-index: 6; }
+.qjump-wrap { display: inline-flex; align-items: center; }
+.qjump-trigger {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 4px 8px 4px 10px; margin: -4px -8px -4px -10px;
+  border: 0; border-radius: 999px; background: transparent;
+  color: inherit; font: inherit; line-height: inherit; white-space: nowrap; cursor: pointer;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+.qjump-trigger:hover { background: var(--state-hover); color: var(--on-surface); }
+.qjump-trigger[aria-expanded="true"] { background: var(--surface-low); color: var(--on-surface); }
+.qjump-trigger .qjump-chev { width: 15px; height: 15px; opacity: 0.55; transition: transform 0.2s var(--ease), opacity 0.16s; }
+.qjump-trigger:hover .qjump-chev, .qjump-trigger[aria-expanded="true"] .qjump-chev { opacity: 1; color: var(--primary); }
+.qjump-trigger[aria-expanded="true"] .qjump-chev { transform: rotate(180deg); }
+.qjump-panel {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 45;
+  width: 264px; padding: 14px 14px 12px; box-sizing: border-box;
+  border: 1px solid var(--outline-variant); border-radius: 20px;
+  background: var(--surface-lowest); color: var(--on-surface);
+  box-shadow: var(--shadow-2); text-align: left; font-size: 13px;
+  transform-origin: top right;
+}
+.qjump-panel[hidden] { display: none; }
+.qjump-panel:not([hidden]) { animation: qjumpIn 0.17s var(--ease-out) both; }
+@keyframes qjumpIn { from { opacity: 0; transform: translateY(-5px) scale(0.96); } to { opacity: 1; transform: none; } }
+.qjump-label { display: block; margin: 0 0 9px 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--primary); }
+.qjump-row { display: flex; align-items: center; gap: 7px; }
+.qjump-prefix, .qjump-suffix { flex: none; font-size: 13px; color: var(--on-surface-variant); white-space: nowrap; }
+.qjump-input {
+  flex: none; width: 68px; height: 42px; padding: 0 4px; box-sizing: border-box;
+  border: 1.5px solid var(--outline-variant); border-radius: 12px;
+  background: var(--surface-low); color: var(--on-surface);
+  text-align: center; font: inherit; font-size: 17px; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums; outline: none;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease), background 0.16s;
+}
+.qjump-input:hover { border-color: var(--outline); }
+.qjump-input:focus { border-color: var(--primary); background: var(--surface-lowest); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+.qjump-input[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 18%, transparent); }
+.qjump-go { margin-left: auto; min-height: 42px; padding: 0 16px; font-size: 13.5px; }
+.qjump-range { margin: 9px 0 0 2px; font-size: 11.5px; line-height: 1.55; color: var(--on-surface-variant); }
+.qjump-error { display: none; margin: 6px 0 0 2px; font-size: 12px; font-weight: 600; line-height: 1.55; color: var(--error); }
+.qjump-error.show { display: block; }
+@media (max-width: 760px) {
+  .qjump-panel { right: 0; width: min(264px, calc(100vw - 36px)); }
+  .qjump-trigger { min-height: 32px; }
+}
+
 </style>
 </head>
 <body>
@@ -2452,11 +2501,15 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button></div>`);
     const prevBtn = `<button class="btn btn-quiet btn-sm" type="button" data-act="prev-question" ${s.idx <= 0 ? 'disabled' : ''}>${icon('arrowLeft', 'icon-sm')}上一题</button>`;
     const nextLabel = s.idx + 1 >= total ? '查看结果' : '下一题';
+    const sequential = s.settings.order !== 'random';
+    const jumpHtml = sequential
+      ? `<span class="qjump-wrap"><button class="qjump-trigger" type="button" data-act="qjump-toggle" aria-haspopup="dialog" aria-controls="qjump-panel" aria-expanded="false" title="点击跳转到指定题号"><span>第 <b>${s.idx + 1}</b> / ${total} 题</span>${icon('chevronDown', 'icon-sm qjump-chev')}</button><form class="qjump-panel" id="qjump-panel" role="dialog" aria-labelledby="qjump-title" hidden novalidate><label class="qjump-label" id="qjump-title" for="qjump-input">跳到第几题</label><div class="qjump-row"><span class="qjump-prefix">第</span><input class="qjump-input" id="qjump-input" name="qjump" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="${s.idx + 1}" aria-describedby="qjump-range qjump-error" required><span class="qjump-suffix">/ ${total}</span><button class="btn btn-filled btn-sm qjump-go" type="submit">跳转</button></div><p class="qjump-range" id="qjump-range">输入 1–${total} 的题号，仅顺序练习可跳题</p><p class="qjump-error" id="qjump-error" role="alert"></p></form></span>`
+      : `<span>第 <b>${s.idx + 1}</b> / ${total} 题</span>`;
     const nextBtn = ans ? `<button class="btn btn-filled btn-lg" type="button" data-act="next-question">${nextLabel}${icon(s.idx + 1 >= total ? 'trophy' : 'arrowRight')}</button>` : '';
     return `<div class="view quiz-wrap">
       <div class="quiz-top">
         <div class="quiz-top-left"><button class="btn btn-quiet btn-sm" type="button" data-act="exit-quiz">${icon('arrowLeft', 'icon-sm')}结束本组</button><span class="muted" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw">${esc(sessionSettingsLabel(s.settings))}</span></div>
-        <div class="quiz-top-right"><span>第 <b>${s.idx + 1}</b> / ${total} 题</span><span>已答对 <b>${correctCount}</b></span></div>
+        <div class="quiz-top-right">${jumpHtml}<span>已答对 <b>${correctCount}</b></span></div>
       </div>
       <div class="quiz-progress"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="答题进度"><i style="--v:${p}%"></i></div></div>
       <div class="quiz-tools">
@@ -2707,6 +2760,41 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
   function startWrong() { const ids = wrongIds(); if (!ids.length) { toast('目前没有错题'); return; } startSession({ source: 'wrong', ch: 'all', types: ALL_TYPES.slice(), order: 'seq', unseen: false, includeFlagged: false }, ids); }
   function startStarred() { const ids = starredIds(); if (!ids.length) { toast('还没有收藏题目'); return; } startSession({ source: 'starred', ch: 'all', types: ALL_TYPES.slice(), order: 'seq', unseen: false, includeFlagged: false }, ids); }
 
+  function setQJumpError(msg) {
+    const panel = $('#qjump-panel', main); if (!panel) return;
+    const el = $('#qjump-error', panel), inp = $('#qjump-input', panel);
+    if (el) { el.textContent = msg || ''; el.classList.toggle('show', !!msg); }
+    if (inp) inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  function closeQJump(restoreFocus) {
+    const panel = $('#qjump-panel', main); if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    const trig = $('.qjump-trigger', main); if (trig) { trig.setAttribute('aria-expanded', 'false'); if (restoreFocus) trig.focus({ preventScroll: true }); }
+  }
+  function toggleQJump() {
+    const panel = $('#qjump-panel', main), trig = $('.qjump-trigger', main); if (!panel || !trig) return;
+    if (!panel.hidden) { closeQJump(true); return; }
+    const s = currentSession(); if (!s || s.finished) return;
+    const inp = $('#qjump-input', panel); if (inp) { inp.value = s.idx + 1; inp.setAttribute('aria-invalid', 'false'); }
+    setQJumpError('');
+    panel.hidden = false; trig.setAttribute('aria-expanded', 'true');
+    setTimeout(() => { if (inp && !panel.hidden) { inp.focus(); inp.select(); } }, 20);
+  }
+  function attemptQJump() {
+    const s = currentSession(); if (!s || s.finished) { closeQJump(false); return; }
+    const panel = $('#qjump-panel', main), inp = $('#qjump-input', panel); if (!inp) return;
+    const raw = String(inp.value == null ? '' : inp.value).normalize('NFKC').trim(); const total = s.ids.length;
+    if (raw === '') { setQJumpError('请输入题号'); inp.focus(); return; }
+    if (!/^\d{1,5}$/.test(raw)) { setQJumpError('请输入数字题号'); inp.focus(); return; }
+    const n = parseInt(raw, 10);
+    if (n < 1 || n > total) { setQJumpError(`题号需在 1–${total} 之间`); inp.focus(); return; }
+    const changed = (s.idx + 1) !== n;
+    s.idx = n - 1; s.draft = null; save(); explainOverride = {};
+    render(); window.scrollTo(0, 0); focusQuizCard();
+    if (changed) toast(`已跳到第 ${n} 题`);
+    announce(`已跳到第 ${n} 题，共 ${total} 题`);
+  }
+
   main.addEventListener('click', e => {
     const act = e.target.closest('[data-act]'); if (!act) return;
     const a = act.dataset.act, id = act.dataset.id;
@@ -2723,6 +2811,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       case 'start-starred': startStarred(); break;
       case 'practice-one': startSession({ kp: Q[id].kp, ch: 'all', types: ALL_TYPES.slice(), order: 'seq', unseen: false, includeFlagged: !!Q[id].flagged }, id ? [id] : []); break;
       case 'toggle-star': toggleStar(id); break;
+      case 'qjump-toggle': toggleQJump(); break;
       case 'submit-answer': gradeCurrent(); break;
       case 'next-question': nextQuestion(); break;
       case 'prev-question': prevQuestion(); break;
@@ -2744,6 +2833,16 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       }
       default: break;
     }
+  });
+  main.addEventListener('submit', e => {
+    if (e.target && e.target.id === 'qjump-panel') { e.preventDefault(); attemptQJump(); }
+  });
+  main.addEventListener('input', e => {
+    if (e.target && e.target.id === 'qjump-input') setQJumpError('');
+  });
+  document.addEventListener('click', e => {
+    const panel = $('#qjump-panel', main);
+    if (panel && !panel.hidden && !(e.target && e.target.closest && e.target.closest('.qjump-wrap'))) closeQJump(false);
   });
   main.addEventListener('change', e => {
     const t = e.target;
@@ -2768,7 +2867,12 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const typingText = target && target.matches && target.matches('input:not([type="radio"]):not([type="checkbox"]), textarea, select, [contenteditable="true"]');
     if (e.key === '/' && !mod && !typingText && !searchDialog.open && !qDialog.open) { e.preventDefault(); openSearch(''); return; }
     if (searchDialog.open || qDialog.open) return;
-    if (e.key === 'Escape') { const s = currentSession(); if (s && s.draft) { s.draft = null; save(); if (parseHash().name === 'quiz') { render(); focusQuizCard(); } } return; }
+    if (target && target.id === 'qjump-input' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); attemptQJump(); return; }
+    if (e.key === 'Escape') {
+      const jp = $('#qjump-panel', main);
+      if (jp && !jp.hidden) { e.preventDefault(); closeQJump(true); return; }
+      const s = currentSession(); if (s && s.draft) { s.draft = null; save(); if (parseHash().name === 'quiz') { render(); focusQuizCard(); } } return;
+    }
     if (mod) return;
     const r = parseHash();
     if (r.name !== 'quiz') return;

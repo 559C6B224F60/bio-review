@@ -1718,6 +1718,18 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
   .topbar-actions { gap: 4px; }
 }
 
+/* ---------- 极速模式 ---------- */
+.quiz-switches { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
+.feedback.compact { margin-top: 18px; }
+.feedback.compact .feedback-head { padding: 14px 18px; }
+.compact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; padding: 0 6px; }
+.compact-actions .text-link { padding: 6px 10px; }
+.compact-actions .muted { font-size: 12.5px; color: var(--on-surface-variant); }
+@media (max-width: 760px) {
+  .quiz-switches { width: 100%; justify-content: flex-start; }
+  .compact-actions .muted { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1857,7 +1869,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
   function defaultState() {
     return {
       results: {}, starred: {}, theme: null,
-      setup: { ch: 'all', types: ['单选', '多选', '判断'], order: 'seq', unseen: false, includeFlagged: false, instant: true },
+      setup: { ch: 'all', types: ['单选', '多选', '判断'], order: 'seq', unseen: false, includeFlagged: false, instant: true, speed: false },
       session: null, kpsChapter: 'all', wrongTab: 'wrong', disputeCh: 'all',
       auth: null, updatedAt: 0, starTouched: {}
     };
@@ -1879,6 +1891,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
           base.setup.types = base.setup.types.filter(t => ALL_TYPES.includes(t));
           if (!base.setup.types.length) base.setup.types = ['单选', '多选', '判断'];
           base.setup.instant = d.setup && d.setup.instant !== undefined ? !!d.setup.instant : true;
+          base.setup.speed = d.setup && d.setup.speed !== undefined ? !!d.setup.speed : false;
           base.session = d.session && Array.isArray(d.session.ids) ? d.session : null;
           if (base.session && base.session.settings && base.session.settings.ch === undefined) base.session.settings.ch = 'all';
           base.kpsChapter = d.kpsChapter !== undefined ? String(d.kpsChapter) : 'all';
@@ -2280,11 +2293,15 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     parts.push(o.ch === 'all' || o.ch === undefined ? '全部章节' : CH[Number(o.ch)].short);
     if (o.unseen) parts.push('只刷未做');
     if (o.includeFlagged) parts.push('含易混题');
+    if (o.speed === true) parts.push('极速模式');
     if (o.order === 'random') parts.push('随机顺序');
     return parts.join(' · ');
   }
+  let explainOverride = {};
   function startSession(opts, forcedIds) {
     if (opts.instant === undefined) opts.instant = S.setup.instant !== false;
+    if (opts.speed === undefined) opts.speed = S.setup.speed === true;
+    explainOverride = {};
     const ids = forcedIds || buildSessionIds(opts);
     if (!ids.length) { toast('这个范围内暂时没有可练的题，换个条件试试'); return; }
     S.session = { settings: JSON.parse(JSON.stringify(opts)), ids, idx: 0, answers: {}, draft: null, finished: false, startedAt: Date.now() };
@@ -2368,6 +2385,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
         <div class="field-group">
           <div class="field-label"><span class="step-no">4</span><b class="field-name">可选条件</b></div>
           <label class="switch-row"><span class="switch-copy"><b>立即判题</b><span>单选、判断题：点击选项或按数字键选定后立即判对错，不必再按回车。多选题选出所有选项后，仍需按 Enter 或点「提交答案」。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="instant" ${setup.instant !== false ? 'checked' : ''} aria-label="立即判题"></span></label>
+          <label class="switch-row"><span class="switch-copy"><b>极速模式（正确题目跳过解析）</b><span>答对后只显示「回答正确」，不展开解析和教材卡片，适合快速过题刷熟练度；答错仍然显示完整解析。可随时点「仍要查看解析」。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="speed" ${setup.speed === true ? 'checked' : ''} aria-label="极速模式，正确题目跳过解析"></span></label>
           <label class="switch-row"><span class="switch-copy"><b>只刷还没做过的题</b><span>跳过已经提交过答案的题目，适合第一轮推进。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="unseen" ${setup.unseen ? 'checked' : ''} aria-label="只刷还没做过的题"></span></label>
           <label class="switch-row"><span class="switch-copy"><b>包含易混题（${FLAGGED_TOTAL} 道）</b><span>原题库标注的答案分歧题。建议先在「易混辨析」里结合教材看懂，再决定是否练。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="includeFlagged" ${setup.includeFlagged ? 'checked' : ''} aria-label="包含易混题"></span></label>
         </div>
@@ -2398,6 +2416,8 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const starred = !!S.starred[q.id];
     const p = Math.round((s.idx + (ans ? 1 : 0)) / total * 100);
     const instant = s.settings.instant !== false;
+    const speed = s.settings.speed === true;
+    const hideExplain = !!ans && ans.correct && speed && !q.flagged && !explainOverride[q.id];
     const instantSingle = instant && q.type !== '多选';
     const optCount = Math.min(5, Object.keys(q.options).length);
     const hintText = q.type === '多选'
@@ -2406,11 +2426,15 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const revOpts = ans ? optsHtml(q, new Set(ans.selected), true) : '';
     let feedback = '';
     if (ans) {
-      feedback = `<div class="feedback ${ans.correct ? 'ok' : 'bad'}" aria-live="polite">
-        <div class="feedback-head"><span class="fb-ico">${icon(ans.correct ? 'check' : 'close')}</span><div><b>${ans.correct ? '回答正确' : '回答错误'}</b><span>${ans.correct ? '已掌握 · 保持这个感觉' : '正确答案：' + q.answer.join('、') + (ans.selected.length ? ' · 你选的：' + ans.selected.join('、') : '')}</span></div></div>
-        <div class="explain-full"><div class="ex-title">${icon('bulb', 'icon-sm')}解析</div><p>${esc(q.explanation)}</p></div>
+      const sub = ans.correct ? (hideExplain ? '极速模式 · 已跳过解析' : '已掌握 · 保持这个感觉') : ('正确答案：' + q.answer.join('、') + (ans.selected.length ? ' · 你选的：' + ans.selected.join('、') : ''));
+      const detail = hideExplain
+        ? `<div class="compact-actions"><button class="text-link" type="button" data-act="reveal-explain" data-id="${q.id}">仍要查看解析</button><span class="muted">按 Enter 或 1 继续下一题</span></div>`
+        : `<div class="explain-full"><div class="ex-title">${icon('bulb', 'icon-sm')}解析</div><p>${esc(q.explanation)}</p></div>
         ${q.flagged ? `<div class="flag-note">${icon('alert', 'icon-sm')}<div><b>易混题：</b>原题库答案与通行表述有出入，请以上方解析为准。<a href="#/disputed">查看易混辨析 →</a></div></div>` : ''}
-        <button class="reverse-card" type="button" data-act="open-kp" data-id="${q.kp}"><span class="reverse-ico">${icon('bookOpen')}</span><span class="reverse-copy"><small>反查教材 · ${q.kp}</small><b>${esc(kp.title)}</b><span>${esc(kp.ch_short)} · 教材 ${esc(kp.page_label)} · 查看考点精讲</span></span>${icon('chevronRight')}</button>
+        <button class="reverse-card" type="button" data-act="open-kp" data-id="${q.kp}"><span class="reverse-ico">${icon('bookOpen')}</span><span class="reverse-copy"><small>反查教材 · ${q.kp}</small><b>${esc(kp.title)}</b><span>${esc(kp.ch_short)} · 教材 ${esc(kp.page_label)} · 查看考点精讲</span></span>${icon('chevronRight')}</button>`;
+      feedback = `<div class="feedback ${ans.correct ? 'ok' : 'bad'}${hideExplain ? ' compact' : ''}" aria-live="polite">
+        <div class="feedback-head"><span class="fb-ico">${icon(ans.correct ? 'check' : 'close')}</span><div><b>${ans.correct ? '回答正确' : '回答错误'}</b><span>${sub}</span></div></div>
+        ${detail}
       </div>`;
     }
     const reviewOptions = ans ? revOpts : optsHtml(q, selSet, false);
@@ -2428,7 +2452,10 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       <div class="quiz-progress"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="答题进度"><i style="--v:${p}%"></i></div></div>
       <div class="quiz-tools">
         <span class="quiz-keyhint">${ans ? `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>Enter</kbd> / <kbd>1</kbd> ${s.idx + 1 >= total ? '查看结果' : '下一题'} · <kbd>Z</kbd> 收藏` : `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>1</kbd>–<kbd>${optCount}</kbd> 选项${instant ? ' · 选定即判' : ''} · <kbd>Z</kbd> 收藏`}</span>
-        <label class="quiz-instant"><span>立即判题</span><input type="checkbox" data-quiz-toggle="instant" ${instant ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
+        <div class="quiz-switches">
+          <label class="quiz-instant" title="单选、判断题选定即判；多选仍需提交"><span>立即判题</span><input type="checkbox" data-quiz-toggle="instant" ${instant ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
+          <label class="quiz-instant" title="答对时跳过解析；答错仍显示完整解析"><span>极速模式</span><input type="checkbox" data-quiz-toggle="speed" ${speed ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
+        </div>
       </div>
       <article class="q-card" aria-labelledby="q-title" tabindex="-1">
         <div class="q-card-head">
@@ -2692,11 +2719,12 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       case 'next-question': nextQuestion(); break;
       case 'prev-question': prevQuestion(); break;
       case 'exit-quiz': S.session = null; save(); toast('已结束本组练习，答题记录已保存'); go('#/practice'); break;
-      case 'retry-wrong-session': { const s = currentSession(); if (!s) break; const ids = s.ids.filter(qid => s.answers[qid] && !s.answers[qid].correct); if (!ids.length) { toast('本组没有错题'); break; } startSession({ ch: 'all', types: ALL_TYPES.slice(), order: 'seq', unseen: false, includeFlagged: s.settings && s.settings.includeFlagged, instant: s.settings && s.settings.instant !== false, kp: s.settings && s.settings.kp }, ids); break; }
+      case 'retry-wrong-session': { const s = currentSession(); if (!s) break; const ids = s.ids.filter(qid => s.answers[qid] && !s.answers[qid].correct); if (!ids.length) { toast('本组没有错题'); break; } startSession({ ch: 'all', types: ALL_TYPES.slice(), order: 'seq', unseen: false, includeFlagged: s.settings && s.settings.includeFlagged, instant: s.settings && s.settings.instant !== false, speed: !!(s.settings && s.settings.speed), kp: s.settings && s.settings.kp }, ids); break; }
       case 'retry-session': { const s = currentSession(); if (s) startSession(JSON.parse(JSON.stringify(s.settings))); break; }
       case 'wrong-tab': S.wrongTab = act.dataset.tab === 'star' ? 'star' : 'wrong'; save(); render(); break;
       case 'open-question': openQDialog(id); break;
       case 'kp-toggle-more': kpShowAll[id] = !kpShowAll[id]; render(); break;
+      case 'reveal-explain': explainOverride[id] = true; render(); focusQuizCard(); break;
       case 'setup-chip': {
         const f = act.dataset.field, v = act.dataset.value;
         if (f === 'ch') S.setup.ch = v;
@@ -2715,8 +2743,10 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     if (t.matches('input[name="answer"]')) { onAnswerChange(t); return; }
     if (t.matches('[data-quiz-toggle]')) {
       const s = currentSession(); if (!s) return;
-      s.settings.instant = t.checked; S.setup.instant = t.checked; save();
-      toast(t.checked ? '已开启立即判题：选定即判对错' : '已关闭立即判题：选完再提交');
+      const key = t.dataset.quizToggle; if (key !== 'instant' && key !== 'speed') return;
+      s.settings[key] = t.checked; S.setup[key] = t.checked; save();
+      if (key === 'instant') toast(t.checked ? '已开启立即判题：选定即判对错' : '已关闭立即判题：选完再提交');
+      else toast(t.checked ? '已开启极速模式：答对跳过解析' : '已关闭极速模式：答对显示解析');
       render(); focusQuizCard(); return;
     }
     if (t.matches('[data-setup-toggle]')) { S.setup[t.dataset.setupToggle] = t.checked; save(); render(); }

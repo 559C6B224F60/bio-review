@@ -2451,8 +2451,8 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     }
     const reviewOptions = ans ? revOpts : optsHtml(q, selSet, false);
     const submitOrNot = ans ? '' : (instantSingle
-      ? `<div class="instant-note">${icon('check', 'icon-sm')}已开启「立即判题」：选定即判对错，无需再按回车。</div>`
-      : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button><span class="hint">${instant ? `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选项 · <kbd>Enter</kbd> 提交` : `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选择 · <kbd>Enter</kbd> 提交 / 下一题`} · <kbd>←</kbd> <kbd>→</kbd> 切题</span></div>`);
+      ? `<div class="instant-note">${icon('check', 'icon-sm')}已开启「立即判题」：选定即判对错，无需再按回车或空格。</div>`
+      : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button><span class="hint">${instant ? `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选项 · <kbd>Enter</kbd> / <kbd>空格</kbd> 提交` : `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选择 · <kbd>Enter</kbd> / <kbd>空格</kbd> 提交 / 下一题`} · <kbd>←</kbd> <kbd>→</kbd> 切题</span></div>`);
     const prevBtn = `<button class="btn btn-quiet btn-sm" type="button" data-act="prev-question" ${s.idx <= 0 ? 'disabled' : ''}>${icon('arrowLeft', 'icon-sm')}上一题</button>`;
     const nextLabel = s.idx + 1 >= total ? '查看结果' : '下一题';
     const nextBtn = ans ? `<button class="btn btn-filled btn-lg" type="button" data-act="next-question">${nextLabel}${icon(s.idx + 1 >= total ? 'trophy' : 'arrowRight')}</button>` : '';
@@ -2463,7 +2463,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       </div>
       <div class="quiz-progress"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="答题进度"><i style="--v:${p}%"></i></div></div>
       <div class="quiz-tools">
-        <span class="quiz-keyhint">${ans ? `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>Enter</kbd> / <kbd>1</kbd> ${s.idx + 1 >= total ? '查看结果' : '下一题'} · <kbd>Z</kbd> 收藏` : `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>1</kbd>–<kbd>${optCount}</kbd> 选项${instant ? ' · 选定即判' : ''} · <kbd>Z</kbd> 收藏`}</span>
+        <span class="quiz-keyhint">${ans ? `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>Enter</kbd> / <kbd>空格</kbd> / <kbd>1</kbd> ${s.idx + 1 >= total ? '查看结果' : '下一题'} · <kbd>Z</kbd> 收藏` : `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>1</kbd>–<kbd>${optCount}</kbd> 选项${instant ? ' · 选定即判' : ''} · <kbd>空格</kbd> 提交 · <kbd>Z</kbd> 收藏`}</span>
         <div class="quiz-switches">
           <label class="quiz-instant" title="单选、判断题选定即判；多选仍需提交"><span>立即判题</span><input type="checkbox" data-quiz-toggle="instant" ${instant ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
           <label class="quiz-instant" title="答对后自动进入下一题；答错仍停留并显示解析"><span>极速模式</span><input type="checkbox" data-quiz-toggle="speed" ${speed ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
@@ -2784,6 +2784,13 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(!s.answers[q.id]); return; }
     if (e.key === 'Enter') {
       if (target && target.closest('button, a, summary')) return; // 让原生按钮/链接处理回车
+      e.preventDefault();
+      if (s.answers[q.id]) nextQuestion(); else gradeCurrent();
+      return;
+    }
+    // 空格键与回车键等效：未作答时提交答案，已作答时进入下一题
+    if (e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space') {
+      if (target && target.closest('button, a, summary')) return; // 焦点在按钮上时保留原生空格行为（提交/下一题/收藏等）
       e.preventDefault();
       if (s.answers[q.id]) nextQuestion(); else gradeCurrent();
       return;

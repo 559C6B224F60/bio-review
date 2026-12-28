@@ -2321,8 +2321,19 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const prev = S.results[q.id] || { attempts: 0, correctCount: 0 };
     S.results[q.id] = { lastCorrect: correct, attempts: (prev.attempts || 0) + 1, correctCount: (prev.correctCount || 0) + (correct ? 1 : 0), lastAt: Date.now() };
     s.answers[q.id] = { selected: selSorted, correct }; s.draft = null; save(); render();
-    announce(correct ? '回答正确。' + (q.flagged ? '本题为易混题，请留意解析说明。' : '') : '回答错误。正确答案是 ' + q.answer.join('、') + '。');
-    const nb = main.querySelector('[data-act="next-question"]'); if (nb) nb.focus({ preventScroll: true });
+    const speedSkip = correct && s.settings.speed === true && !q.flagged;
+    if (speedSkip) {
+      announce('回答正确，极速模式，自动进入下一题。');
+      const ansRef = s.answers[q.id];
+      setTimeout(() => {
+        if (parseHash().name !== 'quiz') return;
+        const cur = currentSession();
+        if (cur === s && !s.finished && s.answers[q.id] === ansRef && s.ids[s.idx] === q.id) nextQuestion();
+      }, 420);
+    } else {
+      announce(correct ? '回答正确。' + (q.flagged ? '本题为易混题，请留意解析说明。' : '') : '回答错误。正确答案是 ' + q.answer.join('、') + '。');
+      const nb = main.querySelector('[data-act="next-question"]'); if (nb) nb.focus({ preventScroll: true });
+    }
   }
   function nextQuestion(force) {
     const s = currentSession(); if (!s || s.finished) return;
@@ -2385,7 +2396,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
         <div class="field-group">
           <div class="field-label"><span class="step-no">4</span><b class="field-name">可选条件</b></div>
           <label class="switch-row"><span class="switch-copy"><b>立即判题</b><span>单选、判断题：点击选项或按数字键选定后立即判对错，不必再按回车。多选题选出所有选项后，仍需按 Enter 或点「提交答案」。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="instant" ${setup.instant !== false ? 'checked' : ''} aria-label="立即判题"></span></label>
-          <label class="switch-row"><span class="switch-copy"><b>极速模式（正确题目跳过解析）</b><span>答对后只显示「回答正确」，不展开解析和教材卡片，适合快速过题刷熟练度；答错仍然显示完整解析。可随时点「仍要查看解析」。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="speed" ${setup.speed === true ? 'checked' : ''} aria-label="极速模式，正确题目跳过解析"></span></label>
+          <label class="switch-row"><span class="switch-copy"><b>极速模式（答对自动下一题）</b><span>答对后不停留，不展开解析，自动进入下一题（最后一题则直接进入本组结果）；答错仍停留并显示完整解析。适合快速过题刷熟练度。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="speed" ${setup.speed === true ? 'checked' : ''} aria-label="极速模式，答对自动下一题"></span></label>
           <label class="switch-row"><span class="switch-copy"><b>只刷还没做过的题</b><span>跳过已经提交过答案的题目，适合第一轮推进。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="unseen" ${setup.unseen ? 'checked' : ''} aria-label="只刷还没做过的题"></span></label>
           <label class="switch-row"><span class="switch-copy"><b>包含易混题（${FLAGGED_TOTAL} 道）</b><span>原题库标注的答案分歧题。建议先在「易混辨析」里结合教材看懂，再决定是否练。</span></span><span class="switch"><input type="checkbox" data-setup-toggle="includeFlagged" ${setup.includeFlagged ? 'checked' : ''} aria-label="包含易混题"></span></label>
         </div>
@@ -2417,7 +2428,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const p = Math.round((s.idx + (ans ? 1 : 0)) / total * 100);
     const instant = s.settings.instant !== false;
     const speed = s.settings.speed === true;
-    const hideExplain = !!ans && ans.correct && speed && !q.flagged && !explainOverride[q.id];
+    const hideExplain = !!ans && ans.correct && speed && !q.flagged;
     const instantSingle = instant && q.type !== '多选';
     const optCount = Math.min(5, Object.keys(q.options).length);
     const hintText = q.type === '多选'
@@ -2426,9 +2437,10 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const revOpts = ans ? optsHtml(q, new Set(ans.selected), true) : '';
     let feedback = '';
     if (ans) {
-      const sub = ans.correct ? (hideExplain ? '极速模式 · 已跳过解析' : '已掌握 · 保持这个感觉') : ('正确答案：' + q.answer.join('、') + (ans.selected.length ? ' · 你选的：' + ans.selected.join('、') : ''));
+      const isLastQ = s.idx + 1 >= total;
+      const sub = ans.correct ? (hideExplain ? (isLastQ ? '极速模式 · 即将查看本组结果…' : '极速模式 · 即将进入下一题…') : '已掌握 · 保持这个感觉') : ('正确答案：' + q.answer.join('、') + (ans.selected.length ? ' · 你选的：' + ans.selected.join('、') : ''));
       const detail = hideExplain
-        ? `<div class="compact-actions"><button class="text-link" type="button" data-act="reveal-explain" data-id="${q.id}">仍要查看解析</button><span class="muted">按 Enter 或 1 继续下一题</span></div>`
+        ? ''
         : `<div class="explain-full"><div class="ex-title">${icon('bulb', 'icon-sm')}解析</div><p>${esc(q.explanation)}</p></div>
         ${q.flagged ? `<div class="flag-note">${icon('alert', 'icon-sm')}<div><b>易混题：</b>原题库答案与通行表述有出入，请以上方解析为准。<a href="#/disputed">查看易混辨析 →</a></div></div>` : ''}
         <button class="reverse-card" type="button" data-act="open-kp" data-id="${q.kp}"><span class="reverse-ico">${icon('bookOpen')}</span><span class="reverse-copy"><small>反查教材 · ${q.kp}</small><b>${esc(kp.title)}</b><span>${esc(kp.ch_short)} · 教材 ${esc(kp.page_label)} · 查看考点精讲</span></span>${icon('chevronRight')}</button>`;
@@ -2454,7 +2466,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
         <span class="quiz-keyhint">${ans ? `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>Enter</kbd> / <kbd>1</kbd> ${s.idx + 1 >= total ? '查看结果' : '下一题'} · <kbd>Z</kbd> 收藏` : `<kbd>←</kbd><kbd>→</kbd> 切题 · <kbd>1</kbd>–<kbd>${optCount}</kbd> 选项${instant ? ' · 选定即判' : ''} · <kbd>Z</kbd> 收藏`}</span>
         <div class="quiz-switches">
           <label class="quiz-instant" title="单选、判断题选定即判；多选仍需提交"><span>立即判题</span><input type="checkbox" data-quiz-toggle="instant" ${instant ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
-          <label class="quiz-instant" title="答对时跳过解析；答错仍显示完整解析"><span>极速模式</span><input type="checkbox" data-quiz-toggle="speed" ${speed ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
+          <label class="quiz-instant" title="答对后自动进入下一题；答错仍停留并显示解析"><span>极速模式</span><input type="checkbox" data-quiz-toggle="speed" ${speed ? 'checked' : ''}><span class="track" aria-hidden="true"></span></label>
         </div>
       </div>
       <article class="q-card" aria-labelledby="q-title" tabindex="-1">
@@ -2724,7 +2736,6 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       case 'wrong-tab': S.wrongTab = act.dataset.tab === 'star' ? 'star' : 'wrong'; save(); render(); break;
       case 'open-question': openQDialog(id); break;
       case 'kp-toggle-more': kpShowAll[id] = !kpShowAll[id]; render(); break;
-      case 'reveal-explain': explainOverride[id] = true; render(); focusQuizCard(); break;
       case 'setup-chip': {
         const f = act.dataset.field, v = act.dataset.value;
         if (f === 'ch') S.setup.ch = v;
@@ -2746,7 +2757,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
       const key = t.dataset.quizToggle; if (key !== 'instant' && key !== 'speed') return;
       s.settings[key] = t.checked; S.setup[key] = t.checked; save();
       if (key === 'instant') toast(t.checked ? '已开启立即判题：选定即判对错' : '已关闭立即判题：选完再提交');
-      else toast(t.checked ? '已开启极速模式：答对跳过解析' : '已关闭极速模式：答对显示解析');
+      else toast(t.checked ? '已开启极速模式：答对自动进入下一题' : '已关闭极速模式：答对停留并显示解析');
       render(); focusQuizCard(); return;
     }
     if (t.matches('[data-setup-toggle]')) { S.setup[t.dataset.setupToggle] = t.checked; save(); render(); }

@@ -2431,9 +2431,6 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const hideExplain = !!ans && ans.correct && speed && !q.flagged;
     const instantSingle = instant && q.type !== '多选';
     const optCount = Math.min(5, Object.keys(q.options).length);
-    const hintText = q.type === '多选'
-      ? (instant ? '多选题：选出所有正确选项，选好后按 Enter 或点「提交答案」立即判题。' : '多选题：选出所有正确选项，全部选对才得分。')
-      : (instant ? (q.type === '判断' ? '判断题：点击选项或按数字键，立即判对错。' : '单选题：点击选项或按数字键，立即判对错。') : (q.type === '判断' ? '判断题：判断下列说法是否正确。' : '单选题：选出一个最符合题意的选项。'));
     const revOpts = ans ? optsHtml(q, new Set(ans.selected), true) : '';
     let feedback = '';
     if (ans) {
@@ -2452,7 +2449,7 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
     const reviewOptions = ans ? revOpts : optsHtml(q, selSet, false);
     const submitOrNot = ans ? '' : (instantSingle
       ? `<div class="instant-note">${icon('check', 'icon-sm')}已开启「立即判题」：选定即判对错，无需再按回车或空格。</div>`
-      : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button><span class="hint">${instant ? `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选项 · <kbd>Enter</kbd> / <kbd>空格</kbd> 提交` : `<kbd>1</kbd>–<kbd>${optCount}</kbd> 选择 · <kbd>Enter</kbd> / <kbd>空格</kbd> 提交 / 下一题`} · <kbd>←</kbd> <kbd>→</kbd> 切题</span></div>`);
+      : `<div class="submit-row"><button class="btn btn-filled btn-lg" type="button" data-act="submit-answer" ${draft.length ? '' : 'disabled'}>${icon('check')}提交答案</button></div>`);
     const prevBtn = `<button class="btn btn-quiet btn-sm" type="button" data-act="prev-question" ${s.idx <= 0 ? 'disabled' : ''}>${icon('arrowLeft', 'icon-sm')}上一题</button>`;
     const nextLabel = s.idx + 1 >= total ? '查看结果' : '下一题';
     const nextBtn = ans ? `<button class="btn btn-filled btn-lg" type="button" data-act="next-question">${nextLabel}${icon(s.idx + 1 >= total ? 'trophy' : 'arrowRight')}</button>` : '';
@@ -2477,7 +2474,6 @@ html[data-theme="dark"] .quiz-instant:has(input:checked) { background: var(--sec
           <button class="star-btn" type="button" data-act="toggle-star" data-id="${q.id}" aria-pressed="${starred}" aria-label="${starred ? '取消收藏本题' : '收藏本题'}（快捷键 Z）" title="${starred ? '取消收藏' : '收藏'}（Z）">${icon('star')}</button>
         </div>
         <h1 class="q-text" id="q-title">${esc(q.question)}</h1>
-        <p class="q-hint">${hintText}</p>
         ${reviewOptions}
         ${submitOrNot}
         ${feedback}

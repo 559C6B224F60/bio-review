@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期末复习站 · 生物化学 / 细胞生物学 / 马克思主义基本原理</title>
+<title>期末复习站 · 生物化学 / 细胞生物学 / 马克思主义基本原理 / 毛泽东思想概论</title>
 <style>
   :root{
     --bg:#0a0e17; --ink:#e9eef7; --muted:#93a0b8;
     --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.035);
-    --biochem:#3ddc97; --cellbio:#6aa9ff; --mayuan:#ff9f8a;
+    --biochem:#3ddc97; --cellbio:#6aa9ff; --mayuan:#ff9f8a; --maogai:#e9c46a;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -48,8 +48,8 @@
   }
   .card.biochem{ --accent:var(--biochem) }
   .card.cellbio{ --accent:var(--cellbio) }
-  .card.mayuan{ --accent:var(--mayuan); grid-column:1 / -1 }
-  @media (max-width:680px){ .card.mayuan{ grid-column:auto } }
+  .card.mayuan{ --accent:var(--mayuan) }
+  .card.maogai{ --accent:var(--maogai) }
   .tag{
     display:inline-block; font-size:11.5px; letter-spacing:.06em;
     color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 34%, transparent);
@@ -73,8 +73,8 @@
 <body>
 <main>
   <p class="eyebrow">Final Review · 期末复习</p>
-  <h1>生物化学 · 细胞生物学<br>马克思主义基本原理 · 复习总站</h1>
-  <p class="sub">讲义 + 题库 + 考点精讲 + 课件逐页图，全部离线可用的静态页面；马原登录后还支持云端同步进度。</p>
+  <h1>生物化学 · 细胞生物学<br>马克思主义基本原理 · 毛泽东思想概论</h1>
+  <p class="sub">四门课的讲义、题库与考点精讲，全部离线可用的静态页面；马原登录后还支持云端同步进度。</p>
 
   <div class="grid">
     <a class="card biochem" href="biochem/">
@@ -97,6 +97,13 @@
       <h2>马原 · 考点反查</h2>
       <p>《马克思主义基本原理（2023年版）》94 个考点精讲，1,455 道客观题逐题反查；错题本、易混辨析、立即判题，登录后学习进度云端同步。</p>
       <div class="meta"><span><b>94</b> 个考点</span><span><b>1,455</b> 道题</span><span><b>27</b> 道易混辨析</span></div>
+    </a>
+    <a class="card maogai" href="maogai/">
+      <span class="go">↗</span>
+      <span class="tag">毛泽东思想概论</span>
+      <h2>毛概 · 复习站</h2>
+      <p>《毛泽东思想和中国特色社会主义理论体系概论（2023年版）》10 个篇章、99 个细目精讲、1,350 段原文可定位、1,114 道自测题；含错题本、收藏与全局搜索。</p>
+      <div class="meta"><span><b>99</b> 个细目</span><span><b>1,114</b> 道题</span><span><b>1,350</b> 段原文</span></div>
     </a>
   </div>
 

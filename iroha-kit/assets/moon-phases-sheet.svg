@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180" role="img" aria-labelledby="moon-phases-title">
+  <title id="moon-phases-title">Iroha 8-Phase Lunar Balance Indicator Sheet</title>
+  <defs>
+    <clipPath id="mp-c1"><circle cx="164" cy="78" r="28"/></clipPath>
+    <clipPath id="mp-c2"><circle cx="258" cy="78" r="28"/></clipPath>
+    <clipPath id="mp-c3"><circle cx="352" cy="78" r="28"/></clipPath>
+    <clipPath id="mp-c5"><circle cx="540" cy="78" r="28"/></clipPath>
+    <clipPath id="mp-c6"><circle cx="634" cy="78" r="28"/></clipPath>
+    <clipPath id="mp-c7"><circle cx="728" cy="78" r="28"/></clipPath>
+  </defs>
+  <g id="backdrop">
+    <rect x="0" y="0" width="800" height="180" rx="12" fill="#06070b"/>
+    <rect x="1" y="1" width="798" height="178" rx="11" fill="none" stroke="#cdb983" stroke-opacity="0.32" stroke-width="1"/>
+  </g>
+  <g id="baseline">
+    <line x1="42" y1="78" x2="758" y2="78" stroke="#a0b6e2" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4"/>
+  </g>
+  <g id="phases">
+    <circle cx="70" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.38" stroke-width="1"/>
+    <circle cx="164" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.42" stroke-width="1"/>
+    <path d="M164,50 A28,28 0 0 1 164,106 A18,28 0 0 0 164,50 Z" fill="#e4e9f6" clip-path="url(#mp-c1)"/>
+    <circle cx="258" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M258,50 A28,28 0 0 1 258,106 L258,50 Z" fill="#e4e9f6" clip-path="url(#mp-c2)"/>
+    <circle cx="352" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.48" stroke-width="1"/>
+    <path d="M352,50 A28,28 0 0 1 352,106 A14,28 0 0 1 352,50 Z" fill="#e4e9f6" clip-path="url(#mp-c3)"/>
+    <circle cx="446" cy="78" r="28" fill="#eaf0fc" stroke="#a9c4ff" stroke-opacity="0.7" stroke-width="1.2"/>
+    <circle cx="540" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.48" stroke-width="1"/>
+    <path d="M540,50 A28,28 0 0 0 540,106 A14,28 0 0 0 540,50 Z" fill="#e4e9f6" clip-path="url(#mp-c5)"/>
+    <circle cx="634" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M634,50 A28,28 0 0 0 634,106 L634,50 Z" fill="#e4e9f6" clip-path="url(#mp-c6)"/>
+    <circle cx="728" cy="78" r="28" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.42" stroke-width="1"/>
+    <path d="M728,50 A28,28 0 0 0 728,106 A18,28 0 0 1 728,50 Z" fill="#e4e9f6" clip-path="url(#mp-c7)"/>
+  </g>
+  <g id="labels" fill="#8f99ad" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="middle">
+    <text x="70" y="136">lit 0.00</text>
+    <text x="164" y="136">lit 0.18</text>
+    <text x="258" y="136">lit 0.50</text>
+    <text x="352" y="136">lit 0.75</text>
+    <text x="446" y="136" fill="#eaf0fc">lit 1.00</text>
+    <text x="540" y="136">wane 0.75</text>
+    <text x="634" y="136">wane 0.50</text>
+    <text x="728" y="136">wane 0.18</text>
+  </g>
+  <g id="title-row" fill="#cdb983" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="start">
+    <text x="28" y="28">IROHA BALANCE RUNWAY = clamp(daysLeft / 30, 0.07, 1.00)</text>
+  </g>
+</svg>

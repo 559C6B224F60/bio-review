@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Iroha / SelenAPI Motion Grammar — All 67 @keyframes & View Transitions
+   Aligned with Modern Web Guidance: compositor-only transforms, native
+   top-layer @starting-style transitions, and strict reduced-motion guards.
+   ========================================================================== */
+
+/* --- 1. Core UI & Atmospheric @keyframes (32) --- */
+@keyframes appear {
+  0% { opacity: 0; filter: blur(0.5rem); transform: translateY(1rem); }
+  50% { filter: blur(0); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes appear-zoom {
+  0% { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes scroll-up {
+  0% { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes develop {
+  0% { opacity: 0; }
+}
+@keyframes develop-soft {
+  0% { opacity: 0; transform: translateY(6px); }
+}
+@keyframes surface-in {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.97, 0.9); }
+}
+@keyframes ring-in {
+  0% { opacity: 0; transform: scale(0.5); }
+}
+@keyframes pop {
+  40% { transform: scale(1.06); }
+}
+@keyframes bell-swing {
+  0% { transform: rotate(0); }
+  18% { transform: rotate(22deg); }
+  to { transform: rotate(0); }
+}
+@keyframes bell-ring {
+  0% { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(7); }
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 100%; }
+  to { background-position: -100%; }
+}
+@keyframes slideDown {
+  0% { height: 0; }
+  to { height: var(--collapsible-panel-height); }
+}
+@keyframes slideUp {
+  0% { height: var(--collapsible-panel-height); }
+  to { height: 0; }
+}
+@keyframes stream-fade-in {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes landing-fade-up {
+  0% { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes landing-fade-in {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes landing-scale-in {
+  0% { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes landing-fade-left {
+  0% { opacity: 0; transform: translate(24px); }
+  to { opacity: 1; transform: translate(0); }
+}
+@keyframes landing-fade-right {
+  0% { opacity: 0; transform: translate(-24px); }
+  to { opacity: 1; transform: translate(0); }
+}
+@keyframes tableRowEnter {
+  0% { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes terminal-demo-blink {
+  0%, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes terminal-demo-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes terminal-demo-pulse {
+  0%, to { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes auto-group-flow-border-travel {
+  to { --auto-group-flow-angle: 360deg; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ping {
+  75%, to { opacity: 0; transform: scale(2); }
+}
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+@keyframes enter {
+  0% {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+      rotate(var(--tw-enter-rotate, 0));
+    filter: blur(var(--tw-enter-blur, 0));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+      scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+      rotate(var(--tw-exit-rotate, 0));
+    filter: blur(var(--tw-exit-blur, 0));
+  }
+}
+@keyframes accordion-down {
+  0% { height: 0; }
+  to { height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto)); }
+}
+@keyframes accordion-up {
+  0% { height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto)); }
+  to { height: 0; }
+}
+@keyframes caret-blink {
+  0%, 70%, to { opacity: 1; }
+  20%, 50% { opacity: 0; }
+}
+
+/* --- 2. Console Shell & Component @keyframes (16) --- */
+@keyframes ic-part-in {
+  0% { opacity: 0; }
+}
+@keyframes ic-part-out {
+  to { opacity: 0; }
+}
+@keyframes ic-banner-in {
+  0% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes ic-detail-in {
+  0% { opacity: 0; transform: translate(18px); }
+}
+@keyframes ic-detail-out {
+  to { opacity: 0; transform: translate(24px); }
+}
+@keyframes ic-orrery-grow {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ic-key-new {
+  0% { background-color: color-mix(in oklab, var(--lamp) 26%, transparent); }
+}
+@keyframes ic-swap-in {
+  0% { opacity: 0; transform: translateY(3px); }
+}
+@keyframes models-view-out {
+  to { opacity: 0; }
+}
+@keyframes models-view-in {
+  0% { opacity: 0; transform: translateY(14px); }
+}
+@keyframes ic-ms-more {
+  0%, 96% {
+    -webkit-mask-image: linear-gradient(270deg, #0000, #000 40px);
+    mask-image: linear-gradient(270deg, #0000, #000 40px);
+  }
+  to {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@keyframes ic-ms-tray-out {
+  to { opacity: 0; transform: translate(-50%, 24px); }
+}
+@keyframes ic-ms-tray-sink {
+  to { opacity: 0; transform: translateY(24px); }
+}
+@keyframes ic-ms-tray-in {
+  0% { opacity: 0; transform: translate(-50%, 24px); }
+}
+@keyframes ic-ms-tray-rise {
+  0% { opacity: 0; transform: translateY(24px); }
+}
+@keyframes team-swap {
+  0% { opacity: 0; transform: translateY(6px); }
+}
+
+/* --- 3. Landing & Journey Visualization @keyframes (19) --- */
+@keyframes lpb-grow {
+  0% { transform: scaleX(0); }
+}
+@keyframes lpb-rise {
+  0% { opacity: 0; transform: scaleY(0.15); }
+}
+@keyframes lpb-ping {
+  75%, to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes lpb-beat {
+  50% { filter: brightness(1.35); box-shadow: 0 0 10px 1px; }
+}
+@keyframes lpb-scan {
+  to { transform: translate(220px); }
+}
+@keyframes lpb-draw {
+  0% { stroke-dashoffset: 1px; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lpb-fade {
+  0% { opacity: 0; }
+}
+@keyframes lp-intro-land {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--moon) 60%, transparent); }
+  to { box-shadow: 0 0 0 16px #0000; }
+}
+@keyframes lp-live-ping {
+  75%, to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes lp-caret {
+  50% { opacity: 0; }
+}
+@keyframes lp-wait {
+  0% { opacity: 0.25; transform: scale(0.8); }
+}
+@keyframes lp-jy-play {
+  0% { transform: scaleX(0); }
+}
+@keyframes lp-jp-send {
+  0% { opacity: 0; translate: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { opacity: 0; translate: calc(100cqw - 8px); }
+}
+@keyframes lp-jp-flow {
+  to { stroke-dashoffset: -0.1px; }
+}
+@keyframes lp-jp-token {
+  0% { opacity: 0; transform: scaleY(0.2); }
+}
+@keyframes lp-jp-grow {
+  0% { flex-grow: 0; }
+}
+@keyframes lp-jp-line {
+  0% { opacity: 0; transform: translateY(6px); }
+}
+@keyframes lp-breathe {
+  50% { opacity: 0.7; transform: scale(1.08); }
+}
+@keyframes lp-drift {
+  to { transform: translate(6%); }
+}
+
+/* --- 4. Entry, Collapse & Relight Helpers --- */
+.develop > *,
+.develop-chars > span {
+  animation: 0.18s ease-out both develop;
+}
+
+.develop-chars > span {
+  display: inline-block;
+}
+
+.ic-swap {
+  animation: ic-swap-in 0.32s var(--ease-develop) both;
+}
+
+.motion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s var(--ease-glide), opacity 0.26s var(--ease-exit);
+}
+
+.motion-collapse > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.motion-collapse[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.42s var(--ease-glide), opacity 0.32s ease 80ms;
+}
+
+:is(.ic-meter, .ic-tile-meter, .horizon) > i {
+  transition: width 0.5s var(--ease-glide);
+}
+
+.horizon > i {
+  transition: width 0.7s var(--ease-glide);
+}
+
+/* Theme switch ambient relight pulse (720ms) */
+:root[data-relight] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 20%, color-mix(in oklab, var(--lamp) 18%, transparent), transparent 65%);
+  animation: ic-part-out 0.72s var(--ease-glide) both;
+}
+
+/* Skeleton Shimmer Surface */
+.ic-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--r-control);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="still"]) .ic-skeleton {
+    animation: skeleton-shimmer 1.6s linear infinite;
+  }
+}
+
+/* --- 5. Named View Transitions (Same-Document SPA Choreography) --- */
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--ease-glide);
+}
+
+.ic-shell [data-vt="ic-chrome"] { view-transition-class: block; }
+.ic-shell :is([data-vt="ic-main"], [data-vt="ic-banner"], [data-vt="ic-pinned"]) { view-transition-class: block ic-page; }
+.ic-shell [data-vt]:not([data-vt="ic-chrome"], [data-vt="ic-main"], [data-vt="ic-banner"], [data-vt="ic-pinned"]) { view-transition-class: ic-part; }
+
+/* Disable backdrop blur while morphing topbar <-> rail to prevent compositor tearing */
+.ic-shell[data-morphing] :is(.ic-topline, .ic-rail) {
+  background: var(--ink-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ic-shell[data-morphing] .ic-main * {
+  view-transition-name: none !important;
+}
+
+.ic-topline:not([hidden]),
+.ic-rail:not([hidden]) {
+  view-transition-name: console-bar;
+}
+
+.ic-page-title h1 { view-transition-name: page-title; view-transition-class: block; }
+.ic-page-figure { view-transition-name: page-figure; view-transition-class: block; }
+.ic-page-actions { view-transition-name: page-actions; view-transition-class: block; }
+.ic-page-tabs { view-transition-name: page-tabs; view-transition-class: block; }
+.ic-ms-results { view-transition-name: models-results; view-transition-class: block; min-width: 0; }
+.ic-topup-main { view-transition-name: wallet-step; view-transition-class: block; }
+
+::view-transition-old(.ic-page),
+::view-transition-old(.ic-part),
+::view-transition-new(.ic-page),
+::view-transition-new(.ic-part) {
+  animation: none;
+}
+
+::view-transition-old(.ic-page),
+::view-transition-old(.ic-part) {
+  opacity: 0;
+}
+
+::view-transition-new(.ic-part):only-child {
+  animation: ic-part-in 0.26s var(--ease-glide) both;
+}
+
+::view-transition-old(.ic-part):only-child {
+  opacity: 1;
+  animation: 0.18s both ic-part-out;
+}
+
+::view-transition-old(models-results) {
+  animation: 0.16s var(--ease-glide) both models-view-out;
+}
+
+::view-transition-new(models-results) {
+  animation: 0.34s var(--ease-glide) 60ms both models-view-in;
+}
+
+/* --- 6. Native Top-Layer Transitions (<dialog> & [popover]) --- */
+:is(dialog, [popover]) {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: var(--ease-glide);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="still"]) :is(dialog, [popover]) {
+    transform: translateY(-6px) scale(0.97, 0.94);
+  }
+}
+
+:is(dialog[open], [popover]:is(:popover-open, .\:popover-open)):where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style {
+      transform: translateY(-6px) scale(0.97, 0.92);
+    }
+  }
+}
+
+dialog::backdrop,
+[popover]::backdrop {
+  background-color: rgba(3, 4, 8, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: var(--ease-glide);
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop,
+[popover]:is(:popover-open, .\:popover-open):where(:not([data-closing]))::backdrop {
+  background-color: var(--veil);
+  backdrop-filter: blur(4px);
+  @starting-style {
+    background-color: rgba(3, 4, 8, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* --- 7. Reduced Motion & [data-motion="still"] Guards --- */
+:root[data-motion="still"] ::view-transition-group(*),
+:root[data-motion="still"] ::view-transition-old(*),
+:root[data-motion="still"] ::view-transition-new(*) {
+  animation: none !important;
+}
+
+:root[data-motion="still"] :is(
+  .develop > *,
+  .develop-chars > span,
+  .ic-swap,
+  .wb-view,
+  .ic-detail,
+  .ic-ms-tray,
+  .ic-orrery-bar,
+  .ic-skeleton
+) {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
+:root[data-motion="still"][data-relight] body::after {
+  animation: none !important;
+  display: none;
+}
+
+:root[data-motion="still"] :is(
+  .motion-collapse,
+  .ic-meter > i,
+  .ic-tile-meter > i,
+  .horizon > i,
+  .ic-heat i,
+  .ic-year-grid i,
+  .ic-rail,
+  .stage,
+  .ic-horizon[data-hl="live"]::after
+) {
+  transition: none !important;
+}
+
+:root[data-motion="still"] :is(dialog, [popover]) {
+  transition-duration: 0.1s;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .develop > *,
+  .develop-chars > span,
+  .ic-swap,
+  .wb-view,
+  .ic-detail,
+  .ic-ms-tray,
+  .ic-orrery-bar,
+  .ic-skeleton {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  :root[data-relight] body::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .ic-meter > i,
+  .ic-tile-meter > i,
+  .horizon > i,
+  .ic-year-grid i,
+  .motion-collapse,
+  .ic-rail,
+  .stage,
+  .ic-horizon[data-hl="live"]::after {
+    transition: none !important;
+  }
+
+  :is(dialog, [popover]) {
+    transition-duration: 0.1s;
+    transform: none !important;
+  }
+}

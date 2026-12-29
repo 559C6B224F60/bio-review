@@ -1,0 +1,1008 @@
+/* ==========================================================================
+   Iroha / SelenAPI — Collision-Proof Adapter Stylesheet for Study Sites
+   Wraps all 7 study subpages in the 3-theme Observatory design system
+   ("iroha" | "indigo" | "plain") while preserving native "paper" light mode
+   and never colliding with host tokens (--ink, --paper, --rail-w, etc.).
+   ========================================================================== */
+
+@import "./css/motion.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* ==========================================================================
+   1. Namespaced --ir-* Tokens (verbatim from css/tokens.css)
+   ========================================================================== */
+:root,
+:root[data-appearance="iroha"] {
+  --ir-ink: #06070b;
+  --ir-ink-solid: #0a0d15;
+  --ir-plate: #0f1421bd;
+  --ir-plate-2: #1c243a9e;
+  --ir-plate-solid: #0e1320;
+  --ir-plate-raised: #141a2b;
+  --ir-field: #080b13a8;
+  --ir-veil: #0304089e;
+
+  --ir-moon: #eaf0fc;
+  --ir-text: #cbd3e3;
+  --ir-dim: #8f99ad;
+  --ir-faint: #7b8498;
+
+  --ir-line: #a0b6e221;
+  --ir-line-strong: #a0b6e242;
+
+  --ir-brass: #cdb983;
+  --ir-brass-dim: #93855f;
+  --ir-brass-line: #cdb9835c;
+  --ir-brass-soft: #cdb9831a;
+  --ir-iroha-gold: #dcc25a;
+
+  --ir-lamp: #a9c4ff;
+  --ir-lamp-strong: #d3dfff;
+  --ir-lamp-soft: #8cb4ff1f;
+  --ir-lamp-line: #8cb4ff6b;
+  --ir-glow: #8cb4ff8c;
+  --ir-glow-soft: #8cb4ff33;
+  --ir-moon-disc: #e4e9f6;
+
+  --ir-ok: #86d3b4;
+  --ir-ok-soft: #86d3b421;
+  --ir-warn: #f0c873;
+  --ir-warn-soft: #f0c87321;
+  --ir-err: #ff9d8e;
+  --ir-err-soft: #ff9d8e21;
+  --ir-series-4: #8f6fb5;
+
+  --ir-shadow-float: 0 18px 50px #0009, 0 0 0 1px #a0b6e20f;
+  --ir-shadow-action: 0 0 22px -6px var(--ir-glow);
+  --ir-title-glow: 0 0 34px #96b9ff5c, 0 0 2px #fff3;
+  --ir-figure-glow: 0 0 40px #96b9ff4d;
+
+  --ir-font-body: "Public Sans Variable", "Public Sans", "Noto Sans SC Variable", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ir-font-display: "Lora Variable", "Lora", "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --ir-font-code: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --ir-r-control: 2px;
+  --ir-r-plate: 3px;
+  --ir-r-pop: 4px;
+
+  --ir-ease-glide: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --ir-ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
+  --ir-ease-jelly: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ir-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ir-ease-develop: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root,
+  :root[data-appearance="iroha"],
+  :root[data-appearance="indigo"] {
+    --ir-ease-glide: linear(0, 0.069, 0.21, 0.365, 0.508, 0.628, 0.724, 0.799, 0.855, 0.896, 0.927, 0.949, 0.965, 0.976, 0.984, 0.989, 0.993, 0.996, 0.998, 0.999, 1);
+    --ir-ease-spring: linear(0, 0.062, 0.204, 0.376, 0.548, 0.699, 0.821, 0.913, 0.976, 1.016, 1.037, 1.045, 1.045, 1.04, 1.032, 1.024, 1.017, 1.011, 1.006, 1.002, 1);
+    --ir-ease-jelly: linear(0, 0.08, 0.271, 0.503, 0.729, 0.915, 1.049, 1.129, 1.161, 1.158, 1.132, 1.095, 1.057, 1.024, 0.999, 0.983, 0.975, 0.974, 0.977, 0.982, 0.988, 0.994, 0.999, 1.002, 1.004, 1.003, 1.001, 1);
+  }
+}
+
+:root[data-appearance="indigo"] {
+  --ir-ink: #141a3b;
+  --ir-ink-solid: #141a3b;
+  --ir-plate: #19204a;
+  --ir-plate-2: #232a5c;
+  --ir-plate-solid: #1d2452;
+  --ir-plate-raised: #232a5c;
+  --ir-field: #141a3b9e;
+  --ir-veil: #080b1e9e;
+
+  --ir-moon: #f4f4fb;
+  --ir-text: #e6e7f2;
+  --ir-dim: #a9add0;
+  --ir-faint: #9095bd;
+
+  --ir-line: #2a3166;
+  --ir-line-strong: #5c6199;
+
+  --ir-brass: #f2d95c;
+  --ir-brass-dim: #8f93c6;
+  --ir-brass-line: #5c6199;
+  --ir-brass-soft: #c6c3ec1a;
+
+  --ir-lamp: #9ea3ec;
+  --ir-lamp-strong: #d8d6f4;
+  --ir-lamp-soft: #c6c3ec24;
+  --ir-lamp-line: #8f93c68c;
+  --ir-glow: #c6c3ec4d;
+  --ir-glow-soft: #c6c3ec24;
+  --ir-moon-disc: #f1eedf;
+
+  --ir-ok: #7fcf9a;
+  --ir-ok-soft: #7fcf9a24;
+  --ir-warn: #f2d95c;
+  --ir-warn-soft: #f2d95c1f;
+  --ir-err: #ef8fa5;
+  --ir-err-soft: #ef8fa524;
+
+  --ir-shadow-float: 0 18px 40px -18px #0009;
+  --ir-shadow-action: none;
+  --ir-title-glow: none;
+  --ir-figure-glow: none;
+
+  --ir-font-display: "Shippori Mincho B1", "Iroha Serif SC", "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --ir-r-control: 8px;
+  --ir-r-plate: 10px;
+  --ir-r-pop: 12px;
+}
+
+:root[data-appearance="plain"] {
+  --ir-ink: #0f1115;
+  --ir-ink-solid: #0f1115;
+  --ir-plate: #1d1f2580;
+  --ir-plate-2: #2d313b80;
+  --ir-plate-solid: #181b21;
+  --ir-plate-raised: #2d313b80;
+  --ir-field: #15171d80;
+  --ir-veil: #0009;
+
+  --ir-moon: #f3f4f6;
+  --ir-text: #dfe2e7;
+  --ir-dim: #a3a8b3;
+  --ir-faint: #868c98;
+
+  --ir-line: #262a33;
+  --ir-line-strong: #3a3f4b;
+
+  --ir-brass: #6ea2ff;
+  --ir-brass-dim: #8b919d;
+  --ir-brass-line: #3a3f4b;
+  --ir-brass-soft: #6ea2ff1a;
+
+  --ir-lamp: #6ea2ff;
+  --ir-lamp-strong: #b9d0ff;
+  --ir-lamp-soft: #6ea2ff1f;
+  --ir-lamp-line: #6ea2ff80;
+  --ir-glow: transparent;
+  --ir-glow-soft: transparent;
+  --ir-moon-disc: #dfe2e7;
+
+  --ir-ok: #5fc48a;
+  --ir-ok-soft: #5fc48a1f;
+  --ir-warn: #e3b341;
+  --ir-warn-soft: #e3b3411f;
+  --ir-err: #f0737a;
+  --ir-err-soft: #f0737a1f;
+
+  --ir-shadow-float: 0 12px 32px -16px #000000b3;
+  --ir-shadow-action: none;
+  --ir-title-glow: none;
+  --ir-figure-glow: none;
+
+  --ir-font-display: var(--ir-font-body);
+  --ir-ease-spring: var(--ir-ease-glide);
+  --ir-ease-jelly: var(--ir-ease-glide);
+  --ir-r-control: 6px;
+  --ir-r-plate: 8px;
+  --ir-r-pop: 10px;
+}
+
+/* ==========================================================================
+   2. Procedural Backdrop Stage Layers (WebGL2 Dome + ASCII Stars/Moon)
+   ========================================================================== */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ir-ease-glide);
+  display: block;
+}
+
+:root[data-iroha="on"][data-stage] .stage {
+  opacity: 0.48;
+}
+
+:root[data-iroha="on"][data-stage]:is([data-site="practice"], [data-site="exam"], [data-site="guide"]) .stage {
+  opacity: 0.34;
+}
+
+.ascii-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: var(--ir-font-code);
+  display: block;
+}
+
+.ic-backdrop-moon {
+  position: fixed;
+  right: -60px;
+  bottom: -60px;
+  z-index: -1;
+  width: min(400px, 44vw);
+  height: min(400px, 44vw);
+  pointer-events: none;
+  opacity: 0.36;
+}
+
+.ic-backdrop-moon canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: var(--ir-font-code);
+}
+
+:root:not([data-iroha="on"]) :is(.stage, .ascii-stars, .ic-backdrop-moon),
+:root:not([data-appearance="plain"]) :is(.ascii-stars, .ic-backdrop-moon),
+:root[data-stage] :is(.ascii-stars, .ic-backdrop-moon) {
+  display: none !important;
+}
+
+/* Observatory base canvas color & atmospheric fallback (no WebGL2 / file://) */
+html[data-iroha="on"] {
+  color-scheme: dark;
+  background-color: var(--ir-ink);
+  scrollbar-color: color-mix(in oklab, var(--ir-dim) 45%, transparent) transparent;
+}
+
+html[data-iroha="on"] body {
+  background-color: transparent;
+}
+
+html[data-iroha="on"][data-appearance="iroha"]:not([data-stage]) body {
+  background: radial-gradient(900px 620px at 12% -6%, color-mix(in oklab, var(--ir-lamp) 14%, transparent), transparent 70%), var(--ir-ink);
+  background-attachment: fixed;
+}
+
+html[data-iroha="on"][data-appearance="indigo"]:not([data-stage]) body {
+  background: radial-gradient(640px 440px at 0 0, #2a3170, transparent 70%), var(--ir-ink);
+  background-attachment: fixed;
+}
+
+html[data-iroha="on"][data-appearance="plain"] body {
+  background: var(--ir-ink);
+}
+
+html[data-iroha="on"] :focus-visible {
+  outline: 1.5px solid var(--ir-lamp);
+  outline-offset: 2px;
+}
+
+html[data-iroha="on"][data-appearance="indigo"] :focus-visible,
+html[data-iroha="on"][data-appearance="plain"] :focus-visible {
+  outline-color: var(--ir-brass);
+}
+
+/* Subtle moon-phase SVG glyph styles */
+.moon-glyph-dark {
+  fill: color-mix(in oklab, var(--ir-ink-solid) 76%, transparent);
+}
+.moon-glyph-lit {
+  fill: var(--ir-moon-disc);
+  filter: drop-shadow(0 0 2px var(--ir-glow-soft));
+}
+.moon-glyph-rim {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ir-moon) 50%, transparent);
+  stroke-width: 0.85px;
+}
+:root[data-appearance="paper"] .moon-glyph-dark {
+  fill: rgba(24, 29, 39, 0.16);
+}
+:root[data-appearance="paper"] .moon-glyph-lit {
+  fill: #23419e;
+  filter: none;
+}
+:root[data-appearance="paper"] .moon-glyph-rim {
+  stroke: rgba(35, 65, 158, 0.55);
+}
+
+/* ==========================================================================
+   3. Scoped Per-Site Token Remappings (ONLY when data-iroha="on")
+   ========================================================================== */
+
+/* --- 3a. Biochem & Cellbio Main Sites --- */
+html[data-iroha="on"][data-site="biochem"],
+html[data-iroha="on"][data-site="cellbio"] {
+  --paper: transparent;
+  --surface: color-mix(in oklab, var(--ir-plate-solid) 90%, transparent);
+  --surface-2: var(--ir-plate-raised);
+  --surface-3: var(--ir-plate-2);
+  --side: color-mix(in oklab, var(--ir-ink-solid) 90%, transparent);
+  --bar-bg: color-mix(in oklab, var(--ir-ink) 80%, transparent);
+
+  --ink: var(--ir-text);
+  --ink-strong: var(--ir-moon);
+  --ink-2: var(--ir-dim);
+  --ink-3: var(--ir-faint);
+
+  --rule: var(--ir-line);
+  --rule-2: color-mix(in oklab, var(--ir-line) 65%, transparent);
+  --diag-dot: color-mix(in oklab, var(--ir-lamp) 12%, transparent);
+  --diag-tree: var(--ir-faint);
+  --diag-arrow: var(--ir-lamp);
+
+  --cbb: var(--ir-lamp);
+  --cbb-2: var(--ir-lamp-strong);
+  --cbb-3: color-mix(in oklab, var(--ir-lamp) 32%, transparent);
+  --cbb-bg: var(--ir-lamp-soft);
+  --cbb-hover: var(--ir-moon);
+  --cbb-ink: var(--ir-lamp-strong);
+
+  --dnp: var(--ir-brass);
+  --dnp-line: var(--ir-brass-line);
+  --dnp-bg: var(--ir-brass-soft);
+  --dnp-ink: var(--ir-brass);
+  --dnp-badge-ink: var(--ir-ink-solid);
+
+  --gfp: var(--ir-ok);
+  --gfp-line: var(--ir-ok);
+  --gfp-bg: var(--ir-ok-soft);
+
+  --biuret: var(--ir-err);
+  --biuret-line: var(--ir-err);
+  --biuret-bg: var(--ir-err-soft);
+
+  --ninhydrin: var(--ir-series-4);
+  --ninhydrin-line: var(--ir-series-4);
+  --ninhydrin-bg: color-mix(in oklab, var(--ir-series-4) 16%, transparent);
+
+  --slate: var(--ir-dim);
+  --slate-line: var(--ir-line-strong);
+  --slate-bg: var(--ir-field);
+
+  --mark-bg: var(--ir-brass-soft);
+  --mark-ink: var(--ir-moon);
+  --cover-bg: color-mix(in oklab, var(--ir-plate-raised) 88%, var(--ir-lamp) 12%);
+  --cover-line: var(--ir-brass-line);
+  --flash-bg: var(--ir-brass-soft);
+
+  --shadow-sm: 0 2px 10px #0006;
+  --shadow-md: 0 10px 30px #0008;
+  --shadow-lg: var(--ir-shadow-float);
+
+  --serif: var(--ir-font-display);
+  --mono: var(--ir-font-code);
+  --radius-sm: var(--ir-r-control);
+  --radius-md: var(--ir-r-plate);
+  --radius-lg: var(--ir-r-pop);
+}
+
+html[data-iroha="on"]:is([data-site="biochem"], [data-site="cellbio"]) :is(.bar, .side) {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"]:is([data-site="biochem"], [data-site="cellbio"]) :is(.kbd-dialog, .kbd-modal, .gloss-pop, .original-pop, .cmp-pane, .lightbox, .modal, .sheet) {
+  background: var(--ir-plate-solid);
+  border-color: var(--ir-line-strong);
+  box-shadow: var(--ir-shadow-float);
+}
+
+html[data-iroha="on"]:is([data-site="biochem"], [data-site="cellbio"]) .gloss-sticky {
+  background: color-mix(in oklab, var(--ir-ink) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"]:is([data-site="biochem"], [data-site="cellbio"]) .read-progress,
+html[data-iroha="on"]:is([data-site="biochem"], [data-site="cellbio"]) .gloss-reading-progress {
+  background: linear-gradient(90deg, var(--ir-lamp), var(--ir-brass));
+  box-shadow: 0 0 10px var(--ir-glow-soft);
+}
+
+/* --- 3b. Maogai --- */
+html[data-iroha="on"][data-site="maogai"] {
+  --bg: transparent;
+  --surface: color-mix(in oklab, var(--ir-plate-solid) 88%, transparent);
+  --surface-2: var(--ir-plate-raised);
+  --surface-3: var(--ir-plate-2);
+  --ink: var(--ir-text);
+  --ink-2: var(--ir-dim);
+  --ink-3: var(--ir-faint);
+  --line: var(--ir-line);
+  --line-strong: var(--ir-line-strong);
+  --accent: var(--ir-brass);
+  --accent-hover: var(--ir-moon);
+  --accent-soft: var(--ir-brass-soft);
+  --accent-ink: var(--ir-brass);
+  --on-accent: var(--ir-ink-solid);
+  --teal: var(--ir-lamp);
+  --teal-ink: var(--ir-lamp-strong);
+  --teal-soft: var(--ir-lamp-soft);
+  --amber-ink: var(--ir-warn);
+  --amber-soft: var(--ir-warn-soft);
+  --ok: var(--ir-ok);
+  --ok-ink: var(--ir-ink-solid);
+  --ok-soft: var(--ir-ok-soft);
+  --danger: var(--ir-err);
+  --danger-ink: var(--ir-ink-solid);
+  --danger-soft: var(--ir-err-soft);
+  --focus: var(--ir-lamp);
+  --highlight: var(--ir-brass-soft);
+  --prio-high: var(--ir-warn);
+  --prio-normal: var(--ir-dim);
+  --toast-bg: var(--ir-plate-solid);
+  --toast-ink: var(--ir-moon);
+  --shadow-1: 0 2px 12px #0007;
+  --shadow-2: var(--ir-shadow-float);
+  --font-serif: var(--ir-font-display);
+  --ease: var(--ir-ease-glide);
+}
+
+html[data-iroha="on"][data-site="maogai"] :is(.rail, .topbar, .bottomnav, .reader-topbar) {
+  background: color-mix(in oklab, var(--ir-ink-solid) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"][data-site="maogai"] :is(.dialog, .search-dialog, .q-dialog) {
+  background: var(--ir-plate-solid);
+  border: 1px solid var(--ir-line-strong);
+  box-shadow: var(--ir-shadow-float);
+  color: var(--ir-text);
+}
+
+/* --- 3c. Mayuan (NEVER override --rail-w!) --- */
+html[data-iroha="on"][data-site="mayuan"] {
+  --surface: transparent;
+  --surface-lowest: color-mix(in oklab, var(--ir-ink-solid) 92%, transparent);
+  --surface-low: color-mix(in oklab, var(--ir-plate-solid) 88%, transparent);
+  --surface-container: color-mix(in oklab, var(--ir-plate-raised) 88%, transparent);
+  --surface-high: var(--ir-plate-2);
+  --surface-highest: color-mix(in oklab, var(--ir-plate-raised) 80%, var(--ir-lamp) 20%);
+  --on-surface: var(--ir-text);
+  --on-surface-variant: var(--ir-dim);
+  --outline: var(--ir-line-strong);
+  --outline-variant: var(--ir-line);
+
+  --primary: var(--ir-brass);
+  --on-primary: var(--ir-ink-solid);
+  --primary-container: var(--ir-brass-soft);
+  --on-primary-container: var(--ir-moon);
+  --primary-hover: var(--ir-lamp-strong);
+
+  --secondary: var(--ir-lamp);
+  --on-secondary: var(--ir-ink-solid);
+  --secondary-container: var(--ir-lamp-soft);
+  --on-secondary-container: var(--ir-lamp-strong);
+
+  --tertiary: var(--ir-warn);
+  --on-tertiary: var(--ir-ink-solid);
+  --tertiary-container: var(--ir-warn-soft);
+  --on-tertiary-container: var(--ir-warn);
+
+  --error: var(--ir-err);
+  --on-error: var(--ir-ink-solid);
+  --error-container: var(--ir-err-soft);
+  --on-error-container: var(--ir-err);
+
+  --success: var(--ir-ok);
+  --on-success: var(--ir-ink-solid);
+  --success-container: var(--ir-ok-soft);
+  --on-success-container: var(--ir-ok);
+
+  --scrim: rgba(3, 4, 8, 0.72);
+  --focus: var(--ir-lamp);
+  --shadow-1: 0 2px 12px #0007;
+  --shadow-2: var(--ir-shadow-float);
+
+  --hero-grad: linear-gradient(135deg, color-mix(in oklab, var(--ir-plate-solid) 90%, var(--ir-lamp) 10%), color-mix(in oklab, var(--ir-ink-solid) 92%, var(--ir-brass) 8%));
+  --hero-ink: var(--ir-moon);
+  --hero-muted: var(--ir-dim);
+  --hero-chip: var(--ir-field);
+
+  --book-bg: var(--ir-plate-raised);
+  --book-ink: var(--ir-moon);
+  --book-line: var(--ir-brass-line);
+  --state-hover: color-mix(in oklab, var(--ir-lamp) 10%, transparent);
+  --state-active: color-mix(in oklab, var(--ir-lamp) 16%, transparent);
+  --code-bg: var(--ir-field);
+  --code-ink: var(--ir-lamp-strong);
+  --mark: var(--ir-brass-soft);
+  --mark-ink: var(--ir-moon);
+
+  --r-xs: var(--ir-r-control);
+  --r-sm: var(--ir-r-plate);
+  --r-md: var(--ir-r-plate);
+  --r-lg: var(--ir-r-pop);
+  --r-xl: var(--ir-r-pop);
+
+  --font-serif: var(--ir-font-display);
+  --ease: var(--ir-ease-glide);
+  --ease-out: var(--ir-ease-spring);
+}
+
+html[data-iroha="on"][data-site="mayuan"] :is(.rail, .topbar, .bottomnav) {
+  background: color-mix(in oklab, var(--ir-ink-solid) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"][data-site="mayuan"] :is(.dialog, .search-dialog, .account-dialog, .q-dialog) {
+  background: var(--ir-plate-solid);
+  border: 1px solid var(--ir-line-strong);
+  box-shadow: var(--ir-shadow-float);
+  color: var(--ir-text);
+}
+
+html[data-iroha="on"][data-site="mayuan"] .outline-box {
+  background: var(--ir-brass-soft);
+  color: var(--ir-moon);
+  border: 1px solid var(--ir-brass-line);
+}
+
+html[data-iroha="on"][data-site="mayuan"] .hero {
+  border: 1px solid var(--ir-line);
+}
+
+html[data-iroha="on"][data-site="mayuan"] .hero::before,
+html[data-iroha="on"][data-site="mayuan"] .hero::after {
+  opacity: 0.25;
+}
+
+/* --- 3d. Biochem Practice, Cellbio Exam & Review Guide --- */
+html[data-iroha="on"][data-site="practice"] {
+  --bg: transparent;
+  --card: color-mix(in oklab, var(--ir-plate-solid) 88%, transparent);
+  --fg: var(--ir-text);
+  --muted: var(--ir-dim);
+  --line: var(--ir-line);
+  --accent: var(--ir-lamp);
+}
+
+html[data-iroha="on"][data-site="exam"] {
+  --bg: transparent;
+  --paper: color-mix(in oklab, var(--ir-plate-solid) 88%, transparent);
+  --ink: var(--ir-text);
+  --muted: var(--ir-dim);
+  --rule: var(--ir-line);
+  --blue: var(--ir-lamp);
+  --soft: var(--ir-plate-raised);
+  --warm: var(--ir-field);
+  --green: var(--ir-ok);
+}
+
+html[data-iroha="on"][data-site="exam"] .toolbar {
+  background: color-mix(in oklab, var(--ir-ink-solid) 84%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"][data-site="guide"] {
+  --paper: transparent;
+  --ink: var(--ir-text);
+  --secondary: var(--ir-dim);
+  --rule: var(--ir-line);
+  --soft: var(--ir-plate-raised);
+  --accent: var(--ir-lamp);
+}
+
+html[data-iroha="on"][data-site="guide"] .tools {
+  background: color-mix(in oklab, var(--ir-ink-solid) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: var(--ir-line);
+}
+
+html[data-iroha="on"]:is([data-site="practice"], [data-site="guide"]) :is(header, main > p.muted) {
+  text-shadow: 0 1px 10px rgba(3, 4, 8, 0.92);
+}
+
+html[data-iroha="on"][data-site="guide"] #guide-find-box {
+  background: var(--ir-plate-solid);
+  border-color: var(--ir-line-strong);
+  box-shadow: var(--ir-shadow-float);
+}
+
+/* ==========================================================================
+   4. Signature Observatory Visual Grammar (under html[data-iroha="on"])
+   ========================================================================== */
+
+/* 5-layer brass corner L-ticks ONLY in iroha preset */
+html[data-iroha="on"][data-appearance="iroha"] :is(
+  .home-hero, .hero, .stat-card, .qcard, .q-card, .gcard, .cp-card,
+  .deck-card, .chapter-card, .chap-card, .kp-card, .leaf-card,
+  .panel, .aside-card, .progress-panel, .progress-card,
+  .card, .y26-card, .exam-hero, .exam-card, .pred-card,
+  .study-hero, .setup-card, .sum-card, .result-hero, .outer, #toc
+) {
+  border-color: var(--ir-line);
+  background-image:
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(90deg, var(--ir-brass-line), transparent 46%);
+  background-position: 0 0, 0 0, 100% 100%, 100% 100%, 0 0;
+  background-repeat: no-repeat;
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 100% 1px;
+  background-origin: border-box;
+  border-radius: var(--ir-r-plate);
+}
+
+/* Keep hero gradient layered smoothly behind corner ticks in mayuan */
+html[data-iroha="on"][data-appearance="iroha"][data-site="mayuan"] .hero {
+  background-image:
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(var(--ir-brass-line), var(--ir-brass-line)),
+    linear-gradient(90deg, var(--ir-brass-line), transparent 46%),
+    var(--hero-grad);
+  background-position: 0 0, 0 0, 100% 100%, 100% 100%, 0 0, 0 0;
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 100% 1px, 100% 100%;
+}
+
+/* 45-degree brass diamond prefix ONLY in iroha preset */
+html[data-iroha="on"][data-appearance="iroha"] .panel-title::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+  background: var(--ir-brass);
+  transform: rotate(45deg);
+  vertical-align: 2px;
+}
+
+/* Display typography & restrained glow */
+html[data-iroha="on"] :is(h1, .hero-title, .home-hero h1, .exam-hero h1, .study-hero h1) {
+  font-family: var(--ir-font-display);
+  color: var(--ir-moon);
+}
+
+html[data-iroha="on"][data-appearance="iroha"] :is(h1, .hero-title, .home-hero h1, .exam-hero h1, .study-hero h1) {
+  letter-spacing: 0.02em;
+  text-shadow: var(--ir-title-glow);
+}
+
+html[data-iroha="on"][data-appearance="plain"] :is(h1, .hero-title, .home-hero h1, .exam-hero h1, .study-hero h1) {
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+/* Tabular figures everywhere */
+html[data-iroha="on"] :is(
+  .stat-val, .stat-big, .hero-fact-value, .mini-stat, .exam-stat,
+  .result-stat, .meta b, .quiz-progress, .nav-cnt, .kp-card-count, .gt-stat
+) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card crispness in Indigo & Plain */
+html[data-iroha="on"][data-appearance="indigo"] :is(.btn, button.primary, .ic-pill) {
+  border-radius: 99px;
+}
+
+html[data-iroha="on"][data-appearance="plain"] :is(
+  .home-hero, .hero, .stat-card, .qcard, .q-card, .gcard, .cp-card,
+  .deck-card, .chapter-card, .chap-card, .kp-card, .leaf-card,
+  .panel, .aside-card, .progress-panel, .progress-card, .card, .y26-card
+) {
+  box-shadow: none;
+}
+
+/* Subtle glass blur on elevated panels in iroha */
+html[data-iroha="on"][data-appearance="iroha"] :is(.stat-card, .panel, .aside-card, .progress-card, .progress-panel, .setup-card, .sum-card) {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   5. WAAPI Caterpillar Sliding Highlight Hook ([data-ir-hl])
+   ========================================================================== */
+[data-ir-hl] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-ir-hl]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--hl-w, 0);
+  height: var(--hl-h, 0);
+  transform: translate3d(var(--hl-x, 0), var(--hl-y, 0), 0);
+  background: var(--ir-lamp-soft);
+  box-shadow: inset 0 -1.5px 0 var(--ir-lamp);
+  border-radius: var(--ir-r-control);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-ir-hl][data-hl]::before {
+  opacity: 1;
+}
+
+:root[data-appearance="plain"] [data-ir-hl]::before {
+  background: var(--ir-plate-raised);
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+:root[data-appearance="paper"] [data-ir-hl]::before {
+  background: rgba(35, 65, 158, 0.1);
+  box-shadow: inset 0 -1.5px 0 #23419e;
+}
+
+/* ==========================================================================
+   6. Native Top-Layer Dialog & Popover Transitions
+   ========================================================================== */
+dialog[open] {
+  transition: opacity 0.24s var(--ir-ease-glide), transform 0.24s var(--ir-ease-spring), display, overlay;
+  transition-behavior: allow-discrete;
+}
+
+dialog::backdrop {
+  background: var(--ir-veil);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   7. CSS Scroll-Driven Progress Rail
+   ========================================================================== */
+.ir-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 250;
+  background: linear-gradient(90deg, var(--ir-lamp), var(--ir-brass));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--ir-scroll-p, 0));
+  pointer-events: none;
+}
+
+:root[data-appearance="paper"] .ir-scroll-progress {
+  background: linear-gradient(90deg, #23419e, #4d6ad0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ir-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .ir-scroll-progress {
+      animation: ir-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* ==========================================================================
+   8. Observatory Control Dock (.ir-dock) & Native Popover Menu (#ir-studio-pop)
+   Works seamlessly in dark Iroha modes AND light Paper mode!
+   ========================================================================== */
+.ir-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  z-index: 90;
+  font-family: var(--ir-font-body);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ir-dock.is-floating {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 160;
+}
+
+.ir-hub-link,
+.ir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--ir-r-control);
+  border: 1px solid var(--ir-line-strong);
+  background: color-mix(in oklab, var(--ir-plate-solid) 86%, transparent);
+  color: var(--ir-moon);
+  text-decoration: none;
+  font: 500 12px/1 var(--ir-font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+}
+
+.ir-hub-link:hover,
+.ir-chip:hover {
+  border-color: var(--ir-brass);
+  background: var(--ir-brass-soft);
+  color: var(--ir-moon);
+}
+
+.ir-chip svg {
+  flex: none;
+}
+
+:root[data-appearance="indigo"] :is(.ir-hub-link, .ir-chip) {
+  border-radius: 99px;
+}
+
+:root[data-appearance="paper"] :is(.ir-hub-link, .ir-chip) {
+  border-color: rgba(24, 29, 39, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  color: #181d27;
+  border-radius: 6px;
+}
+
+:root[data-appearance="paper"] :is(.ir-hub-link, .ir-chip):hover {
+  border-color: #23419e;
+  background: #eef2fd;
+  color: #1d3582;
+}
+
+@media (max-width: 720px) {
+  .ir-hub-label,
+  .ir-chip-label {
+    display: none;
+  }
+  .ir-hub-link,
+  .ir-chip {
+    padding: 0 7px;
+  }
+}
+
+/* Native [popover] Observatory Studio Menu */
+#ir-studio-pop {
+  position: fixed;
+  inset: 56px 14px auto auto;
+  margin: 0;
+  min-width: 248px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--ir-line-strong);
+  border-radius: var(--ir-r-pop);
+  background: color-mix(in oklab, var(--ir-plate-solid) 96%, transparent);
+  color: var(--ir-text);
+  box-shadow: var(--ir-shadow-float);
+  font-family: var(--ir-font-body);
+  font-size: 12.5px;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  z-index: 300;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.18s var(--ir-ease-glide), transform 0.18s var(--ir-ease-spring), display, overlay;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  #ir-studio-pop:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+#ir-studio-pop:not(:popover-open):not([data-ir-open]) {
+  display: none;
+}
+
+#ir-studio-pop .ir-pop-hd {
+  padding: 5px 9px 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ir-faint);
+}
+
+#ir-studio-pop .ir-pop-sep {
+  height: 1px;
+  background: var(--ir-line);
+  margin: 6px 2px;
+}
+
+#ir-studio-pop button,
+#ir-studio-pop a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--ir-r-control);
+  background: transparent;
+  color: var(--ir-text);
+  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s;
+}
+
+#ir-studio-pop button:hover,
+#ir-studio-pop a:hover {
+  background: var(--ir-lamp-soft);
+  color: var(--ir-moon);
+}
+
+#ir-studio-pop [aria-pressed="true"],
+#ir-studio-pop [aria-current="page"] {
+  background: var(--ir-brass-soft);
+  color: var(--ir-brass);
+}
+
+:root[data-appearance="paper"] #ir-studio-pop {
+  border-color: rgba(24, 29, 39, 0.15);
+  background: rgba(255, 255, 255, 0.97);
+  color: #181d27;
+  box-shadow: 0 18px 46px rgba(24, 29, 39, 0.16);
+}
+
+:root[data-appearance="paper"] #ir-studio-pop .ir-pop-hd {
+  color: #64748b;
+}
+
+:root[data-appearance="paper"] #ir-studio-pop .ir-pop-sep {
+  background: rgba(24, 29, 39, 0.09);
+}
+
+:root[data-appearance="paper"] #ir-studio-pop button,
+:root[data-appearance="paper"] #ir-studio-pop a {
+  color: #1e293b;
+}
+
+:root[data-appearance="paper"] #ir-studio-pop button:hover,
+:root[data-appearance="paper"] #ir-studio-pop a:hover {
+  background: #eef2fd;
+  color: #1d3582;
+}
+
+:root[data-appearance="paper"] #ir-studio-pop [aria-pressed="true"],
+:root[data-appearance="paper"] #ir-studio-pop [aria-current="page"] {
+  background: #fef9e7;
+  color: #7c4d00;
+}
+
+/* Ensure floating dock doesn't cover top-right text on simple subpages */
+html[data-site="practice"] main,
+html[data-site="exam"] main,
+html[data-site="guide"] main {
+  padding-top: max(1rem, 48px);
+}
+
+/* ==========================================================================
+   9. Print Safety
+   ========================================================================== */
+@media print {
+  html[data-iroha="on"] {
+    color-scheme: light !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .stage,
+  .ascii-stars,
+  .ic-backdrop-moon,
+  .ir-dock,
+  .ir-scroll-progress,
+  #ir-studio-pop {
+    display: none !important;
+  }
+}

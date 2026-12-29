@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="iroha-mark-title">
+  <title id="iroha-mark-title">Iroha / SelenAPI Brand Mark</title>
+  <defs>
+    <radialGradient id="iroha-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a9c4ff" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#a9c4ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#06070b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iroha-moon-fill" x1="25%" y1="18%" x2="80%" y2="88%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e4e9f6"/>
+      <stop offset="100%" stop-color="#a9c4ff"/>
+    </linearGradient>
+    <clipPath id="iroha-disc-clip">
+      <circle cx="64" cy="64" r="32"/>
+    </clipPath>
+  </defs>
+  <g id="backdrop">
+    <rect x="0" y="0" width="128" height="128" rx="20" fill="#06070b"/>
+    <circle cx="64" cy="64" r="54" fill="url(#iroha-halo)"/>
+  </g>
+  <g id="orbital-frame" fill="none" stroke="#cdb983" stroke-opacity="0.55" stroke-width="1">
+    <circle cx="64" cy="64" r="46"/>
+    <path d="M12,24 L12,12 L24,12 M104,12 L116,12 L116,24 M116,104 L116,116 L104,116 M24,116 L12,116 L12,104"/>
+  </g>
+  <g id="lunar-core">
+    <circle cx="64" cy="64" r="32" fill="#0e1320"/>
+    <path d="M64,32 A32,32 0 0 1 64,96 A14,32 0 0 1 64,32 Z" fill="url(#iroha-moon-fill)" clip-path="url(#iroha-disc-clip)"/>
+    <circle cx="64" cy="64" r="32" fill="none" stroke="#eaf0fc" stroke-opacity="0.48" stroke-width="1.2"/>
+  </g>
+  <g id="diamond-accent">
+    <polygon points="64,14 68,18 64,22 60,18" fill="#eaf0fc"/>
+    <circle cx="110" cy="64" r="2" fill="#cdb983"/>
+    <circle cx="18" cy="64" r="1.5" fill="#a9c4ff"/>
+  </g>
+</svg>

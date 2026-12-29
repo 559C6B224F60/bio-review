@@ -1,117 +1,781 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark" data-appearance="iroha" data-motion="ambient">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期末复习站 · 生物化学 / 细胞生物学 / 马克思主义基本原理 / 毛泽东思想概论</title>
-<style>
-  :root{
-    --bg:#0a0e17; --ink:#e9eef7; --muted:#93a0b8;
-    --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.035);
-    --biochem:#3ddc97; --cellbio:#6aa9ff; --mayuan:#ff9f8a; --maogai:#e9c46a;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.7;
-    display:flex; align-items:center; justify-content:center; padding:48px 20px;
-    background-image:
-      radial-gradient(900px 500px at 12% -8%, rgba(61,220,151,.13), transparent 62%),
-      radial-gradient(900px 520px at 88% 8%, rgba(106,169,255,.14), transparent 62%),
-      radial-gradient(700px 360px at 50% 108%, rgba(255,159,138,.10), transparent 65%);
-  }
-  main{width:100%; max-width:820px}
-  .eyebrow{
-    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
-    color:var(--muted); margin:0 0 14px;
-  }
-  h1{
-    font-size:clamp(28px,5.2vw,42px); line-height:1.24; letter-spacing:-.022em;
-    margin:0 0 12px; font-weight:650;
-  }
-  .sub{color:var(--muted); margin:0 0 38px; font-size:15px}
-  .grid{display:grid; gap:16px; grid-template-columns:1fr 1fr}
-  @media (max-width:680px){ .grid{grid-template-columns:1fr} }
-  a.card{
-    position:relative; display:block; text-decoration:none; color:inherit;
-    background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:26px 24px 24px; overflow:hidden;
-    transition:transform .18s ease, border-color .18s ease, background .18s ease;
-  }
-  a.card:hover{ transform:translateY(-3px); border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.055) }
-  a.card:focus-visible{ outline:2px solid var(--biochem); outline-offset:3px }
-  a.card::before{
-    content:""; position:absolute; inset:0 0 auto 0; height:2px;
-    background:var(--accent); opacity:.85;
-  }
-  .card.biochem{ --accent:var(--biochem) }
-  .card.cellbio{ --accent:var(--cellbio) }
-  .card.mayuan{ --accent:var(--mayuan) }
-  .card.maogai{ --accent:var(--maogai) }
-  .tag{
-    display:inline-block; font-size:11.5px; letter-spacing:.06em;
-    color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 34%, transparent);
-    border-radius:999px; padding:2px 9px; margin-bottom:14px;
-  }
-  .card h2{ font-size:19px; margin:0 0 6px; font-weight:620; letter-spacing:-.01em }
-  .card p{ margin:0 0 18px; font-size:13.5px; color:var(--muted) }
-  .meta{
-    display:flex; gap:16px; font-size:12.5px; color:var(--muted);
-    border-top:1px solid var(--line); padding-top:14px;
-  }
-  .meta b{ color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums }
-  .go{ position:absolute; right:20px; top:22px; color:var(--accent); opacity:.55; font-size:18px }
-  footer{margin-top:26px; font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px}
-  code{
-    font:12px ui-monospace,SFMono-Regular,Menlo,monospace;
-    background:rgba(255,255,255,.06); padding:1px 6px; border-radius:5px;
-  }
-</style>
-</head>
-<body>
-<main>
-  <p class="eyebrow">Final Review · 期末复习</p>
-  <h1>生物化学 · 细胞生物学<br>马克思主义基本原理 · 毛泽东思想概论</h1>
-  <p class="sub">四门课的讲义、题库与考点精讲，全部离线可用的静态页面；马原登录后还支持云端同步进度。</p>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <title>期末复习观测台 · 生物化学 / 细胞生物学 / 马原 / 毛概</title>
+  <link rel="icon" type="image/svg+xml" href="./iroha-kit/assets/iroha-mark.svg">
+  <link rel="stylesheet" href="./iroha-kit/css/iroha.css">
+  <script>
+    (() => {
+      try {
+        const raw = localStorage.getItem("iroha:shift:v1") || "iroha";
+        const a = ["iroha", "indigo", "plain"].includes(raw) ? raw : "iroha";
+        const m = localStorage.getItem("iroha:ambient:v1") === "still" ? "still" : "ambient";
+        const r = document.documentElement;
+        r.dataset.appearance = a;
+        r.dataset.motion = m;
+        const mc = { iroha: "#06070b", indigo: "#141a3b", plain: "#0f1115" };
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", mc[a]);
+      } catch {}
+    })();
+  </script>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
 
-  <div class="grid">
-    <a class="card biochem" href="biochem/">
-      <span class="go">↗</span>
-      <span class="tag">生物化学（上）</span>
-      <h2>生化复习总站</h2>
-      <p>按章节组织的讲义、真题与名词精编，附 19 份课件逐页对照。</p>
-      <div class="meta"><span><b>19</b> 份课件</span><span><b>736</b> 页</span></div>
-    </a>
-    <a class="card cellbio" href="cellbio/">
-      <span class="go">↗</span>
-      <span class="tag">细胞生物学</span>
-      <h2>细胞生物学复习总站</h2>
-      <p>1–14 章讲义、易混对比总表、药物靶点速查，附 22 份课件逐页对照。</p>
-      <div class="meta"><span><b>22</b> 份课件</span><span><b>1259</b> 页</span></div>
-    </a>
-    <a class="card mayuan" href="mayuan/">
-      <span class="go">↗</span>
-      <span class="tag">马克思主义基本原理</span>
-      <h2>马原 · 考点反查</h2>
-      <p>《马克思主义基本原理（2023年版）》94 个考点精讲，1,455 道客观题逐题反查；错题本、易混辨析、立即判题，登录后学习进度云端同步。</p>
-      <div class="meta"><span><b>94</b> 个考点</span><span><b>1,455</b> 道题</span><span><b>27</b> 道易混辨析</span></div>
-    </a>
-    <a class="card maogai" href="maogai/">
-      <span class="go">↗</span>
-      <span class="tag">毛泽东思想概论</span>
-      <h2>毛概 · 复习站</h2>
-      <p>《毛泽东思想和中国特色社会主义理论体系概论（2023年版）》10 个篇章、99 个细目精讲、1,350 段原文可定位、1,114 道自测题；含错题本、收藏与全局搜索。</p>
-      <div class="meta"><span><b>99</b> 个细目</span><span><b>1,114</b> 道题</span><span><b>1,350</b> 段原文</span></div>
-    </a>
+    .hub-main {
+      max-width: 1120px;
+      padding: 36px var(--gutter) 72px;
+    }
+
+    .hub-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .hub-hero-head {
+      align-items: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .hub-hero-head h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.24;
+      margin: 0;
+    }
+
+    .hub-subtitle {
+      margin: 10px 0 0;
+      color: var(--dim);
+      font-size: 14px;
+      max-width: 62ch;
+    }
+
+    .hub-lab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin: 0 0 22px;
+    }
+
+    .hub-lab-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hub-tiles {
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .hub-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hub-tiles {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .hub-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hub-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px 22px 20px;
+      transition: transform 0.2s var(--ease-glide), border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .hub-card:hover {
+      border-color: var(--brass-line);
+      box-shadow: var(--shadow-float);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :root:not([data-motion="still"]) .hub-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .hub-card[hidden] {
+      display: none;
+    }
+
+    .hub-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hub-card-link:hover .hub-card-title {
+      color: var(--lamp-strong);
+    }
+
+    .hub-card-title {
+      margin: 0 0 8px;
+      font: 600 19px/1.3 var(--font-display);
+      letter-spacing: 0.02em;
+      color: var(--moon);
+      transition: color 0.16s;
+    }
+
+    :root[data-appearance="plain"] .hub-card-title {
+      font-family: var(--font-body);
+      letter-spacing: -0.01em;
+    }
+
+    .hub-card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--dim);
+    }
+
+    .hub-card-arrow {
+      font-size: 15px;
+      color: var(--brass);
+      opacity: 0.78;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease-spring), opacity 0.18s;
+    }
+
+    .hub-card:hover .hub-card-arrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    .hub-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-stats b {
+      color: var(--moon);
+      font-weight: 600;
+    }
+
+    .hub-companions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .hub-comp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-control);
+      background: var(--field);
+      color: var(--text);
+      font-size: 12px;
+      text-decoration: none;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .hub-comp-link:hover {
+      border-color: var(--lamp-line);
+      background: var(--lamp-soft);
+      color: var(--moon);
+    }
+
+    :root[data-appearance="indigo"] .hub-comp-link {
+      border-radius: 99px;
+    }
+
+    .hub-prog-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hub-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-prog-meta b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hub-footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 22px;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    .hub-footer-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .hub-tile-label {
+      font-size: 11.5px;
+      color: var(--dim);
+      letter-spacing: 0.03em;
+    }
+
+    .hub-tile-value {
+      font: 600 22px/1.2 var(--font-display);
+      color: var(--moon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :root[data-appearance="plain"] .hub-tile-value {
+      font-family: var(--font-body);
+    }
+
+    .hub-tile-sub {
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .ic-popover {
+      position: fixed;
+      inset: 58px var(--gutter) auto auto;
+      margin: 0;
+      min-width: 232px;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-pop);
+      background: color-mix(in oklab, var(--plate-solid) 95%, transparent);
+      color: var(--text);
+      box-shadow: var(--shadow-float);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      z-index: 60;
+    }
+
+    .ic-popover button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: var(--r-control);
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .ic-popover button:hover {
+      background: var(--lamp-soft);
+      color: var(--moon);
+    }
+
+    .ic-popover button[aria-pressed="true"] {
+      background: var(--brass-soft);
+      color: var(--brass);
+    }
+
+    .ic-backdrop-moon {
+      position: fixed;
+      right: -56px;
+      bottom: -56px;
+      z-index: -1;
+      width: min(400px, 44vw);
+      height: min(400px, 44vw);
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .ic-backdrop-moon canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      font-family: var(--font-code);
+    }
+
+    .hub-pop-label {
+      padding: 4px 10px 6px;
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+
+    .hub-pop-label.is-mid {
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .hub-hide-sm {
+        display: none;
+      }
+      .ic-topline {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body data-theme-preset="iroha">
+  <!-- WebGL2 Moonlit Torn-Dome Stage (active in iroha & indigo) -->
+  <canvas id="iroha-stage" class="stage" aria-hidden="true"></canvas>
+  <!-- 2D ASCII Starfield & 3D ASCII Moon (active in plain) -->
+  <canvas id="iroha-stars" class="ascii-stars" aria-hidden="true"></canvas>
+  <div class="ic-backdrop-moon" aria-hidden="true">
+    <canvas id="iroha-backdrop-moon"></canvas>
   </div>
 
-  <footer>
-    <span>纯静态托管，免登录访问；马原云同步为可选登录</span>
-    <span>课件图按需加载，首次翻页稍慢</span>
-    <span>手机建议横屏看课件页图</span>
-  </footer>
-</main>
+  <div class="iroha-console ic-shell" data-nav="top">
+    <header class="ic-topline">
+      <a href="./" class="ic-mark-link" aria-label="期末复习观测台首页">
+        <span id="hub-brand-moon"></span>
+        <span class="ic-brand">期末复习观测台 · Iroha</span>
+      </a>
+
+      <nav id="hub-filter-nav" class="ic-horizon" aria-label="课程分类筛选">
+        <button type="button" class="ic-horizon-link" data-filter="all" aria-current="page">全部课程</button>
+        <button type="button" class="ic-horizon-link" data-filter="bio">生命科学</button>
+        <button type="button" class="ic-horizon-link" data-filter="pol">思想政治</button>
+      </nav>
+
+      <div class="ic-topline-actions">
+        <div class="ic-balance-chip" title="本地记录的整体复习进度">
+          <span id="hub-chip-moon"></span>
+          <span class="ic-balance-chip-figure" id="hub-overall-pct">0%</span>
+          <small class="hub-hide-sm" id="hub-overall-sub">本地记录</small>
+        </div>
+        <button type="button" class="ic-topline-icon" popovertarget="hub-theme-popover" title="主题与动效菜单" aria-label="打开主题与动效菜单">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="3"/>
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="hub-theme-popover" popover class="ic-popover">
+      <div class="hub-pop-label">视觉语言预设</div>
+      <button type="button" data-pop-appearance="iroha" aria-pressed="true"><span>Iroha · 月光星轨</span><span>◈</span></button>
+      <button type="button" data-pop-appearance="indigo" aria-pressed="false"><span>Indigo · 靛青描金</span><span>✦</span></button>
+      <button type="button" data-pop-appearance="plain" aria-pressed="false"><span>Plain · 生产炭黑</span><span>○</span></button>
+      <div class="hub-pop-label is-mid">动效与穹顶</div>
+      <button type="button" id="hub-pop-motion"><span>Ambient / Still</span><span id="hub-pop-motion-val">Ambient</span></button>
+      <button type="button" id="hub-pop-flash"><span>触发 Relight 闪光</span><span>⚡</span></button>
+    </div>
+
+    <main class="ic-main hub-main">
+      <section class="ic-page-head hub-hero-head">
+        <div class="ic-page-title">
+          <p class="hub-eyebrow"><span class="diamond" aria-hidden="true"></span>Final Review Observatory · 2026</p>
+          <h1 tabindex="-1">生物化学 · 细胞生物学<br>马克思主义基本原理 · 毛泽东思想概论</h1>
+          <p class="hub-subtitle">四门课的讲义、题库、真题与课件逐页图，纯静态离线可用；马原另支持可选云端同步进度。</p>
+        </div>
+      </section>
+
+      <section class="ic-plate hub-lab-strip" aria-label="视觉语言与动效控制">
+        <div class="hub-lab-group">
+          <div class="ic-seg" id="hub-appearance-seg" role="group" aria-label="切换观测台预设">
+            <button type="button" data-appearance="iroha" aria-pressed="true">Iroha · 月光星轨</button>
+            <button type="button" data-appearance="indigo" aria-pressed="false">Indigo · 靛青描金</button>
+            <button type="button" data-appearance="plain" aria-pressed="false">Plain · 生产炭黑</button>
+          </div>
+          <div class="ic-seg" id="hub-motion-seg" role="group" aria-label="动效模式">
+            <button type="button" data-motion-val="ambient" aria-pressed="true">Ambient</button>
+            <button type="button" data-motion-val="still" aria-pressed="false">Still</button>
+          </div>
+        </div>
+        <div class="hub-lab-group">
+          <button type="button" id="hub-btn-flash" class="ic-pill ic-pill-sm">Relight 穹顶闪光</button>
+        </div>
+      </section>
+
+      <section class="ic-tiles hub-tiles" aria-label="复习资源总览">
+        <div>
+          <span class="hub-tile-label">学科覆盖</span>
+          <span class="hub-tile-value">4 门</span>
+          <span class="hub-tile-sub">生化 / 细胞 / 马原 / 毛概</span>
+        </div>
+        <div>
+          <span class="hub-tile-label">课件逐页库</span>
+          <span class="hub-tile-value">41 份</span>
+          <span class="hub-tile-sub">1,995 页离线对照</span>
+        </div>
+        <div>
+          <span class="hub-tile-label">客观与自测题</span>
+          <span class="hub-tile-value">2,569+</span>
+          <span class="hub-tile-sub">含历年真题与押题库</span>
+        </div>
+        <div>
+          <span class="hub-tile-label">核心精讲考点</span>
+          <span class="hub-tile-value">217+</span>
+          <span class="hub-tile-sub">118 马原 · 99 毛概 · 专题</span>
+        </div>
+        <div>
+          <span class="hub-tile-label">本地学习进度</span>
+          <span class="hub-tile-value" id="hub-kpi-progress">0%</span>
+          <span class="ic-tile-meter"><i id="hub-kpi-meter" style="width: 4%"></i></span>
+        </div>
+      </section>
+
+      <section class="hub-grid" id="hub-course-grid" aria-label="复习站列表">
+        <article class="ic-plate hub-card" data-group="bio" data-flip="biochem">
+          <div class="hub-card-top">
+            <span class="ic-tag" data-tone="ok"><span class="diamond" aria-hidden="true"></span>生物化学（上）</span>
+            <a class="hub-card-arrow" href="biochem/" aria-label="进入生化复习总站">↗</a>
+          </div>
+          <a class="hub-card-link" href="biochem/">
+            <h2 class="hub-card-title">生化复习总站</h2>
+            <p class="hub-card-desc">按章节组织的讲义、真题与名词精编，附 19 份课件逐页对照与双语检索。</p>
+          </a>
+          <div class="hub-prog-row">
+            <div class="hub-prog-meta"><span>本地记录</span><b id="prog-biochem-label">暂未开始</b></div>
+            <span class="ic-meter"><i id="prog-biochem-bar" style="width: 0%"></i></span>
+          </div>
+          <div class="hub-stats">
+            <span><b>19</b> 份课件</span>
+            <span><b>736</b> 页</span>
+            <span><b>48+</b> 补充习题</span>
+          </div>
+          <div class="hub-companions">
+            <a class="hub-comp-link" href="biochem/">进入主站 →</a>
+            <a class="hub-comp-link" href="biochem/practice.html">补充练习与真题 ↗</a>
+          </div>
+        </article>
+
+        <article class="ic-plate hub-card" data-group="bio" data-flip="cellbio">
+          <div class="hub-card-top">
+            <span class="ic-tag" data-tone="accent"><span class="diamond" aria-hidden="true"></span>细胞生物学</span>
+            <a class="hub-card-arrow" href="cellbio/" aria-label="进入细胞生物学复习总站">↗</a>
+          </div>
+          <a class="hub-card-link" href="cellbio/">
+            <h2 class="hub-card-title">细胞生物学复习总站</h2>
+            <p class="hub-card-desc">1–14 章讲义、易混对比总表、药物靶点速查，附 22 份课件逐页对照。</p>
+          </a>
+          <div class="hub-prog-row">
+            <div class="hub-prog-meta"><span>本地记录</span><b id="prog-cellbio-label">暂未开始</b></div>
+            <span class="ic-meter"><i id="prog-cellbio-bar" style="width: 0%"></i></span>
+          </div>
+          <div class="hub-stats">
+            <span><b>22</b> 份课件</span>
+            <span><b>1,259</b> 页</span>
+            <span><b>14</b> 章精讲</span>
+          </div>
+          <div class="hub-companions">
+            <a class="hub-comp-link" href="cellbio/">进入主站 →</a>
+            <a class="hub-comp-link" href="cellbio/exam.html">历年真题与重点问答 ↗</a>
+            <a class="hub-comp-link" href="cellbio/review-guide.html">考点与机制专题 ↗</a>
+          </div>
+        </article>
+
+        <article class="ic-plate hub-card" data-group="pol" data-flip="mayuan">
+          <div class="hub-card-top">
+            <span class="ic-tag" data-tone="err"><span class="diamond" aria-hidden="true"></span>马克思主义基本原理</span>
+            <a class="hub-card-arrow" href="mayuan/" aria-label="进入马原考点反查">↗</a>
+          </div>
+          <a class="hub-card-link" href="mayuan/">
+            <h2 class="hub-card-title">马原 · 考点反查</h2>
+            <p class="hub-card-desc">《马克思主义基本原理（2023年版）》118 个考点精讲，1,455 道客观题逐题反查；错题本、易混辨析、可选云端同步。</p>
+          </a>
+          <div class="hub-prog-row">
+            <div class="hub-prog-meta"><span>本地记录</span><b id="prog-mayuan-label">暂未开始</b></div>
+            <span class="ic-meter"><i id="prog-mayuan-bar" style="width: 0%"></i></span>
+          </div>
+          <div class="hub-stats">
+            <span><b>118</b> 个考点</span>
+            <span><b>1,455</b> 道题</span>
+            <span><b>27</b> 易混辨析</span>
+          </div>
+          <div class="hub-companions">
+            <a class="hub-comp-link" href="mayuan/">进入马原站 →</a>
+            <a class="hub-comp-link" href="mayuan/#/home">云端同步与真题 ↗</a>
+          </div>
+        </article>
+
+        <article class="ic-plate hub-card" data-group="pol" data-flip="maogai">
+          <div class="hub-card-top">
+            <span class="ic-tag" data-tone="brass"><span class="diamond" aria-hidden="true"></span>毛泽东思想概论</span>
+            <a class="hub-card-arrow" href="maogai/" aria-label="进入毛概复习站">↗</a>
+          </div>
+          <a class="hub-card-link" href="maogai/">
+            <h2 class="hub-card-title">毛概 · 复习站</h2>
+            <p class="hub-card-desc">《毛泽东思想和中国特色社会主义理论体系概论（2023年版）》10 个篇章、99 个细目精讲、1,350 段原文定位与 1,114 道自测题。</p>
+          </a>
+          <div class="hub-prog-row">
+            <div class="hub-prog-meta"><span>本地记录</span><b id="prog-maogai-label">暂未开始</b></div>
+            <span class="ic-meter"><i id="prog-maogai-bar" style="width: 0%"></i></span>
+          </div>
+          <div class="hub-stats">
+            <span><b>99</b> 个细目</span>
+            <span><b>1,114</b> 道题</span>
+            <span><b>1,350</b> 段原文</span>
+          </div>
+          <div class="hub-companions">
+            <a class="hub-comp-link" href="maogai/">进入毛概站 →</a>
+            <a class="hub-comp-link" href="maogai/#/home">原文定位与自测 ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <footer class="hub-footer">
+        <div class="hub-footer-notes">
+          <span>纯静态托管，免登录访问；马原云同步为可选登录</span>
+          <span>课件图按需加载，首次翻页稍慢</span>
+          <span>手机建议横屏看课件页图</span>
+        </div>
+        <span>Powered by <code>@iroha/design-kit</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module">
+    import {
+      createIrohaThemeController,
+      attachSlidingHighlight,
+      captureFlip,
+      playFlip,
+      mountAsciiStars,
+      mountAsciiMoon,
+      renderMoonGlyphSVG,
+      updateMoonGlyph,
+    } from "./iroha-kit/engines/index.js";
+
+    const stageCanvas = document.getElementById("iroha-stage");
+    const starsCanvas = document.getElementById("iroha-stars");
+    const moonCanvas = document.getElementById("iroha-backdrop-moon");
+
+    // Preserve subpage "paper" preference if user visited Hub without choosing a dark preset
+    const storedRaw = (() => {
+      try { return localStorage.getItem("iroha:shift:v1"); } catch { return null; }
+    })();
+    const initAppearance = ["iroha", "indigo", "plain"].includes(storedRaw) ? storedRaw : "iroha";
+
+    const ctrl = createIrohaThemeController({
+      stageCanvas,
+      defaultAppearance: initAppearance,
+    });
+    if (storedRaw === "paper") {
+      try { localStorage.setItem("iroha:shift:v1", "paper"); } catch {}
+      document.documentElement.dataset.appearance = initAppearance;
+    }
+
+    // Soft observatory backdrop defaults
+    ctrl.registry.setOverrides({ rain: 0.16, beam: 0.24, eclipse: 0, calm: 1, lit: 0.72 });
+
+    let asciiStars = null;
+    let asciiMoon = null;
+    function syncAscii() {
+      const { appearance, motion } = ctrl.state;
+      const isStill = motion === "still";
+      if (appearance === "plain") {
+        if (!asciiStars && starsCanvas) asciiStars = mountAsciiStars(starsCanvas, { still: isStill });
+        else asciiStars?.setStill?.(isStill);
+        if (!asciiMoon && moonCanvas) asciiMoon = mountAsciiMoon(moonCanvas, { names: [], still: isStill });
+        else asciiMoon?.setStill?.(isStill);
+      } else {
+        asciiStars?.destroy();
+        asciiStars = null;
+        asciiMoon?.destroy();
+        asciiMoon = null;
+      }
+    }
+
+    // Read real localStorage progress across all 4 review sites
+    function readSiteProgress() {
+      const safeJSON = (key) => {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch { return null; }
+      };
+      const bc = safeJSON("bc-site-v1");
+      const cb = safeJSON("cb-site-v1");
+      const my = safeJSON("mayuan.kp.v1");
+      const mg = safeJSON("mao-textbook-map-v1");
+
+      const bcCount = bc?.quiz ? Object.keys(bc.quiz).length : (bc?.marks ? Object.keys(bc.marks).length : 0);
+      const cbCount = cb?.quiz ? Object.keys(cb.quiz).length : (cb?.marks ? Object.keys(cb.marks).length : 0);
+      const myCount = my?.done ? Object.keys(my.done).length : 0;
+      const mgCount = mg?.done ? Object.keys(mg.done).length : (mg?.answered ? Object.keys(mg.answered).length : 0);
+
+      const items = [
+        { id: "biochem", done: bcCount, total: 200, unit: "项" },
+        { id: "cellbio", done: cbCount, total: 250, unit: "项" },
+        { id: "mayuan", done: myCount, total: 1455, unit: "题" },
+        { id: "maogai", done: mgCount, total: 1114, unit: "题" },
+      ];
+
+      let pctSum = 0;
+      let activeSites = 0;
+      for (const it of items) {
+        const pct = Math.min(100, Math.round((it.done / it.total) * 100));
+        const lbl = document.getElementById(`prog-${it.id}-label`);
+        const bar = document.getElementById(`prog-${it.id}-bar`);
+        if (lbl) lbl.textContent = it.done > 0 ? `已记录 ${it.done} ${it.unit} (${pct}%)` : "暂未开始";
+        if (bar) bar.style.width = `${pct}%`;
+        pctSum += pct;
+        if (it.done > 0) activeSites++;
+      }
+
+      const overall = Math.round(pctSum / items.length);
+      document.getElementById("hub-overall-pct").textContent = `${overall}%`;
+      document.getElementById("hub-overall-sub").textContent = activeSites > 0 ? `${activeSites}/4 科活跃` : "本地记录";
+      document.getElementById("hub-kpi-progress").textContent = `${overall}%`;
+      document.getElementById("hub-kpi-meter").style.width = `${Math.max(4, overall)}%`;
+
+      return overall > 0 ? Math.min(1, Math.max(0.14, overall / 100)) : 0.72;
+    }
+
+    const moonLit = readSiteProgress();
+    ctrl.registry.setOverrides({ lit: moonLit });
+
+    const brandMoon = renderMoonGlyphSVG({ lit: moonLit, size: 18, waning: true });
+    const chipMoon = renderMoonGlyphSVG({ lit: moonLit, size: 15, waning: true });
+    document.getElementById("hub-brand-moon").appendChild(brandMoon);
+    document.getElementById("hub-chip-moon").appendChild(chipMoon);
+
+    // WAAPI Caterpillar sliding highlights
+    const navEl = document.getElementById("hub-filter-nav");
+    const appSeg = document.getElementById("hub-appearance-seg");
+    const motSeg = document.getElementById("hub-motion-seg");
+
+    const navHL = attachSlidingHighlight(navEl, "button", (el) => el.getAttribute("aria-current") === "page");
+    const appHL = attachSlidingHighlight(appSeg, "button", (el) => el.getAttribute("aria-pressed") === "true");
+    const motHL = attachSlidingHighlight(motSeg, "button", (el) => el.getAttribute("aria-pressed") === "true");
+
+    function syncControlsUI() {
+      const { appearance, motion } = ctrl.state;
+      appSeg.querySelectorAll("button[data-appearance]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.appearance === appearance));
+      });
+      motSeg.querySelectorAll("button[data-motion-val]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.motionVal === motion));
+      });
+      document.querySelectorAll("#hub-theme-popover button[data-pop-appearance]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.popAppearance === appearance));
+      });
+      const mv = document.getElementById("hub-pop-motion-val");
+      if (mv) mv.textContent = motion === "still" ? "Still" : "Ambient";
+
+      syncAscii();
+      requestAnimationFrame(() => {
+        appHL.sync(false);
+        motHL.sync(false);
+        navHL.sync(false);
+        updateMoonGlyph(brandMoon, moonLit, true);
+        updateMoonGlyph(chipMoon, moonLit, true);
+      });
+    }
+
+    syncControlsUI();
+
+    appSeg.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-appearance]");
+      if (!btn) return;
+      ctrl.setAppearance(btn.dataset.appearance, { relight: true });
+      syncControlsUI();
+    });
+
+    motSeg.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-motion-val]");
+      if (!btn) return;
+      ctrl.setMotion(btn.dataset.motionVal);
+      syncControlsUI();
+    });
+
+    document.getElementById("hub-btn-flash").addEventListener("click", () => ctrl.triggerRelight());
+    document.getElementById("hub-pop-flash").addEventListener("click", () => ctrl.triggerRelight());
+    document.getElementById("hub-pop-motion").addEventListener("click", () => {
+      ctrl.setMotion(ctrl.state.motion === "still" ? "ambient" : "still");
+      syncControlsUI();
+    });
+
+    document.getElementById("hub-theme-popover").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-pop-appearance]");
+      if (!btn) return;
+      ctrl.setAppearance(btn.dataset.popAppearance, { relight: true });
+      syncControlsUI();
+    });
+
+    // FLIP category filtering on course cards
+    const grid = document.getElementById("hub-course-grid");
+    navEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      navEl.querySelectorAll("button[data-filter]").forEach((b) => {
+        if (b === btn) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      const snap = captureFlip(grid);
+      grid.querySelectorAll(".hub-card").forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.group !== filter;
+      });
+      playFlip(snap, 420);
+      navHL.sync(false);
+    });
+
+    window.addEventListener("storage", () => {
+      const nextLit = readSiteProgress();
+      ctrl.registry.setOverrides({ lit: nextLit });
+      updateMoonGlyph(brandMoon, nextLit, true);
+      updateMoonGlyph(chipMoon, nextLit, true);
+    });
+  </script>
 </body>
 </html>

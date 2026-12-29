@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="paper">
+<html lang="zh-CN" data-theme="paper" data-site="biochem">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1685,6 +1685,10 @@ body.compare-on .page { max-width: 820px; }
 .pn-links a { display: inline-block; padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--cbb-ink); background: var(--cbb-bg); text-decoration: none; }
 .pn-links a:last-child { color: var(--ink-3); background: transparent; text-decoration: underline; text-underline-offset: 3px; }
 </style>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="../iroha-kit/assets/iroha-mark.svg">
+<link rel="stylesheet" href="../iroha-kit/review-iroha.css">
+<script>(()=>{try{const a=localStorage.getItem('iroha:shift:v1')||'iroha';const m=localStorage.getItem('iroha:ambient:v1')==='still'?'still':'ambient';const r=document.documentElement;r.dataset.appearance=a;r.dataset.motion=m;if(a!=='paper'){r.classList.add('dark');r.dataset.iroha='on';r.style.colorScheme='dark';}}catch{}})();</script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -25003,5 +25007,6 @@ init();
 })();
 
 </script>
+<script type="module" src="../iroha-kit/review-bridge.js"></script>
 </body>
 </html>

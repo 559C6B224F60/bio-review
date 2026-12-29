@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-labelledby="orrery-diag-title">
+  <title id="orrery-diag-title">Iroha 30-Day Lunar Orrery Usage Diagram</title>
+  <defs>
+    <clipPath id="od-moon-clip">
+      <circle cx="180" cy="180" r="36"/>
+    </clipPath>
+    <radialGradient id="od-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8cb4ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06070b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="backdrop">
+    <rect x="0" y="0" width="360" height="360" rx="16" fill="#06070b"/>
+    <circle cx="180" cy="180" r="158" fill="url(#od-glow)"/>
+  </g>
+  <g id="rings" fill="none">
+    <circle cx="180" cy="180" r="82" stroke="#cdb983" stroke-opacity="0.52" stroke-width="1"/>
+    <circle cx="180" cy="180" r="144" stroke="#cdb983" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="180" cy="180" r="113" stroke="#a0b6e2" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 5"/>
+  </g>
+  <g id="radial-bars" stroke="#a9c4ff" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round">
+    <line x1="180" y1="98" x2="180" y2="56" stroke="#eaf0fc"/>
+    <line x1="197.05" y1="99.79" x2="203.29" y2="70.44"/>
+    <line x1="213.35" y1="105.09" x2="229.62" y2="68.55"/>
+    <line x1="228.2" y1="113.66" x2="245.83" y2="89.39"/>
+    <line x1="240.94" y1="125.13" x2="269.18" y2="99.71"/>
+    <line x1="251.01" y1="139" x2="275.26" y2="125"/>
+    <line x1="257.99" y1="154.66" x2="294.13" y2="142.92"/>
+    <line x1="261.55" y1="171.43" x2="283.43" y2="169.13"/>
+    <line x1="261.55" y1="188.57" x2="305.31" y2="193.17"/>
+    <line x1="257.99" y1="205.34" x2="288.42" y2="215.23"/>
+    <line x1="251.01" y1="221" x2="275.26" y2="235"/>
+    <line x1="240.94" y1="234.87" x2="266.21" y2="257.62"/>
+    <line x1="228.2" y1="246.34" x2="249.36" y2="275.46"/>
+    <line x1="213.35" y1="254.91" x2="224.74" y2="280.49"/>
+    <line x1="197.05" y1="260.21" x2="205.78" y2="301.3"/>
+    <line x1="180" y1="262" x2="180" y2="296"/>
+    <line x1="162.95" y1="260.21" x2="156.71" y2="289.56"/>
+    <line x1="146.65" y1="254.91" x2="129.57" y2="293.28"/>
+    <line x1="131.8" y1="246.34" x2="112.99" y2="272.23"/>
+    <line x1="119.06" y1="234.87" x2="90.82" y2="260.29"/>
+    <line x1="108.99" y1="221" x2="86.47" y2="234"/>
+    <line x1="102.01" y1="205.34" x2="63.97" y2="217.7"/>
+    <line x1="98.45" y1="188.57" x2="74.58" y2="191.08"/>
+    <line x1="98.45" y1="171.43" x2="56.68" y2="167.04"/>
+    <line x1="102.01" y1="154.66" x2="73.48" y2="145.39"/>
+    <line x1="108.99" y1="139" x2="81.28" y2="123"/>
+    <line x1="119.06" y1="125.13" x2="95.28" y2="103.72"/>
+    <line x1="131.8" y1="113.66" x2="114.17" y2="89.39"/>
+    <line x1="146.65" y1="105.09" x2="132.41" y2="73.11"/>
+    <line x1="162.95" y1="99.79" x2="154.63" y2="60.66"/>
+  </g>
+  <g id="markers">
+    <circle cx="180" cy="40" r="4" fill="#eaf0fc"/>
+    <line x1="180" y1="180" x2="296" y2="120" stroke="#f0c873" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="304" y="124" fill="#f0c873" font-family="ui-monospace, Menlo, monospace" font-size="11">9d</text>
+  </g>
+  <g id="center-moon">
+    <circle cx="180" cy="180" r="36" fill="#0e1320" stroke="#eaf0fc" stroke-opacity="0.46" stroke-width="1"/>
+    <path d="M180,144 A36,36 0 0 1 180,216 A16,36 0 0 1 180,144 Z" fill="#e4e9f6" clip-path="url(#od-moon-clip)"/>
+  </g>
+</svg>

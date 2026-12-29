@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site="guide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -58,6 +58,10 @@ a:hover{color:var(--accent)}h3{color:var(--ink)}.crumb{display:flex;gap:8px;alig
 #find-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-bottom:0}
 </style>
 <script src="navigation.js?v=4"></script>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="../iroha-kit/assets/iroha-mark.svg">
+<link rel="stylesheet" href="../iroha-kit/review-iroha.css">
+<script>(()=>{try{const a=localStorage.getItem('iroha:shift:v1')||'iroha';const m=localStorage.getItem('iroha:ambient:v1')==='still'?'still':'ambient';const r=document.documentElement;r.dataset.appearance=a;r.dataset.motion=m;if(a!=='paper'){r.classList.add('dark');r.dataset.iroha='on';r.style.colorScheme='dark';}}catch{}})();</script>
 </head>
 <body><script>try{const t=JSON.parse(localStorage.getItem("cb-site-v1")||"{}").prefs?.theme;if(["paper","day","night"].includes(t))document.documentElement.dataset.theme=t}catch(e){}</script><main>
 <header><nav class="crumb" aria-label="返回复习站"><a data-cb-back href="index.html#/">← 返回复习站</a><span class="sep">/</span><a href="exam.html#papers">历年真题</a></nav><div class="kicker">CELL BIOLOGY · EXAM REVIEW</div><h1>细胞生物学
@@ -2181,4 +2185,5 @@ restoreGuideAnchor();
 window.addEventListener('hashchange',restoreGuideAnchor);
 })();
 </script>
+<script type="module" src="../iroha-kit/review-bridge.js"></script>
 </body></html>

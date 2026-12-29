@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Iroha / SelenAPI Design System — Entry Barrel
+   Import this single file to load tokens, motion grammar, and components.
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "./motion.css";
+@import "./components.css";

@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>补充练习与真题 · 生化复习站</title>
+<html lang="zh-CN" data-site="practice"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>补充练习与真题 · 生化复习站</title>
 <style>
 :root{color-scheme:light dark;--bg:#f9f7f1;--card:#fffdf8;--fg:#262c29;--muted:#555f59;--line:#d3d9d1;--accent:#235d46}
 @media(prefers-color-scheme:dark){:root{--bg:#181d1a;--card:#222923;--fg:#ebefe8;--muted:#b8c6bb;--line:#4a574d;--accent:#a3dfbe}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:50rem;padding:1rem clamp(.85rem,4vw,2rem) 3rem;margin:auto}h1{font-size:clamp(1.55rem,4.8vw,2.1rem);line-height:1.25;margin:.65em 0 .2em}h2{font-size:1.16rem;margin:.4em 0}h3{font-size:1rem;margin:0 0 .4rem}p{margin:.55em 0}a{color:var(--accent);text-underline-offset:.18em}small,.muted{color:var(--muted);font-size:.88rem}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:.55rem;margin:1rem 0}label{display:grid;gap:.15rem}button,select{font:inherit;min-height:2.75rem;max-width:100%;color:inherit;border:1px solid var(--line);border-radius:.5rem;background:var(--card);padding:.35rem .7rem}button,summary{cursor:pointer}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.card,.group,.outer{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.85rem 1rem;margin:.55rem 0}.card-title{font-weight:650;margin:.3rem 0 .65rem}.card details,.exam details{border-top:1px solid var(--line);padding-top:.35rem;margin-top:.5rem}.mark{font-size:.88rem;margin-top:.4rem}.status{min-height:1.6rem;margin:.35rem 0}.exam{padding:.65rem 0;border-top:1px solid var(--line)}.exam h3 small{font-weight:400}.exam p{margin:.4rem 0}.outer>summary,.group>summary{font-weight:650}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .7rem}@media(max-width:420px){.controls label,.controls select{width:100%}}
-</style></head><body><main>
+</style><meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="../iroha-kit/assets/iroha-mark.svg">
+<link rel="stylesheet" href="../iroha-kit/review-iroha.css">
+<script>(()=>{try{const a=localStorage.getItem('iroha:shift:v1')||'iroha';const m=localStorage.getItem('iroha:ambient:v1')==='still'?'still':'ambient';const r=document.documentElement;r.dataset.appearance=a;r.dataset.motion=m;if(a!=='paper'){r.classList.add('dark');r.dataset.iroha='on';r.style.colorScheme='dark';}}catch{}})();</script>
+</head><body><main>
 <a href="./index.html#/quiz">← 回到原题库</a>
 <h1>补充练习与真题</h1>
 <p class="muted">先闭卷想，再展开答案。推荐挑一个专题刷 5 题，没把握的标为「待复习」。脂代谢、核酸等可按自己的考纲选做。</p>
@@ -66,4 +70,5 @@ function reset(){sample=null;render();}
 topic.addEventListener("change",reset);scope.addEventListener("change",reset);
 all.addEventListener("click",reset);quick.addEventListener("click",()=>{sample=drawFive(visible());render();});
 render();
-</script></main></body></html>
+</script></main><script type="module" src="../iroha-kit/review-bridge.js"></script>
+</body></html>
